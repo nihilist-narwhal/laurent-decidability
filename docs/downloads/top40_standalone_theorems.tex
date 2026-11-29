@@ -1,0 +1,1355 @@
+\documentclass[10.5pt,letterpaper]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,longtable,array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,urlcolor=NavyBlue,citecolor=NavyBlue]{hyperref}
+
+\definecolor{NavyBlue}{HTML}{1E3A5F}
+\definecolor{GoldAccent}{HTML}{9A6B16}
+\definecolor{EmeraldAccent}{HTML}{1E6B4B}
+\definecolor{SlateAccent}{HTML}{475569}
+\definecolor{SoftBg}{HTML}{F8FAFC}
+\definecolor{CodeBg}{HTML}{F1F5F9}
+\definecolor{RuleGray}{HTML}{CBD5E1}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  backgroundcolor=\color{CodeBg},
+  frame=single,
+  rulecolor=\color{RuleGray},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
+  aboveskip=4pt,
+  belowskip=4pt,
+  literate=
+    {∀}{$\forall$}1
+    {∃}{$\exists$}1
+    {→}{$\to$}1
+    {↔}{$\leftrightarrow$}1
+    {←}{$\leftarrow$}1
+    {↦}{$\mapsto$}1
+    {≤}{$\le$}1
+    {≥}{$\ge$}1
+    {≠}{$\ne$}1
+    {¬}{$\neg$}1
+    {∧}{$\land$}1
+    {∨}{$\lor$}1
+    {∈}{$\in$}1
+    {∉}{$\notin$}1
+    {⊆}{$\subseteq$}1
+    {⊂}{$\subset$}1
+    {×}{$\times$}1
+    {∑}{$\sum$}1
+    {∏}{$\prod$}1
+    {∣}{$\mid$}1
+    {∤}{$\nmid$}1
+    {℘}{$\wp$}1
+    {≃}{$\simeq$}1
+    {↪}{$\hookrightarrow$}1
+    {⧸}{$/$}1
+    {⟨}{$\langle$}1
+    {⟩}{$\rangle$}1
+    {·}{$\cdot$}1
+    {∘}{$\circ$}1
+    {⁻¹}{$^{-1}$}2
+    {−}{$-$}1
+    {–}{--}1
+    {—}{---}1
+    {…}{$\ldots$}1
+    {ℕ}{$\mathbb{N}$}1
+    {ℤ}{$\mathbb{Z}$}1
+    {ℚ}{$\mathbb{Q}$}1
+    {ℝ}{$\mathbb{R}$}1
+    {𝔽}{$\mathbb{F}$}1
+    {𝒪}{$\mathcal{O}$}1
+    {𝔪}{$\mathfrak{m}$}1
+    {₀}{$_0$}1
+    {₁}{$_1$}1
+    {₂}{$_2$}1
+    {₃}{$_3$}1
+    {₄}{$_4$}1
+    {₅}{$_5$}1
+    {₆}{$_6$}1
+    {₇}{$_7$}1
+    {₈}{$_8$}1
+    {₉}{$_9$}1
+    {²}{$^2$}1
+    {³}{$^3$}1
+    {α}{$\alpha$}1
+    {β}{$\beta$}1
+    {γ}{$\gamma$}1
+    {δ}{$\delta$}1
+    {ε}{$\varepsilon$}1
+    {η}{$\eta$}1
+    {ι}{$\iota$}1
+    {λ}{$\lambda$}1
+    {μ}{$\mu$}1
+    {ξ}{$\xi$}1
+    {π}{$\pi$}1
+    {ρ}{$\rho$}1
+    {σ}{$\sigma$}1
+    {τ}{$\tau$}1
+    {φ}{$\varphi$}1
+    {ψ}{$\psi$}1
+    {ω}{$\omega$}1
+    {Γ}{$\Gamma$}1
+    {Δ}{$\Delta$}1
+    {Θ}{$\Theta$}1
+    {Φ}{$\Phi$}1
+    {Π}{$\Pi$}1
+    {Σ}{$\Sigma$}1
+    {ℓ}{$\ell$}1
+    {∂}{$\partial$}1
+    {∞}{$\infty$}1
+    {∅}{$\emptyset$}1
+    {°}{$^\circ$}1
+    {é}{\'e}1
+    {É}{\'E}1
+    {ö}{\"o}1
+    {í}{\'{\i}}1
+    {θ}{$\theta$}1
+    {ˣ}{$^\times$}1
+    {ₐ}{$_a$}1
+    {∪}{$\cup$}1
+    {≡}{$\equiv$}1
+    {≢}{$\not\equiv$}1
+    {⊨}{$\models$}1
+    {̄}{}0
+    {̂}{}0,
+}
+
+\newcommand{\thmcard}[7]{%
+  \vspace{0.6em}\noindent
+  \fcolorbox{RuleGray}{SoftBg}{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+      \textbf{\large \#{#1} \textbar\ Tier {#2} ({#3}/100) --- {#4}}\\[2pt]
+      {\footnotesize\color{SlateAccent}\textbf{#5} \;\textbullet\; Wave {#6} \;\textbullet\; \emph{#7}}
+    \end{minipage}%
+  }\par\nopagebreak\vspace{0.3em}
+}
+
+\title{\textbf{Top 40 Standalone Ranked Theorems in Positive-Characteristic Laurent Decidability}\\[4pt]
+\large Machine-Verified Compendium Across Waves 1--9 (\texttt{MVLean})}
+\author{Laurent Decidability Research Program \textbullet\ Independent Verifier Export}
+\date{2026-11-29}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent This standalone compendium curates and ranks the \textbf{Top 40 proved theorems and theorem-clusters}
+from the \texttt{MVLean} formalization campaign on the first-order theory of $\mathbb{F}_p((t))$,
+$\mathbb{F}_p(t)^h \stackrel{?}{\equiv} \mathbb{F}_p((t))$, and the truncated perfectoid ring
+$\mathrm{Th}(R_1) \equiv_T \mathrm{Th}(\widehat{\mathbb{F}_p((t))^{\mathrm{perf}}})$.
+Across \textbf{36 Lean~4.36.0 modules} (33 production + 3 scratch; \textbf{142,002 lines}, \textbf{2,771 public declarations}, \textbf{2,243 theorems/lemmas}),
+every declaration has been independently audited with \textbf{0 \texttt{sorry}},
+\textbf{0 custom axioms} (100\% standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}),
+and \textbf{94 computational Python probes} passing under \texttt{python3 -W error}.
+\end{abstract}
+
+\section*{Scoring Rubric \& Tier Distribution}
+Each theorem-cluster is scored on a transparent 100-point standalone importance rubric:
+\begin{center}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+\textbf{Rubric Axis} & \textbf{Max} & \textbf{Evaluation Criterion} \\
+\midrule
+Publishability & 25 & Standalone interest to model theorists, valuation theorists, and algebraic geometers \\
+Unconditionality & 20 & Unconditional Lean proof vs.\ assumption-parametric, all primes $p \ge 2$, minimal hypotheses \\
+Surprise \& Sharpness & 20 & Unexpected dichotomy, sharp phase transition, or counterexample refuting folklore/literature \\
+Proof Depth & 20 & Conceptual ingenuity and formal proof engineering depth \\
+Cross-Frontier Impact & 15 & Unlocks, redirects, or connects multiple frontiers toward the North Star problems \\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\textbf{Tiers:}
+\textbf{Tier S} (85--100, Landmark Publishable): 12 theorems;\quad
+\textbf{Tier A} (72--84, Major Standalone): 16 theorems;\quad
+\textbf{Tier B} (60--71, Sharp Technical / Boundary): 12 theorems.
+
+\section*{Master Leaderboard Index (Top 40)}
+{\footnotesize
+\begin{longtable}{@{}r c r l c p{5.9cm} l@{}}
+\toprule
+\textbf{\#} & \textbf{Tier} & \textbf{Score} & \textbf{Frontier} & \textbf{W} & \textbf{Theorem / Cluster} & \textbf{Primary Lean Module} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+1 & \textbf{S} & 95 & C-Pos & W9 & \hyperref[thm:1]{Refutation of Relative Ind-Smoothness} & \texttt{W9NonBirationalUnwind} \\
+2 & \textbf{S} & 94 & B & W9 & \hyperref[thm:2]{Global 1-Var Rational All-Length W\_n} & \texttt{W9PerfectWnGlobalBivar} \\
+3 & \textbf{S} & 93 & A & W7 & \hyperref[thm:3]{APF Truncation-Ring Collapse (R\_half $\cong$ R\_1)} & \texttt{W7R1Completeness} \\
+4 & \textbf{S} & 92 & B & W8 & \hyperref[thm:4]{All-Length Coupled \& Multivariable Laurent W\_n} & \texttt{PerfectWittAllLength} \\
+5 & \textbf{S} & 91 & B & W8 & \hyperref[thm:5]{Minimal Pure-Rational \& Plane-Curve IP / TP\_2} & \texttt{W8PerfectRationalWn} \\
+6 & \textbf{S} & 90 & C-Pos & W8 & \hyperref[thm:6]{d = 4 Composite-Rank Reduction \& E\_0/K\_1 Trap} & \texttt{W8Dim4WallReduction} \\
+7 & \textbf{S} & 89 & A & W9 & \hyperref[thm:7]{1-Dim AS Kernel, Theta\_Frob \& Linear QE in RCrit} & \texttt{W9RCritAcidTest} \\
+8 & \textbf{S} & 88 & C-Neg & W8 & \hyperref[thm:8]{Kato rsw Defect Dichotomy \& Hasse--Schmidt Verdict} & \texttt{W8Sigma3WildDefect} \\
+9 & \textbf{S} & 88 & C-Pos & W7 & \hyperref[thm:9]{Disjoint-Ball Compression \& Two-Sided $\Sigma$\_3(1,1)} & \texttt{W7Sigma3Abhyankar} \\
+10 & \textbf{S} & 87 & A & W8 & \hyperref[thm:10]{RCritUnperf FO Separation \& RCrit $\not\cong$ R1} & \texttt{W8R1NonAPF} \\
+11 & \textbf{S} & 86 & C-Pos & W9 & \hyperref[thm:11]{3-Way Popescu Existential Equivalence} & \texttt{W9NonBirationalUnwind} \\
+12 & \textbf{S} & 85 & C-Neg & W7 & \hyperref[thm:12]{Odd-p vs. Char-2 Global Hyperquadric Dichotomy} & \texttt{W7ImperfectBilinear} \\
+13 & \textbf{A} & 84 & C-Pos & W6 & \hyperref[thm:13]{Uniform O\_v-Def, d = 1 LU \& Krasner $\Sigma$\_3 Barrier} & \texttt{PosLUBarrier} \\
+14 & \textbf{A} & 84 & B & W9 & \hyperref[thm:14]{Tropical Complement \& Smooth Curve Box W\_n} & \texttt{W9PerfectWnGlobalBivar} \\
+15 & \textbf{A} & 83 & A & W9 & \hyperref[thm:15]{Ultrapower Spine Collapse \& Double Annihilator} & \texttt{W9RCritAcidTest} \\
+16 & \textbf{A} & 82 & C-Pos & W8 & \hyperref[thm:16]{Ind-Smooth Transfer vs. Singular CI No-Go} & \texttt{W8PopescuSmoothInd} \\
+17 & \textbf{A} & 82 & C-Neg & W9 & \hyperref[thm:17]{Mixed-Rank (W-Disj) Rigidity vs. Berkovich Break} & \texttt{W8Sigma3WildDefect} \\
+18 & \textbf{A} & 81 & B & W9 & \hyperref[thm:18]{Global Elliptic \& Cubic Curve W\_n Theorems} & \texttt{W9PerfectWnGlobalBivar} \\
+19 & \textbf{A} & 80 & B & W9 & \hyperref[thm:19]{Perfection Boundary on Bad-Reduction Elliptic} & \texttt{W9PerfectWnGlobalBivar} \\
+20 & \textbf{A} & 80 & A & W7 & \hyperref[thm:20]{Non-Model-Completeness \& Phi\_N Incompleteness} & \texttt{W7R1Completeness} \\
+21 & \textbf{A} & 79 & B & W6 & \hyperref[thm:21]{Zero-Gap Heisenberg Dichotomy \& 2-Curve Surj.} & \texttt{PosHeisLII} \\
+22 & \textbf{A} & 79 & C-Pos & W9 & \hyperref[thm:22]{Absolute K\_0-Unwinding \& \'Etal\'e AS Towers} & \texttt{W9NonBirationalUnwind} \\
+23 & \textbf{A} & 78 & A & W6 & \hyperref[thm:23]{Nottingham Group G\_N \& 3-Way R\_1 Separation} & \texttt{R1AntiHahn} \\
+24 & \textbf{A} & 77 & C-Neg & W9 & \hyperref[thm:24]{A\_5 Pro-Solvable Transfer \& Solvability Boundary} & \texttt{W8Sigma3WildDefect} \\
+25 & \textbf{A} & 76 & C-Pos & W7 & \hyperref[thm:25]{All-d Abhyankar \& Cartier-Depth-2 Transfer} & \texttt{W7Sigma3Abhyankar} \\
+26 & \textbf{A} & 75 & C-Neg & W9 & \hyperref[thm:26]{Defect CI Collapse \& $\exists$\_2 Canonical Witness Chasm} & \texttt{W9DefectCISeparator} \\
+27 & \textbf{A} & 74 & C-Neg & W9 & \hyperref[thm:27]{Genus-$\ge$ 1 Superelliptic $\Sigma$\_3(1,2) \& Normic Conic} & \texttt{W9DefectCISeparator} \\
+28 & \textbf{A} & 73 & C-Neg & W6 & \hyperref[thm:28]{k = 3 S\_4 Transition \& Depth-D UT\_\{D+1\} Kill} & \texttt{KillHeisCollision} \\
+29 & \textbf{B} & 71 & A & W9 & \hyperref[thm:29]{RCrit acl($\emptyset$)=F\_p, CritStep2 \& $\Sigma$\_2 Bridge} & \texttt{W9RCritAcidTest} \\
+30 & \textbf{B} & 71 & B & W3 & \hyperref[thm:30]{Coupled W\_2 Cosets \& B. H. Neumann Lemma} & \texttt{PerfectWittLengthTwo} \\
+31 & \textbf{B} & 70 & B & W9 & \hyperref[thm:31]{Global 2-Var Graphs, Insep. Lines \& Arrangements} & \texttt{W9PerfectWnGlobalBivar} \\
+32 & \textbf{B} & 69 & A & W4 & \hyperref[thm:32]{R\_1 Heisenberg IP, TP\_2 \& Depth-3 Washout} & \texttt{HeisenbergPerfectR1} \\
+33 & \textbf{B} & 69 & C-Pos & W8 & \hyperref[thm:33]{Moore-Gram Valuation Excess Closed Form} & \texttt{W8PopescuSmoothInd} \\
+34 & \textbf{B} & 68 & C-Pos & W3 & \hyperref[thm:34]{Ferocious Coarsening \& REL Counterexample} & \texttt{FerociousAKE} \\
+35 & \textbf{B} & 68 & B & W1 & \hyperref[thm:35]{Coupled W\_1 Affine Image vs. Imperfect F\_3} & \texttt{CoupledArtinSchreier} \\
+36 & \textbf{B} & 67 & B & W8 & \hyperref[thm:36]{Pole-Heisenberg Threshold \& Multi-Coset Break} & \texttt{W7PerfectGlobal} \\
+37 & \textbf{B} & 66 & C-Neg & W4 & \hyperref[thm:37]{Rank-2 Drinfeld Ore Factorization Kill} & \texttt{DrinfeldRankTwo} \\
+38 & \textbf{B} & 65 & A & W3 & \hyperref[thm:38]{Hasse--Arf Floor \& Degree-4 Moore Wall} & \texttt{PerfectoidCoarsening} \\
+39 & \textbf{B} & 64 & C-Neg & W4 & \hyperref[thm:39]{Two-Scale Decoupling Hierarchy (W\_1, W\_2, Heis)} & \texttt{MovingMultiplierAS} \\
+40 & \textbf{B} & 63 & C-Neg & W2 & \hyperref[thm:40]{Tate Curve Descent Kill \& 1-Line $\exists$-Val Def} & \texttt{TateDescentN2} \\
+\end{longtable}
+}
+\newpage
+
+\section{Tier S: Landmark Publishable Theorems (85--100)}
+\phantomsection\label{thm:1}
+\thmcard{1}{S}{95}{Constructive Hahn-Series Refutation of Unconditional Relative Ind-Smoothness Over Non-Defectless Bases}{Frontier C Pos (d >= 4 LU / Unwinding)}{9}{Constructive Refutation}
+{\footnotesize\noindent\textbf{Rubric (95/100):} Publishability 24/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 20/20 \textbar\ Proof Depth 17/20 \textbar\ Cross-Frontier Impact 14/15.}\par\vspace{2pt}
+\[
+\forall p \ge 2,\; \forall K_0\ (\operatorname{char} K_0 = p),\; \exists\, V_K \subset V' \subset \operatorname{Hahn}(\mathbb{Z}[1/p], K_0)\ \text{immediate pure trans. trdeg } 1:\ \nexists\, V_K\text{-hom } A \to \mathcal{O}_{L,w_L}\ \text{into any Henselian dense overfield.}
+\]
+\noindent\textbf{Plain-English Statement.} In positive characteristic, can every immediate valuation extension of transcendence degree 1 be written as a filtered union of smooth subalgebras over its base valuation ring? We construct an explicit Hahn-series counterexample over K = K$_0$($\varepsilon$\textasciicircum{}\{1/p\textasciicircum{}$\infty$\}) showing the answer is NO when the base is non-defectless: no finitely generated V\_K-subalgebra containing the defect element lifts to any Henselian dense overfield, contrasting sharply with smooth algebras.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Directly sharpens Popescu's recent N\'eron--Desingularization program (arXiv:2206.00472, 2507.06743) in positive characteristic by exhibiting a concrete, machine-verified trdeg-1 immediate counterexample where relative ind-smoothness over a non-defectless valuation ring fails completely.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Inside HahnSeries (ZInvPSubring p) K$_0$, set K = K$_0$($\varepsilon$\textasciicircum{}\{1/p\textasciicircum{}$\infty$\}) and adjoin u = z $-$ $\eta$ where z satisfies the Kuhlmann Artin--Schreier defect equation z\textasciicircum{}p $-$ z = $\varepsilon$\textasciicircum{}\{-1\} and $\eta$ is a Liouville-gap series transcendental over K. The extension K(u)/K is pure transcendental and immediate, yet any V\_K-hom from a subalgebra containing \{y, X$_1$\} into a Henselian dense overfield forces an Artin--Schreier root of $\varepsilon$\textasciicircum{}\{-1\}, contradicting Kuhlmann defect non-solvability.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} Unconditional in Lean for every prime p $\ge$ 2 and every characteristic-p field K$_0$; refutes relative ind-smoothness over non-defectless V\_K, while leaving open absolute ind-smoothness over the regular ground field K$_0$.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W9NonBirationalUnwind.popescu\_relative\_indSmooth\_refutation} (L3891), \texttt{W9NonBirationalUnwind.popescu\_trans\_immediate} (L3824), \texttt{W9NonBirationalUnwind.uPopescu\_transcendental\_over\_kuhlmannBase} (L3726), \texttt{W9NonBirationalUnwind.standard\_smooth\_relDimOne\_lifts\_to\_henselian} (L2519).\par
+\begin{lstlisting}
+theorem popescu_relative_indSmooth_refutation
+    (K₀ : Type*) [Field K₀] (p : ℕ) [hp : Fact p.Prime] [CharP K₀ p] :
+    let wK := (hahnZInvPVal K₀ p).comap (kuhlmannBase K₀ p).val.toRingHom
+    let wT := (hahnZInvPVal K₀ p).comap (popescuTransField K₀ p).val.toRingHom
+    let cK : kuhlmannBase K₀ p := ⟨epsRootHahn K₀ p 1, IntermediateField.subset_adjoin K₀ _ ⟨1, rfl⟩⟩
+    have hcK_lt : wK cK < 1 := by
+      change hahnZInvPVal K₀ p (epsRootHahn K₀ p 1) < 1
+      rw [hahnZInvPVal_lt_one_iff]
+      right; rw [epsRootHahn, HahnSeries.order_single one_ne_zero]; exact zInvPRoot_pos p 1
+    letI : Algebra (ValRing wK) (ValRing wT) :=
+      RingHom.toAlgebra
+        { toFun := fun v => ⟨algebraMap (kuhlmannBase K₀ p) (popescuTransField K₀ p) v.1, v.2⟩
+          map_one' := Subtype.ext (map_one _)
+          map_mul' := fun _ _ => Subtype.ext (map_mul _ _ _)
+          map_zero' := Subtype.ext (map_zero _)
+          map_add' := fun _ _ => Subtype.ext (map_add _ _ _) }
+    ∃ y X₁ : ValRing wT,
+      y ^ p - algebraMap (ValRing wK) (ValRing wT) (⟨cK, hcK_lt.le⟩ ^ (p - 1)) * y - 1 =
+    -- ...
+\end{lstlisting}
+
+\phantomsection\label{thm:2}
+\thmcard{2}{S}{94}{Complete Global 1-Variable General Rational All-Length Artin--Schreier--Witt W\_n Classification}{Frontier B (Perfect L / W\_n)}{9}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (94/100):} Publishability 24/25 \textbar\ Unconditionality 19/20 \textbar\ Surprise 18/20 \textbar\ Proof Depth 20/20 \textbar\ Cross-Frontier Impact 13/15.}\par\vspace{2pt}
+\[
+\forall p \ge 2,\; n \ge 1,\; G \in L[X],\; W \in W_n(L[X]_G)^m:\ \operatorname{im}_{\wp_n}(W|_D) = \bigcup_{k=1}^{N} (a_k + V_k^\perp) \subseteq (W_n(L)/\wp_n W_n(L))^m.
+\]
+\noindent\textbf{Plain-English Statement.} Evaluate any tuple of length-n Witt vectors of rational functions f(X)/g(X) on any pole-free domain of a perfect Henselian valued field of characteristic p. Even when denominators fail to split over the field and Witt carries couple all n layers nonlinearly, the joint Artin--Schreier--Witt image is ALWAYS a finite union of affine Z/p\textasciicircum{}nZ-cosets --- proving total global tameness in one variable.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} A complete structural theorem in non-Archimedean Berkovich geometry and Artin--Schreier--Witt cohomology over perfect valued fields (covering finite and infinite residue fields satisfying hFinRes\_E, with zero hNotTriv assumption), directly answering Mariana Vicar\'{\i}a's positive-track mirror question in full 1-variable rational generality.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Pass to a finite perfect splitting extension E/L of G, decompose the Berkovich projective line into finitely many pole balls, open annuli, and vertex spheres, lift both open-annulus M = max(M$_1$, M$_2$) Laurent cancellation and vertex-sphere Gauss-residue rigidity to all n $\ge$ 1 via inductive V-shift Witt layer peeling, and descend from E to L via zero-Galois finite-index Witt descent.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} Unconditional in Lean for all primes p $\ge$ 2, all Witt lengths n $\ge$ 1, split or non-split G $\in$ L[X], and arbitrary pole-free-ball-invariant domains D (including arbitrary balls and annuli); requires a finite perfect splitting extension (E, v\_E) with hFinRes\_E.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W9PerfectWnGlobalBivar.rat1\_general\_global\_finite\_union\_cosets\_Wn} (L3474), \texttt{W9PerfectWnGlobalBivar.rat1\_annulus\_collapsed\_offset\_Wn} (L1035), \texttt{W9PerfectWnGlobalBivar.rat1\_vertex\_sphere\_collapsed\_Wn} (L3323), \texttt{W9PerfectWnGlobalBivar.rat1\_poly\_frac\_global\_finite\_union\_cosets\_Wn} (L3938), \texttt{W9PerfectWnGlobalBivar.rat1\_poly\_frac\_ball\_annulus\_finite\_union\_cosets\_Wn} (L3997).\par
+\begin{lstlisting}
+theorem rat1_general_global_finite_union_cosets_Wn
+    [PerfectRing L p] [PerfectRing E p] [FiniteDimensional L E]
+    (hv_ext : ∀ x : L, vE (algebraMap L E x) = v x)
+    (hHensel : ∀ u : L, v u < 1 → InWP p u)
+    (hHensel_E : ∀ u : E, vE u < 1 → InWP p u)
+    (hNontriv : ∃ π : L, π ≠ 0 ∧ v π < 1)
+    (hFinRes_E : ∃ S : Finset E, ∀ u : E, HasValGe vE u 0 → ∃ s ∈ S, ASEq p u s)
+    {r n m : ℕ} (hr : 1 ≤ r) (hn : 1 ≤ n) {G : Polynomial L}
+    {aG : E} (haG : aG ≠ 0) {α : Fin r → E} (hα_inj : Function.Injective α) {e : Fin r → ℕ}
+    (he_pos : ∀ j : Fin r, 1 ≤ e j)
+    (hG_split : G.map (algebraMap L E) = Polynomial.C aG * ∏ j : Fin r, (Polynomial.X - Polynomial.C (α j)) ^ e j)
+    (W : Fin m → Wn p n (Localization.Away G))
+    (D : Set L)
+    (hD_poleFree : ∀ x ∈ D, G.eval x ≠ 0)
+    (hD_ball : ∀ x₀ ∈ D, ∀ x : L, HasValGt v (x - x₀) (poleRadius (L := L) vE hr α x₀) → x ∈ D) :
+    ∃ (N : ℕ) (S : Fin N → Submodule (ZMod (p ^ n)) (Fin m → ZMod (p ^ n)))
+      (a : Fin N → Fin m → Wn p n L),
+      ∀ ξ : Fin m → Wn p n L,
+    -- ...
+\end{lstlisting}
+
+\phantomsection\label{thm:3}
+\thmcard{3}{S}{93}{APF Truncation-Ring Collapse: R\_half $\cong$ R\_1 and R(L\textasciicircum{}\{elem-p\}) $\cong$ R\_1 Literally as Rings}{Frontier A (Tilting / R\_1)}{7}{Parametric Lean + Paper}
+{\footnotesize\noindent\textbf{Rubric (93/100):} Publishability 24/25 \textbar\ Unconditionality 17/20 \textbar\ Surprise 20/20 \textbar\ Proof Depth 18/20 \textbar\ Cross-Frontier Impact 14/15.}\par\vspace{2pt}
+\[
+\text{APF gap } (p-1)c_K + p \ge (1+\varepsilon)p^K \implies R_{\mathrm{tower}} \xrightarrow{\;\sim\;} R_1\ \text{as rings};\quad \text{in particular } R_{\mathrm{half}} \cong R_1 \cong R(L^{\mathrm{elem}\text{-}p}).
+\]
+\noindent\textbf{Plain-English Statement.} Why did twenty consecutive first-order invariants fail to distinguish the truncated perfectoid ring R\_1 from the much larger wild Artin--Schreier tower ring R\_half? Because any arithmetically profinite (APF) tower with a positive Herbrand conductor gap collapses via Teichm\"uller uniformizer limits to a literal ring isomorphism with R\_1 --- isolating non-APF towers like M\_crit as the sole genuine testbed.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Reveals an unexpected equal-characteristic Fontaine--Wintenberger rigidity theorem for truncated perfectoid rings: adjoining infinitely many wild extensions with growing Herbrand breaks changes neither the isometry class of the completed perfectoid field nor its t-truncation ring.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Formalize the abstract APFTowerRing axioms encoding the Fontaine--Wintenberger norm-field uniformizer compatibility, construct the explicit bijection to R1Quot p via p-adic digit matching on truncated layers, and verify the exact Herbrand conductor formulas showing M\_half and M\_\{AS,all\} satisfy the APF gap for all primes p $\ge$ 2.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} The abstract isomorphism apfTowerRingEquiv and all Herbrand conductor bounds are unconditionally Lean-verified for all primes p $\ge$ 2; the K\"ahler-different verification that M\_half / L\textasciicircum{}\{elem-p\} instantiate APFTowerRing is a paper proof in Wave 7 REPORT.md \S{}1.3.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W7R1Completeness.apfTowerRingEquiv} (L818), \texttt{W7R1Completeness.herbrand\_Mhalf\_apf\_gap} (L1034), \texttt{W7R1Completeness.herbrand\_MASall\_apf\_gap} (L1071), \texttt{W7R1Completeness.herbrand\_all\_prime\_elem\_p\_gap} (L1086).\par
+\begin{lstlisting}
+/-- **TARGET 1A — FLAGSHIP THEOREM 1.1 (Equal-Characteristic APF Truncation-Ring Collapse):**
+For EVERY prime $p \ge 2$ and EVERY APF tower ring `T : APFTowerRing p R`, the canonical map
+`T.toRingHom : R1Quot p →+* R` is a **BIJECTIVE RING ISOMORPHISM** `R1Quot p ≃+* R`!
+In particular, EVERY strictly APF wild $p$-tower over $\mathbb{F}_p((t))$ with residue field
+$\mathbb{F}_p$ (including $R_{\mathrm{half}}$ and $R(L^{\mathrm{elem}\text{-}p})$!) collapses
+literally to $R_1$ as a ring! -/
+def apfTowerRingEquiv {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R]
+    (T : APFTowerRing p R) : R1Quot p ≃+* R := by
+\end{lstlisting}
+
+\phantomsection\label{thm:4}
+\thmcard{4}{S}{92}{Exact Coupled All-Length Artin--Schreier--Witt W\_n Coset Theorem \& Multivariable Polydisk / Laurent Classification}{Frontier B (Perfect L / W\_n)}{8}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (92/100):} Publishability 23/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 17/20 \textbar\ Proof Depth 19/20 \textbar\ Cross-Frontier Impact 13/15.}\par\vspace{2pt}
+\[
+\operatorname{im}_{\wp_n}\!\bigl(W|_{B^\circ(x_0,\rho)}\bigr) = a_0 + V_{\mathrm{coll}}^\perp \subseteq (W_n(L)/\wp_n W_n(L))^m,\quad \operatorname{im}_{\wp_n}(W_{\mathrm{Laur}}|_D) = \bigcup_{k=1}^N (a_k + V_k^\perp).
+\]
+\noindent\textbf{Plain-English Statement.} Over any perfect rank-1 Henselian valued field of characteristic p, the joint image of any tuple of length-n Witt vectors of multivariable polynomials on an open polydisk is a single exact affine Z/p\textasciicircum{}nZ-coset (zero carry tracking needed!), and for multivariable Laurent polynomials on any valuation-invariant torus domain it is always a finite union of affine cosets.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Provides a clean, carry-free structural theory of arbitrary-length Artin--Schreier--Witt equations over perfect valued fields, unifying 1-variable polynomials, multivariable polydisks, global L\textasciicircum{}k, and multivariable Laurent tori across all primes p $\ge$ 2 and all n $\ge$ 1.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Bypass explicit Witt carry polynomials entirely via subring functoriality of truncated Witt vectors, Smith Normal Form over Z/p\textasciicircum{}nZ, injective monomial-curve weight scaling to reduce k variables to 1 variable on polydisks, and derivative-free clearing-denominators shifts + finite-index stabilization on Laurent shells.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2, all Witt lengths n $\ge$ 1, and all dimensions k $\ge$ 1; Laurent finite-union theorem assumes finite residue Artin--Schreier quotient hFinRes.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{PerfectWittAllLength.exact\_coupled\_Wn\_image} (L3841), \texttt{PosHeisLII.exact\_multivar\_Wn\_polydisk\_image} (L8504), \texttt{W8PerfectRationalWn.mvLaurent\_valuation\_domain\_finite\_union\_cosets\_Wn} (L1339), \texttt{W7PerfectGlobal.exact\_multivar\_Wn\_global\_image} (L420), \texttt{PerfectWittAllLength.exact\_coupled\_Wn\_mixed\_boolean\_iff} (L4638).\par
+\begin{lstlisting}
+/-- **MAIN THEOREM (`exact_coupled_Wn_image` — All-Length Survival of Coupled `W_n` Coset Image):**
+Over ANY perfect rank-1 valued field `(L, v)` of characteristic `p` with `𝔪_L ⊆ ℘_1(L)` and
+nontrivial valuation (covering both `𝔽_q((t))^perf` and `\widehat{𝔽_q((t))^perf}`), for EVERY
+Witt length `n ≥ 1`, the joint image of `m` arbitrary coupled polynomial length-`n` Witt rows
+`W_1(x), ..., W_m(x) ∈ W_n(L[X])` on an open ball `B°(x₀, r)` in `(W_n(L) / ℘_n(W_n(L)))^m` is
+**EXACTLY** the `ℤ/p^nℤ`-submodule coset cut out by `wnCollapsedSubmodule v p (shift W x₀) r`! -/
+theorem exact_coupled_Wn_image
+    (hHensel : ∀ u : L, v u < 1 → InWP p u)
+    (hNontriv : ∃ π : L, π ≠ 0 ∧ v π < 1)
+    {n m : ℕ} (hn : 1 ≤ n)
+    (W : Fin m → Wn p n (Polynomial L)) (x₀ : L) (r : ℝ) (ξ : Fin m → Wn p n L) :
+    (∃ x : L, HasValGt v (x - x₀) r ∧ ∀ i : Fin m, WnEq p n (wnEval p (W i) x) (ξ i)) ↔
+    (∀ c ∈ wnCollapsedSubmodule v p (fun i => wnShift p (W i) x₀) r,
+      WnEq p n (wnLinComb p (fun i => wnEval p (W i) x₀) c) (wnLinComb p ξ c)) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:5}
+\thmcard{5}{S}{91}{Sharp Pure-Rational Zero-Equality IP, Plane-Curve 1-Step W\_1 IP, \& Exact TP\_2 Dichotomy Over Perfect L}{Frontier B (Perfect L / W\_n)}{8}{Constructive Refutation}
+{\footnotesize\noindent\textbf{Rubric (91/100):} Publishability 24/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 20/20 \textbar\ Proof Depth 14/20 \textbar\ Cross-Frontier Impact 13/15.}\par\vspace{2pt}
+\[
+\bigl((x-y)^{-1} \in \wp(L)\bigr)\ \text{and}\ \bigl(\exists y,\, y^p - a^{p-1}y = a^{p+1} \land by \in \wp(L)\bigr)\ \text{have }\mathrm{IP} \iff L \neq \wp(L);\quad (xy - d \in \wp(L))\ \text{has }\mathrm{TP}_2 \iff [L:\wp(L)] = \infty.
+\]
+\noindent\textbf{Plain-English Statement.} While every fixed-denominator rational W\_n system is tame (a finite union of affine cosets), allowing a pole to move with a parameter immediately shatters arbitrary finite sets: even the single parameter-free rational atom (x $-$ y)\textasciicircum{}\{-1\} $\in$ $\wp$(L), or a single existential quantifier on a nodal curve with one W\_1 atom, has the Independence Property (IP) whenever L $\ne$ $\wp$(L), and TP\_2 holds iff [L : $\wp$(L)] = $\infty$.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Pinpoints the exact model-theoretic NIP/IP and NTP\_2/TP\_2 phase transition in characteristic-p valued fields (complementing Kaplan--Scanlon--Wagner 2011), showing IP arises with zero field-equality atoms and separating F\_p((t))\textasciicircum{}\{perf\} from Hahn fields via TP\_2.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} For any subset S $\subseteq$ Fin n, choose exponentially separated valuation scales using a non-Artin--Schreier witness $\alpha_0$ $\notin$ $\wp$(L) and construct explicit parameters whose pairwise differences isolate $\alpha_0$ precisely on indices in S while pushing all other terms into $\mathfrak{m}$\_L $\subseteq$ $\wp$(L) (for TP\_2, use infinitely many F\_p-independent non-$\wp$ witnesses, and conversely apply Pigeonhole when [L : $\wp$(L)] < $\infty$).\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2 over any rank-1 char-p Henselian valued field (perfect or imperfect) with nontrivial valuation.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W8PerfectRationalWn.translation\_inv\_W1\_IP\_shattering} (L8838), \texttt{W8PerfectRationalWn.pure\_rational\_1var\_W1\_IP\_no\_equality} (L9165), \texttt{W7PerfectGlobal.plane\_curve\_single\_W1\_IP\_shattering} (L5462), \texttt{W7PerfectGlobal.minimal\_bilinear\_W1\_IP\_shattering} (L5250), \texttt{W7PerfectGlobal.minimal\_bilinear\_W1\_TP2\_array} (L5606), \texttt{W7PerfectGlobal.finite\_wp\_blocks\_bilinear\_TP2} (L5661).\par
+\begin{lstlisting}
+/-- **THEOREM 5D (Sharp Pure-Rational `IP` Boundary #1 — Parameter-Free Translation-Inversion Atom):**
+Over EVERY perfect rank-1 valued field `(L, v)` of characteristic `p ≥ 2` (arbitrary residue field!)
+with `hHensel`, `hNontriv`, and `∃ α₀, ¬ InWP p α₀`, the SINGLE parameter-free pure-rational atom
+$$\psi(x; y) \;\equiv\; (x \ne y \;\land\; (x - y)^{-1} \in \wp(L))$$
+has the **Independence Property (`IP`)** — shattering EVERY finite set `Fin n` (`n : ℕ`)!
+Contrast with Theorem 4D: fixing the poles gives a finite union of affine cosets (zero IP),
+whereas letting a single pole vary as a parameter `x` immediately births full `IP`! -/
+theorem translation_inv_W1_IP_shattering [PerfectRing L p]
+    (hHensel : ∀ u : L, v u < 1 → InWP p u)
+    (hNontriv : ∃ π : L, π ≠ 0 ∧ v π < 1)
+    (hNotTriv : ∃ α₀ : L, ¬ InWP p α₀)
+    (n : ℕ) :
+    ∃ a : Fin n → L, ∀ S : Finset (Fin n), ∃ y : L,
+      ∀ i : Fin n, y ≠ a i ∧ (InWP p (y - a i)⁻¹ ↔ i ∈ S) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:6}
+\thmcard{6}{S}{90}{Exact Dimension-4 Composite-Rank Cohen Engine, E\_0/K\_1 Inseparability Trap, \& Temkin p-Alteration Pushforward}{Frontier C Pos (d >= 4 LU / Unwinding)}{8}{Parametric Lean + Paper}
+{\footnotesize\noindent\textbf{Rubric (90/100):} Publishability 22/25 \textbar\ Unconditionality 17/20 \textbar\ Surprise 18/20 \textbar\ Proof Depth 19/20 \textbar\ Cross-Frontier Impact 14/15.}\par\vspace{2pt}
+\[
+\operatorname{trdeg}_{K_0} F = 4,\ \operatorname{rk}(w_F) \ge 2 \implies F \hookrightarrow_{\mathcal{L}_{\mathrm{val}}(t)} H^*;\quad \text{residual } d=4 \text{ wall} = \{\operatorname{rk}=1,\ \operatorname{rat.rk} \in \{1,2,3\}\text{ non-Abhyankar}\}.
+\]
+\noindent\textbf{Plain-English Statement.} In characteristic p, existential transfer between F\_p(t)\textasciicircum{}h and F\_p((t)) is open starting at transcendence degree 4 due to the 60-year Local Uniformization wall. We expose an algebraic inseparability trap in naive composite-rank lifting, bypass it with a diamond-free K\_0-algebra Cohen engine that transfers ALL composite-rank 4-folds, prove non-vacuity of the remaining rank-1 wall, and establish an all-dimension Temkin p-alteration pushforward.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Carves out every composite-rank 4-fold and every residue-preserving Temkin p-alteration (in all dimensions d $\ge$ 1) from the classic positive-characteristic local uniformization bottleneck, while exposing a subtle inseparability pitfall in coarsening arguments.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Prove [k\_\{w\_1\} : k\_\{w\_1\}\textasciicircum{}p] = p with basis \{1, TEX\_TBAR\_TOKEN$_0$, \ldots{}, TEX\_TBAR\_TOKEN$_0$\textasciicircum{}\{p-1\}\}, showing k\_\{w\_1\}/K\_1 is provably inseparable; bypass separability via diamond-free iterated Laurent fields IterLaurent K\_0 n and Pop largeness to chain two-step Cohen embeddings across composite ranks, and construct explicit Archimedean subgroups Z + TEX\_SQRT2\_TOKEN Z and Z + TEX\_SQRT2\_TOKEN Z + TEX\_SQRT3\_TOKEN Z proving non-vacuity of the rank-1 residual wall.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} The E\_0/K\_1 inseparability proof, Cohen composition engine, rank-1 group constructions, and assumption-parametric transfer wrappers are unconditionally Lean-verified; instantiating d $\le$ 3 Cossart--Piltant / Temkin smooth p-alterations uses cited literature as explicit hypotheses.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W8Dim4WallReduction.composite\_rank\_dim4\_cohen\_Lval\_transfer} (L1418), \texttt{W8Dim4WallReduction.dim4\_exact\_residual\_wall\_taxonomy} (L1720), \texttt{W8Dim4WallReduction.coarsening\_residue\_inseparable\_over\_K1} (L566), \texttt{W8Dim4WallReduction.temkin\_pAlteration\_cohen\_Lval\_transfer} (L1804), \texttt{W8Dim4WallReduction.exists\_rankOne\_group\_ratRk\_two\_and\_three} (L1640).\par
+\begin{lstlisting}
+theorem composite_rank_dim4_cohen_Lval_transfer
+    {K₀ M : Type u} [Field K₀] [Field M] [Algebra K₀ M]
+    {Γ₀ : Type v} [LinearOrderedCommGroupWithZero Γ₀]
+    {ΓM : Type w} [LinearOrderedCommGroupWithZero ΓM]
+    {Γ₁ : Type v} [LinearOrderedCommGroupWithZero Γ₁]
+    (v₀ : Valuation K₀ Γ₀) [HenselianLocalRing (ValRing v₀)]
+    (vM : Valuation M ΓM) [HenselianLocalRing (ValRing vM)]
+    (p : ℕ) [hp : Fact p.Prime] [CharP K₀ p] [CharP M p]
+    {t₀ : K₀}
+    (ht₀_ne : v₀ t₀ ≠ 0) (ht₀_lt : v₀ t₀ < 1)
+    (ht₀_max : ∀ a : K₀, v₀ a < 1 → v₀ a ≤ v₀ t₀)
+    (htM_ne : vM (algebraMap K₀ M t₀) ≠ 0)
+    (htM_lt : vM (algebraMap K₀ M t₀) < 1)
+    (htM_max : ∀ a : M, vM a < 1 → vM a ≤ vM (algebraMap K₀ M t₀))
+    (hM_max_grp : ∀ γ : ValGroup ΓM, γ < 1 → γ ≤ Units.mk0 (vM (algebraMap K₀ M t₀)) htM_ne)
+    (w₁ : Valuation M Γ₁)
+    (hcoarsen : IsCoarseningOf w₁ (stdCoarsen vM htM_ne (Units.val_lt_val.mp htM_lt) hM_max_grp))
+    (hLargeK₀ : IsLargeField K₀)
+    -- ...
+\end{lstlisting}
+
+\phantomsection\label{thm:7}
+\thmcard{7}{S}{89}{Total Collapse of Linear, Frobenius-Moore, \& Finite-Layer Separators in Non-APF RCrit p (All Primes p $\ge$ 2)}{Frontier A (Tilting / R\_1)}{9}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (89/100):} Publishability 22/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 18/20 \textbar\ Proof Depth 17/20 \textbar\ Cross-Frontier Impact 12/15.}\par\vspace{2pt}
+\[
+\ker(R_1/H \to \mathrm{RCrit}_p/H) = \mathbb{F}_p \cdot [1] \implies \mathrm{RCrit}_p \models \Phi_N \land \Theta_{\mathrm{AS}} \land \Theta_{\mathrm{Frob}}(f)\ (\forall N \ge 1,\ \forall f\text{ irred.},\ \deg f \ge 2)\ \land\ \mathrm{QE}(\mathcal{L}_{\mathrm{wild}}^{\mathrm{lin}}).
+\]
+\noindent\textbf{Plain-English Statement.} Passing to the perfected non-APF critical Artin--Schreier tower ring RCrit p splits the critical equation z\textasciicircum{}p $-$ t\textasciicircum{}\{1-1/p\}z = 1, yet we prove it kills NOTHING ELSE in R\_1/H: the kernel is strictly 1-dimensional (F\_p$\cdot$[1]). Consequently, every finite-layer Phi\_N, binary Theta\_AS, every degree-p\textasciicircum{}d irreducible Frobenius-Moore sentence Theta\_Frob, AND global linear L\_wild quantifier elimination all hold identically in RCrit p and R\_1 for every prime p $\ge$ 2.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Demonstrates an extraordinary algebraic rigidity phenomenon in equal-characteristic wild ramification: splitting a critical non-APF Artin--Schreier tower leaves every linear, finite-layer, and irreducible Frobenius-Moore first-order invariant completely intact across all primes.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Establish the all-prime, all-N Pascal cancellation identity asExtIter p K (t\textasciicircum{}\{1/p\textasciicircum{}N\}) * pascalPN p N K = t\textasciicircum{}\{1/p\textasciicircum{}N\}, extract exact dominant Artin--Schreier telescoping rays proving the 1-dim kernel, evaluate an AdjoinRoot(f)-valued ray functional where (1 $-$ $\omega$\textasciicircum{}\{-1\})\textasciicircum{}K $\ne$ 0 to preserve every irreducible Frobenius-Moore sentence, and push one stage forward to kill the scalar kernel and recover verbatim global linear L\_wild QE.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for every prime p $\ge$ 2, every N $\ge$ 1, and every irreducible f $\in$ F\_p[X] of degree $\ge$ 2; full first-order elementary equivalence RCrit p $\equiv$? R1Quot p remains open (narrowed to nonlinear coupled wild-inertia Sigma\_2/Pi\_2 pullback).\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W9RCritAcidTest.rcrit\_AS\_kernel\_iff} (L990), \texttt{W9RCritAcidTest.RCrit\_satisfies\_PhiN} (L1565), \texttt{W9RCritAcidTest.RCrit\_satisfies\_ThetaAS} (L1888), \texttt{W9RCritAcidTest.RCrit\_satisfies\_ThetaFrob} (L2006), \texttt{W9RCritAcidTest.RCrit\_Lwild\_linear\_QE\_global} (L2619).\par
+\begin{lstlisting}
+/-- **HEADLINE THEOREM 2 (All-Prime Exact 1-Dimensional Artin–Schreier Kernel Theorem):**
+For EVERY prime $p \ge 2$ and EVERY $c \in \mathrm{R1Quot}\,p$, the critical Artin–Schreier
+equation $z^p - \mathrm{toRCrit}\,p\,0\,(\beta) \cdot z = \mathrm{toRCrit}\,p\,0\,c$ is
+solvable in `RCrit p` **IF AND ONLY IF** $c \in H(\beta) + \mathbb{F}_p \cdot 1$ in `R1Quot p`! -/
+theorem rcrit_AS_kernel_iff (p : ℕ) [Fact p.Prime] (c : R1Quot p) :
+    (∃ z : RCrit p, z ^ p - toRCrit p 0 (betaR1 p) * z = toRCrit p 0 c) ↔
+    ∃ lam : ZMod p, InH p (c - mkScalar p lam) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:8}
+\thmcard{8}{S}{88}{Kato Logarithmic Refined Swan Conductor Defect-Zero Dichotomy \& Hasse--Schmidt $\partial$\textasciicircum{}\{[p\textasciicircum{}k]\} Verdict}{Frontier C Neg (Sigma\_3 / Wild Defect)}{8}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (88/100):} Publishability 23/25 \textbar\ Unconditionality 19/20 \textbar\ Surprise 18/20 \textbar\ Proof Depth 16/20 \textbar\ Cross-Frontier Impact 12/15.}\par\vspace{2pt}
+\[
+\mathrm{rsw}_{\log}(a) \neq 0 \implies \text{defectless } (e=p \lor f=p\text{ ferocious});\quad \text{Kuhlmann defect} \implies \mathrm{rsw}_{\log} = 0;\quad \partial^{[p^k]}(x^{p^{k+1}}) = 0.
+\]
+\noindent\textbf{Plain-English Statement.} Can higher Hasse--Schmidt derivations or Kato's logarithmic refined Swan conductor detect wild valuation defect? We prove both a sharp positive and negative verdict: nonzero logarithmic rsw forces the Artin--Schreier extension to be minimal and completely defectless (either ramified e = p or ferocious f = p), while vanishing identically on every Kuhlmann defect chain --- and Hasse--Schmidt derivations vanish identically on $\bigcap$ R\textasciicircum{}\{p\textasciicircum{}k\} while separating Wave 3's finite-level defect triple.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Settles a natural cross-disciplinary question linking Kato's wild ramification theory and Kuhlmann's valuation defect theory: logarithmic rsw is an exact detector of defectlessness, proving that defect extensions live strictly in the rsw-blind kernel.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Formalize iterative Hasse--Schmidt derivations via Lucas's theorem to prove $\partial$\textasciicircum{}\{[p\textasciicircum{}k]\}(x\textasciicircum{}p) = ($\partial$\textasciicircum{}\{[p\textasciicircum{}\{k-1\}]\} x)\textasciicircum{}p and exact vanishing on p\textasciicircum{}$\infty$-towers; define Kato's logarithmic rsw via leading pole differential non-vanishing and prove that non-vanishing implies irreducibility with either prime-to-p ramification or inseparable residue jump (zero defect).\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2; also formally proves via purely\_ramified\_hs\_exponential\_blowup that exponential Hasse--Schmidt blowup is neither necessary for defect nor sufficient for residue-field enlargement.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W8Sigma3WildDefect.kato\_log\_rsw\_nonzero\_implies\_as\_minimal\_and\_defectless\_dichotomy} (L3895), \texttt{W8Sigma3WildDefect.kato\_log\_rsw\_vanishes\_of\_as\_reducible} (L3839), \texttt{W8Sigma3WildDefect.hs\_deriv\_pow\_prime\_iff} (L3368), \texttt{W8Sigma3WildDefect.hs\_deriv\_vanishes\_on\_pInf\_tower} (L3424), \texttt{W8Sigma3WildDefect.wave3\_defect\_triple\_laurentSeries\_separation} (L3680).\par
+\begin{lstlisting}
+/-- **Kato's Logarithmic `rsw` Non-Vanishing Forces AS-Minimality & Exact Defectless Dichotomy ($d = 1$):**
+Under the same completely general hypotheses (`(F, w)` char-`p` valued field of ANY dimension $d \ge 1$
+and ANY rank, `D : HasseSchmidtDeriv F` with `∀ z, w (D.d 1 z) ≤ w z`, and `1 < w a`):
+If Kato's logarithmic refined Swan conductor is NONZERO (`w (D.d 1 a) = w a`), then:
+1. **`a` is strictly AS-minimal** ($\forall u \in F,\; w(a) \le w(a - (u^p - u))$), so NO Kuhlmann
+   defect reduction chain can exist;
+2. **`a ∉ ℘(F)`** ($\forall u \in F,\; u^p - u \neq a$), so $X^p - X - a$ is irreducible of degree $p$;
+3. **Exact Defectless Dichotomy ($d = 1$):**
+   - **Either $e = p$ (ramified, residue-preserving):** $w(a) \notin \Gamma_F^p$ ($\forall b \in F,\; w(b)^p \neq w(a)$),
+   - **Or $f = p$ (ferocious / inseparable residue jump, directly matching Pod 1 `#33`):**
+     $\exists b \in F^\times,\; w(b)^p = w(a)$ such that $c := a / b^p \in \mathcal{O}_w^\times$
+     satisfies $\forall d \in \mathcal{O}_w,\; w(c - d^p) = 1$, i.e., $\bar c \notin k_w^p$. -/
+theorem kato_log_rsw_nonzero_implies_as_minimal_and_defectless_dichotomy {F : Type*} [Field F]
+    {Γ : Type*} [LinearOrderedCommGroupWithZero Γ]
+    (w : Valuation F Γ) (p : ℕ) [hp : Fact p.Prime] [CharP F p]
+    (D : HasseSchmidtDeriv F) (hlog : ∀ z : F, w (D.d 1 z) ≤ w z)
+    {a : F} (hwa : 1 < w a) (hrsw : w (D.d 1 a) = w a) :
+    (∀ u : F, w a ≤ w (a - (u ^ p - u))) ∧
+    -- ...
+\end{lstlisting}
+
+\phantomsection\label{thm:9}
+\thmcard{9}{S}{88}{Two-Sided Fixed-(1,1) $\Sigma$\_3 Saturation Equivalence via Valued-Field Disjoint-Ball Quantifier Compression}{Frontier C Pos (d >= 4 LU / Unwinding)}{7}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (88/100):} Publishability 22/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 17/20 \textbar\ Proof Depth 16/20 \textbar\ Cross-Frontier Impact 13/15.}\par\vspace{2pt}
+\[
+H \equiv_{\exists\forall_1\exists_1}^{\mathcal{L}_{\mathrm{val}}(t)} K \;\Longleftrightarrow\; \exists\,\sigma : K \hookrightarrow H^*,\ \sigma(K) \prec_{\forall_1\exists_1}^{\mathcal{L}_{\mathrm{val}}(t)} H^*\quad (\text{all chars } p \ge 2).
+\]
+\noindent\textbf{Plain-English Statement.} Usually, testing existential-universal-existential ($\Sigma$\_3) transfer between valued fields requires unboundedly many universal variables because conjunctions grow the quantifier arity. We introduce Valued-Field Disjoint-Ball Quantifier Compression: using disjoint valuation balls, any finite conjunction of $\forall$\_1$\exists$\_d formulas packs into a SINGLE $\forall$\_1$\exists$\_d formula with zero arity growth --- recovering an exact two-sided saturation equivalence at m = 1, d = 1!\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} A crisp, purely model-theoretic theorem for valued fields of arbitrary characteristic that eliminates arity blowup in fixed-m $\forall\exists$-types and gives an exact two-sided semantic characterization of $\Sigma$\_3(1,1) elementary equivalence.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Partition the universal variable y across pairwise disjoint valuation neighborhoods of distinct field points (handling characteristic 2 cleanly without dividing by 2) to multiplex finitely many $\forall$\_1$\exists$\_d formulas into one formula of identical arity, then run the standard compactness + $\omega_1$-saturation diagram argument.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean across all characteristics (including p = 2) for any nontrivial valued fields with an existential embedding.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W7Sigma3Abhyankar.forall\_exists\_conj\_compress} (L888), \texttt{W7Sigma3Abhyankar.sigma3\_dimOne\_equiv\_iff\_sigma\_ae\_elem} (L1180), \texttt{W7Sigma3Abhyankar.sigma3\_fixedM\_anyD\_equiv\_iff\_sigma\_ae\_upward} (L543).\par
+\begin{lstlisting}
+/-- **Valued-Field Disjoint-Ball Quantifier Compression (`m ≥ 1`, FIXED `m` AND FIXED `d`!):**
+In EVERY valued field `(M, v, t)` with `0 < v(t) < 1` (zero Henselianity, zero characteristic
+assumption!), ANY finite list `l` of `ValQFFormula (r + (m + 1)) d` formulas compresses into a
+**SINGLE** `ValQFFormula (r + (m + 1)) d` formula `Φ` with **ZERO** increase in `m + 1` or `d`:
+$$\Big(\forall \varphi \in l,\; \forall \bar y \in M^{m+1},\; \exists \bar x \in M^d,\; \varphi(\bar z, \bar y, \bar x)\Big)
+  \;\Longleftrightarrow\;
+  \Big(\forall \bar y \in M^{m+1},\; \exists \bar x \in M^d,\; \Phi(\bar z, \bar y, \bar x)\Big).$$ -/
+theorem forall_exists_conj_compress {r m d : ℕ} (l : List (ValQFFormula (r + (m + 1)) d)) :
+    ∃ Φ : ValQFFormula (r + (m + 1)) d,
+      ∀ {M : Type u} [Field M] {Γ₀ : Type v} [LinearOrderedCommGroupWithZero Γ₀]
+        (v : Valuation M Γ₀) (t : M), v t ≠ 0 → v t < 1 →
+        ∀ z : Fin r → M,
+          (∀ φ ∈ l, ∀ y : Fin (m + 1) → M, ∃ x : Fin d → M, φ.eval v t (Fin.append z y) x) ↔
+          (∀ y : Fin (m + 1) → M, ∃ x : Fin d → M, Φ.eval v t (Fin.append z y) x) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:10}
+\thmcard{10}{S}{87}{Unconditional All-Prime FO Separation of Unperfected RCritUnperf p vs. Perfected RCrit p Non-Isomorphism}{Frontier A (Tilting / R\_1)}{8}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (87/100):} Publishability 21/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 19/20 \textbar\ Proof Depth 15/20 \textbar\ Cross-Frontier Impact 12/15.}\par\vspace{2pt}
+\[
+\mathrm{RCritUnperf}_p \not\equiv_{\mathcal{L}_{\mathrm{ring}}} R_1;\qquad \mathrm{RCrit}_p \not\cong_{\mathrm{ring}} R_1\ \land\ \mathrm{RCrit}_p \preceq_\exists R_1^{\mathcal{U}}\quad (\forall p \ge 2).
+\]
+\noindent\textbf{Plain-English Statement.} Two versions of the critical non-APF tower ring behave completely differently: the unperfected direct limit RCritUnperf p is unconditionally separated from R\_1 by the simple first-order sentence $\forall$x $\exists$y, y\textasciicircum{}p = x (Frobenius fails at an exact minimal exponent 2p\textasciicircum{}\{K-1\} $-$ 1), whereas its perfection RCrit p is NOT isomorphic to R\_1 as a ring (realizing a bi-infinite critical chain omitted by R\_1) yet embeds existentially closed into the ultrapower R\_1\textasciicircum{}U!\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Resolves the non-APF perfectoid truncation dichotomy across all primes p $\ge$ 2 and pins down RCrit p vs. R1Quot p as the sharp, non-isomorphic yet existentially closed acid test for completeness of Th(R\_1).\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} For RCritUnperf p, track exact minimal non-p-divisible support exponent e\_K = 2p\textasciicircum{}\{K-1\} $-$ 1 with coefficient ($-$1)\textasciicircum{}\{K$-$2\} $\ne$ 0 to refute surjectivity of x $\mapsto$ x\textasciicircum{}p in FirstOrder.Language.ring. For perfected RCrit p, show every element of R1Quot p has bounded backward critical chain length (omitting the $\omega$-type realized by RCrit p), while building an explicit stagewise ring embedding RCrit p $\hookrightarrow$ R1Ultra p that is existentially closed.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2, using Mathlib's FirstOrder.Language.ring.Sentence for the formal FO separation of RCritUnperf p.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W8R1NonAPF.RCritUnperf\_separated\_from\_R1\_and\_RCrit} (L1508), \texttt{W8R1NonAPF.RCritUnperf\_not\_frobenius\_surjective} (L861), \texttt{W8R1NonAPF.RCrit\_not\_ringEquiv\_R1} (L2894), \texttt{W8R1NonAPF.rcritToUltra\_existentially\_closed} (L1325), \texttt{W8R1NonAPF.rcrit\_pi2\_criterion} (L1412).\par
+\begin{lstlisting}
+/-- **HEADLINE FIRST-ORDER SEPARATION (`RCritUnperf p ≢ R1Quot p` AND `RCritUnperf p ≢ RCrit p`, ALL Primes $p \ge 2$):**
+In pure `FirstOrder.Language.ring`, the $\forall\exists$ Frobenius-surjectivity sentence
+`frobSurjSentence p` ($\forall x\,\exists y,\, y^p = x$) holds in BOTH `R1Quot p` and `RCrit p`,
+yet FAILS in the unperfected non-APF tower `RCritUnperf p`! -/
+theorem RCritUnperf_separated_from_R1_and_RCrit (p : ℕ) [Fact p.Prime]
+    [FirstOrder.Ring.CompatibleRing (R1Quot p)]
+    [FirstOrder.Ring.CompatibleRing (RCrit p)]
+    [FirstOrder.Ring.CompatibleRing (RCritUnperf p)] :
+    (R1Quot p ⊨ frobSurjSentence p) ∧
+    (RCrit p ⊨ frobSurjSentence p) ∧
+    ¬ (RCritUnperf p ⊨ frobSurjSentence p) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:11}
+\thmcard{11}{S}{86}{Exact 3-Way Popescu N\'eron-Desingularization \& Existential Transfer Equivalence}{Frontier C Pos (d >= 4 LU / Unwinding)}{9}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (86/100):} Publishability 22/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 16/20 \textbar\ Proof Depth 15/20 \textbar\ Cross-Frontier Impact 13/15.}\par\vspace{2pt}
+\[
+\bigl(\sigma(K_0) \prec_\exists^{\mathcal{L}_{\mathrm{val}}(t)} H^*\bigr) \;\Longleftrightarrow\; \bigl(K_0 \prec_\exists^{\mathcal{L}_{\mathrm{ring}}} \mathcal{O}_{H^*,w}\bigr) \;\Longleftrightarrow\; \forall A \le_{\mathrm{fg}} \mathcal{O}_{H^*,w},\ A \text{ locally factors through } K_0((T_1))\cdots((T_s)).
+\]
+\noindent\textbf{Plain-English Statement.} When does F\_p(t)\textasciicircum{}h (or any char-p valued field K\_0) embed existentially into a coarsened saturated model H* in the full valuation language L\_val(t)? We prove an exact 3-way equivalence: L\_val(t)-existential closedness is literally equivalent to pure-ring existential closedness inside the valuation ring O\_\{H*,w\}, and BOTH are equivalent to local factorization of every finitely generated K\_0-subalgebra through iterated Laurent series rings IterLaurent K\_0 s.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Provides a clean, exact dictionary between positive-characteristic existential decidability / transfer and Popescu-style local desingularization into iterated Laurent rings, making clear that non-birational smoothing over K\_0 is both sufficient and necessary.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Combine uniform division-free O\_v-definability (eliminating valuation atoms to integral ring equations), Pop largeness of K\_0 (specializing IterLaurent K\_0 s back to K\_0), and the realization of every ring-existential witness in O\_\{H*,w\} as a 0-dimensional specialization when K\_0 $\prec$\_$\exists$ O\_\{H*,w\}.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2 and all Henselian char-p ground fields K\_0 with uniformizer t.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W9NonBirationalUnwind.sigma\_ec\_Lval\_iff\_ring\_ec\_iff\_local\_iterLaurent\_factorizable} (L4255), \texttt{W9NonBirationalUnwind.nonbirational\_cohen\_Lval\_transfer} (L107), \texttt{W9NonBirationalUnwind.nonbirational\_overfield\_indSmooth\_Lval\_transfer} (L141).\par
+\begin{lstlisting}
+theorem sigma_ec_Lval_iff_ring_ec_iff_local_iterLaurent_factorizable
+    {K₀ H : Type u} [Field K₀] [Field H] [Algebra K₀ H]
+    {Γ₀ : Type v} [LinearOrderedCommGroupWithZero Γ₀]
+    {ΓH : Type w} [LinearOrderedCommGroupWithZero ΓH]
+    {Γw : Type v} [LinearOrderedCommGroupWithZero Γw]
+    (v₀ : Valuation K₀ Γ₀) [HenselianLocalRing (ValRing v₀)]
+    (vH : Valuation H ΓH) [HenselianLocalRing (ValRing vH)]
+    (w : Valuation H Γw)
+    (htriv : ∀ c : K₀, c ≠ 0 → w (algebraMap K₀ H c) = 1)
+    (p : ℕ) [hp : Fact p.Prime] [CharP K₀ p] [CharP H p]
+    {t₀ : K₀}
+    (ht₀_ne : v₀ t₀ ≠ 0) (ht₀_lt : v₀ t₀ < 1)
+    (ht₀_max : ∀ a : K₀, v₀ a < 1 → v₀ a ≤ v₀ t₀)
+    (htH_ne : vH (algebraMap K₀ H t₀) ≠ 0)
+    (htH_lt : vH (algebraMap K₀ H t₀) < 1)
+    (htH_max : ∀ a : H, vH a < 1 → vH a ≤ vH (algebraMap K₀ H t₀))
+    (hLargeK₀ : IsLargeField K₀)
+    (hLargeLaurent : ∀ (L : Type u) [Field L], IsLargeField (LaurentSeries L)) :
+    -- ...
+\end{lstlisting}
+
+\phantomsection\label{thm:12}
+\thmcard{12}{S}{85}{Global Imperfect Odd-p vs. Char-2 Bilinear Hyperquadric Dichotomy \& Sharp Moving-Depth Washout}{Frontier C Neg (Sigma\_3 / Wild Defect)}{7}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (85/100):} Publishability 21/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 20/20 \textbar\ Proof Depth 13/20 \textbar\ Cross-Frontier Impact 11/15.}\par\vspace{2pt}
+\[
+\text{Odd } p \ge 3:\ \operatorname{im}_{\wp}(X, Y, tXY)\big|_{K^2} \text{ cuts out } c = ab;\qquad p = 2:\ \text{collapses globally via } (t^{-6},\, t^{-3}+t^4).
+\]
+\noindent\textbf{Plain-English Statement.} On imperfect F\_p((t)), the simple Artin--Schreier triple (X, Y, t X Y) cuts out the non-affine bilinear hyperquadric c = a$\cdot$b on the open polydisk m\_K\textasciicircum{}2 for every prime p --- yet globally on all of K $\times$ K, characteristic 2 and odd primes split dramatically! For every odd prime p $\ge$ 3, c = a$\cdot$b survives GLOBALLY on K $\times$ K, whereas at p = 2 it collapses completely via the explicit witness U = t\textasciicircum{}\{-6\}, V = t\textasciicircum{}\{-3\} + t\textasciicircum{}4; and under moving-depth scaling, hyperquadrics survive up to depth p (4 at p = 2) and wash out completely at p + 1 (5 at p = 2).\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} A remarkably crisp characteristic-2 vs. odd-p phase transition in imperfect Laurent series fields, paired with the exact dual-number F\_p[$\varepsilon$]/($\varepsilon$\textasciicircum{}2) polydisk law and sharp moving-depth washout thresholds.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Analyze the p-adic valuation parity of polar cancellations in z\_1\textasciicircum{}p $-$ z\_1 = X, z\_2\textasciicircum{}p $-$ z\_2 = Y: for odd p, leading pole degrees of X Y cannot collide with t\textasciicircum{}\{-1\} mod p, forcing exact residue multiplication c = ab globally; at p = 2, even-exponent squares permit a direct resonance cancelling the cross-term. For moving depth d, exhibit exact ray cancellations once d $\ge$ p + 1 (d $\ge$ 5 for p = 2).\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean across all primes p $\ge$ 2 for K = F\_p((t)), sharply contrasted in the same file with global surjectivity over perfect L.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W7ImperfectBilinear.imperfect\_odd\_p\_global\_bilinear\_hyperquadric} (L685), \texttt{W7ImperfectBilinear.imperfect\_char2\_global\_bilinear\_collapse} (L858), \texttt{W7ImperfectBilinear.imperfect\_Fp\_polydisk\_bilinear\_dual\_numbers} (L265), \texttt{W7ImperfectBilinear.moving\_bilinear\_washout\_odd\_p\_ge\_succ} (L1353), \texttt{W7ImperfectBilinear.moving\_bilinear\_H\_S4\_S3\_S2\_indistinguishable} (L933).\par
+\begin{lstlisting}
+/-- **THEOREM 3A.2a (Global `K × K` Odd-Prime Bilinear Hyperquadric — Zero Ball Restriction!):**
+For **EVERY odd prime `p ≥ 3`** and **EVERY `a b c : ZMod p`** with `a ≠ 0` and `b ≠ 0`,
+even over **ALL of `K × K`** (with zero valuation/polydisk restriction!), the pure-ring system
+`(U, V, t U V)` cuts out the exact bilinear hyperquadric `c = a * b` on `(a t⁻², b t⁻², c t⁻³)`:
+$$( \exists U, V \in \mathbb{F}_p((t)),\; U \equiv a t^{-2} \land V \equiv b t^{-2} \land t U V \equiv c t^{-3} \pmod{\wp} ) \iff c = a \cdot b.$$
+(Note that at `p = 3`, `c t⁻³ ≡ c t⁻¹ mod ℘`; for `p ≥ 5`, `-3` is its own prime-to-`p` ray.) -/
+theorem imperfect_odd_p_global_bilinear_hyperquadric (hp3 : 3 ≤ p)
+    {a b : ZMod p} (ha : a ≠ 0) (hb : b ≠ 0) (c : ZMod p) :
+    (∃ U V : K p,
+      ASEq p U (HahnSeries.single (-2) a) ∧
+      ASEq p V (HahnSeries.single (-2) b) ∧
+      ASEq p (HahnSeries.single 1 1 * (U * V)) (HahnSeries.single (-3) c)) ↔ c = a * b := by
+\end{lstlisting}
+
+\section{Tier A: Major Standalone Theorems (72--84)}
+\phantomsection\label{thm:13}
+\thmcard{13}{A}{84}{Uniform All-Prime Division-Free O\_v-Definability, Unconditional d = 1 LU Transfer, \& Compactness--Krasner $\Sigma$\_3 Barrier}{Frontier C Pos (d >= 4 LU / Unwinding)}{6}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (84/100):} Publishability 21/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 15/20 \textbar\ Proof Depth 16/20 \textbar\ Cross-Frontier Impact 12/15.}\par\vspace{2pt}
+\[
+\mathcal{O}_v \text{ uniformly }\exists\text{- and }\forall\text{-def. } (\forall p \ge 2);\qquad H \equiv_{\exists\forall_{d=1}}^{\mathcal{L}_{\mathrm{val}}(t)} K;\qquad \text{Krasner-open + compact } \Sigma_3 \text{ transfers unconditionally.}
+\]
+\noindent\textbf{Plain-English Statement.} Establishes three foundational positive-track theorems inside Lean: a uniform, division-free, zero-case-split $\exists$ and $\forall$ ring definition of the valuation ring O\_v across ALL primes p $\ge$ 2; an unconditional d = 1 Local Uniformization \& Pop-largeness existential transfer over imperfect char-p K\_0; and the Compactness--Krasner Barrier proving that NO Krasner-open existential formula over a compact quantifier domain can ever separate F\_p(t)\textasciicircum{}h from F\_p((t)) at $\Sigma$\_3.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Forms the core Lean formalization backbone for positive-characteristic existential transfer and shows why any future $\Sigma$\_3 undecidability coding over F\_p((t)) MUST escape either compactness or Krasner openness.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Use $\ell$-th powers ($\ell$ = 3 for p = 2, $\ell$ = 2 for p > 2) to define O\_v without division; formalize Frobenius-linear functionals + bivariate Newton--Hensel lifting to specialize 1-dimensional valuations into K\_0((T)) and pull back via Pop largeness; combine the topological tube lemma with density of H in K for the Compactness--Krasner barrier.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} All Lean theorems are 100\% unconditional across all primes p $\ge$ 2; the extension to d = 2, 3 (Abhyankar/Lipman, Cossart--Piltant) is documented in the companion paper synthesis.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{PosLUBarrier.mem\_valRing\_iff\_exists\_and\_forall\_all\_primes} (L449), \texttt{PosLUBarrier.exists\_forall\_dimOne\_transfer\_Lval} (L4748), \texttt{PosLUBarrier.compact\_krasner\_exists\_forall\_exists\_transfer} (L4853), \texttt{PosLUBarrier.exists\_forall\_equiv\_iff\_sigma\_ec} (L1221), \texttt{PosLUBarrier.finite\_cartier\_rank\_collapses\_to\_coeffField} (L1571).\par
+\begin{lstlisting}
+/-- **All-Prime Packaged Uniform $\exists$- and $\forall$-Definability of $\mathcal{O}_v$ (`valDefExp p`):**
+Applies simultaneously to EVERY prime $p \ge 2$ ($\ell = 2$ for $p > 2$, $\ell = 3$ for $p = 2$). -/
+theorem mem_valRing_iff_exists_and_forall_all_primes (v : Valuation K Γ₀)
+    [HenselianLocalRing (ValRing v)]
+    (p : ℕ) [hp : Fact p.Prime] [CharP K p]
+    {t : K} (ht_ne : v t ≠ 0) (ht_lt : v t < 1)
+    (ht_max : ∀ x : K, v x < 1 → v x ≤ v t) (x : K) :
+    (x ∈ ValRing v ↔ ∃ y : K, y ^ valDefExp p = 1 + t * x ^ valDefExp p) ∧
+    (x ∈ ValRing v ↔ ∀ z : K, z ^ valDefExp p ≠ (t * x) ^ valDefExp p + t) :=
+\end{lstlisting}
+
+\phantomsection\label{thm:14}
+\thmcard{14}{A}{84}{Universal k-Variable Tropical Complement \& Arbitrary-Degree Residually Smooth Curve Box W\_n Engines}{Frontier B (Perfect L / W\_n)}{9}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (84/100):} Publishability 21/25 \textbar\ Unconditionality 19/20 \textbar\ Surprise 15/20 \textbar\ Proof Depth 18/20 \textbar\ Cross-Frontier Impact 11/15.}\par\vspace{2pt}
+\[
+\forall k, n \ge 1,\ G \in L[X_1,\dots,X_k]:\ \operatorname{im}_{\wp_n}(W|_{D_{\mathrm{trop}}(G)})\text{ finite union of cosets};\quad \forall\text{ smooth } G \in \mathcal{O}_L[X,Y]:\ \operatorname{im}_{\wp_n}(W|_{\mathcal{O}_L^2 \setminus V(G)})\text{ finite union of cosets.}
+\]
+\noindent\textbf{Plain-English Statement.} Extending 1-variable rational W\_n classification to higher dimensions requires two completely general engines: (1) on the open tropical complement of ANY polynomial G in k variables (arbitrary degree, smooth or singular), the joint W\_n-image is ALWAYS a finite union of affine Z/p\textasciicircum{}nZ-cosets (not even needing Henselianity beyond hHensel); and (2) via simplified Newton contraction, the same holds on the ENTIRE integral box O\_L\textasciicircum{}2 \textbackslash\{\} \{G = 0\} for EVERY residually smooth 2-variable curve of arbitrary degree and genus!\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Provides reusable multivariate non-Archimedean tropical and Hensel-smooth straightening machinery for arbitrary-length Witt cohomology over perfect valued fields.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} For tropical complements, write G = c$\cdot$X\textasciicircum{}q$\cdot$(1 + $\Delta$) with $\Delta$ strictly positive valuation on each monomial-dominance chamber and expand geometric series into Laurent approximants. For smooth curves on O\_L\textasciicircum{}2, cover by finitely many residue polydisks via hFinResidue, straighten smooth points via simplified Newton polynomials Y\_M(X, Z) with contraction val(Y\_M(x, G(x,y)) $-$ y) $\ge$ (M+1)$\varepsilon$, and apply the abstract Laurent-approximable family W\_n engine.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2, all n $\ge$ 1, and arbitrary degree/genus; Theorem 3B uses only hFinRes (no IsHenselianVal), while smooth integral box Theorem 3E uses IsHenselianVal v + hFinResidue.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W9PerfectWnGlobalBivar.mvRat\_tropical\_complement\_finite\_union\_cosets\_Wn} (L4805), \texttt{W9PerfectWnGlobalBivar.rat2\_smooth\_integral\_box\_finite\_union\_cosets\_Wn} (L6934), \texttt{W9PerfectWnGlobalBivar.mvLaurent\_approx\_family\_finite\_union\_cosets\_Wn} (L4965), \texttt{W9PerfectWnGlobalBivar.hensel\_smooth\_newton\_contraction} (L5704).\par
+\begin{lstlisting}
+/-- **COROLLARY 3A' (Universal Multivariable Open Tropical-Complement $W_n$ Theorem — ALL `k ≥ 1`, ALL `n ≥ 1`!):**
+For **EVERY** dimension `k`, **EVERY** Witt length `n ≥ 1`, **EVERY** nonzero polynomial
+`G : MvPolynomial (Fin k) L` (arbitrary degree, smooth, singular, elliptic, wild inseparable, or
+hyperplane arrangement!), and **EVERY** rational Witt tuple `W : Fin m → Wn p n (Localization.Away (mvPolyToLaurent G))`:
+on the ENTIRE open tropical-complement domain `D_trop(G) ⊆ (Lˣ)^k` where `G` has a unique minimal-valuation
+monomial, the joint $W_n$-image of `W` is **ALWAYS** a **FINITE UNION OF AFFINE `ℤ/p^nℤ`-COSETS**! -/
+theorem mvRat_tropical_complement_finite_union_cosets_Wn [PerfectRing L p]
+    (hHensel : ∀ u : L, v u < 1 → InWP p u)
+    (hNontriv : ∃ π : L, π ≠ 0 ∧ v π < 1)
+    (hFinRes : ∃ S : Finset L, ∀ u : L, HasValGe v u 0 → ∃ s ∈ S, ASEq p u s)
+    {n k m : ℕ} (hn : 1 ≤ n)
+    (G : MvPolynomial (Fin k) L)
+    (W : Fin m → Wn p n (Localization.Away (mvPolyToLaurent G))) :
+    let H : MvLaurent k L := mvPolyToLaurent G
+    let D_trop : Set (Fin k → L) :=
+      {x : Fin k → L | (∀ j : Fin k, x j ≠ 0) ∧
+        ∃ q ∈ H.coeff.support, ∀ q' ∈ H.coeff.support, q' ≠ q →
+          addVal v (H.coeff q) + mvLaurentDotR q (fun j => addVal v (x j)) <
+    -- ...
+\end{lstlisting}
+
+\phantomsection\label{thm:15}
+\thmcard{15}{A}{83}{Complete Nonstandard Saturated Spine Collapse, Double Annihilator Duality, \& Bi-Infinite Critical Chains}{Frontier A (Tilting / R\_1)}{9}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (83/100):} Publishability 20/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 17/20 \textbar\ Proof Depth 15/20 \textbar\ Cross-Frontier Impact 11/15.}\par\vspace{2pt}
+\[
+\mathrm{RCrit}^{\mathcal{U}}_p \models \mathrm{R1SaturatedSpineAxioms}_p:\ I_\infty = \operatorname{Ann}(P_{\mathrm{std}}),\ P_{\mathrm{std}} = \operatorname{Ann}(I_\infty),\ I_\infty^2 = 0,\ \text{and BOTH } R_1^{\mathcal{U}}/P_{\mathrm{std}},\ \mathrm{RCrit}^{\mathcal{U}}/P_{\mathrm{std}} \text{ have }\mathbb{Z}\text{-chains.}
+\]
+\noindent\textbf{Plain-English Statement.} Inside the nonprincipal ultrapowers R\_1\textasciicircum{}U and RCrit\textasciicircum{}U, the prime standard ideal P\_std and the square-zero infinitesimal radical I\_$\infty$ satisfy exact Double Annihilator Duality (I\_$\infty$ = Ann(P\_std) and P\_std = Ann(I\_$\infty$)), with wild non-tame residue domain R*/P\_std. Remarkably, RCrit\textasciicircum{}U satisfies EVERY postulate of R1SaturatedSpineAxioms, AND both R\_1\textasciicircum{}U/P\_std and RCrit\textasciicircum{}U/P\_std contain nonzero Z-indexed bi-infinite critical chains --- proving that the $\omega$-type separating RCrit $\not\cong$ R\_1 completely washes out in ultrapowers!\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Crystallizes the exact nonstandard model-theoretic anatomy of truncated perfectoid rings and explains rigorously why candidate recursive axiomatization T\_\{R\_1\}\textasciicircum{}\{cand\} cannot yet distinguish RCrit p from R\_1.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Construct the nonprincipal ultrapowers via Filter.Germ omegaUltra, prove Principal Annihilator Duality and exact mutual annihilator characterizations by ultraproduct diagonalization, establish wild subcritical non-tameness of RCritUltra / P\_std via a 5-line Frobenius-p\textasciicircum{}\{n+1\}-lift reduction to RCrit\_alpha0\_not\_split, and build explicit diagonal Z-chains in both coarsened quotients.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2; shows why coarsened-spine axioms alone do not separate RCrit from R\_1, isolating coupled nonlinear wild-inertia types in R*/P\_std as the exact completeness frontier.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W9RCritAcidTest.RCritUltra\_satisfies\_spineAxioms} (L3560), \texttt{W9RCritAcidTest.RCritUltra\_quot\_PStd\_has\_biInf\_critChain} (L3633), \texttt{W9RCritAcidTest.R1Ultra\_quot\_PStd\_has\_biInf\_critChain} (L3681), \texttt{W8R1NonAPF.PStdUltra\_eq\_ann\_IInfUltra} (L4309), \texttt{W7R1Completeness.R1Ultra\_mod\_PStd\_wild\_subcrit} (L4783).\par
+\begin{lstlisting}
+/-- **HEADLINE THEOREM 5B (`RCritUltra p` Satisfies Full `R1SaturatedSpineAxioms p`, All Primes $p \ge 2$):**
+The nonprincipal ultrapower `RCritUltra p` of the perfected non-APF critical tower ring satisfies
+the ENTIRE Wave 8 `R1SaturatedSpineAxioms p` bundle (`PAD`, prime `P_std`, nontrivial square-zero
+`I_inf`, exact Double Annihilator Duality `I = Ann(P)` & `P = Ann(I)`, `1 ∉ H`, `H + I_inf = univ`,
+AND non-tameness of `RCritUltra p / P_std`)! -/
+def RCritUltra_satisfies_spineAxioms (p : ℕ) [Fact p.Prime] :
+    R1SaturatedSpineAxioms p (RCritUltra p) where
+  P := PStdRCritUltra p
+\end{lstlisting}
+
+\phantomsection\label{thm:16}
+\thmcard{16}{A}{82}{Popescu Ind-Smooth Transfer vs. Singular Complete-Intersection Zariski-Density No-Go}{Frontier C Pos (d >= 4 LU / Unwinding)}{8}{Parametric Lean + Paper}
+{\footnotesize\noindent\textbf{Rubric (82/100):} Publishability 21/25 \textbar\ Unconditionality 17/20 \textbar\ Surprise 17/20 \textbar\ Proof Depth 15/20 \textbar\ Cross-Frontier Impact 12/15.}\par\vspace{2pt}
+\[
+\text{Ind-smooth } \mathcal{O}_v \implies \mathcal{L}_{\mathrm{val}}(t)\text{-transfer};\qquad X^p - t_0 Y^p = 0\ (t_0 \notin K_0^p) \text{ has } (0,0) \text{ yet zero } K_0\text{-points with } Y \neq 0.
+\]
+\noindent\textbf{Plain-English Statement.} How much weaker than full birational Local Uniformization can a desingularization hypothesis be and still yield existential transfer? We prove that Popescu ind-smoothness suffices completely (carving out all purely transcendental immediate and defectless separable rank-1 4-folds from the d = 4 wall!), while formally proving why Popescu's ind-Complete-Intersection theorem for char-p algebraic defect fails Pop largeness: X\textasciicircum{}p $-$ t\_0 Y\textasciicircum{}p = 0 has a singular point at (0,0) yet zero K\_0-points in \{Y $\ne$ 0\}.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Cleanly separates what works (ind-smooth / defectless) from what fails (singular complete intersections / algebraic defect) in the interface between Popescu's theorem and Pop largeness.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Eliminate L\_val(t) formulas to integral ring systems, verify tame $\ell$-th root witnesses are standard \'etale (Jacobian unit), lift smooth K\_0-points via Pop largeness + explicit power-series truncation clearance, and prove directly that t\_0 $\notin$ K\_0\textasciicircum{}p forces Y = 0 on X\textasciicircum{}p $-$ t\_0 Y\textasciicircum{}p = 0 over K\_0.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} Both the ind-smooth transfer engine and the singular CI no-go are Lean-verified for all primes p $\ge$ 2 and all d $\ge$ 1; invoking Popescu arXiv:2507.06743 to instantiate HasIndSmoothCohenApprox on specific defectless extensions is parametric.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W8PopescuSmoothInd.indSmooth\_Lval\_transfer} (L286), \texttt{W8PopescuSmoothInd.etale\_valWitness\_jacobian\_unit} (L365), \texttt{W8PopescuSmoothInd.powerSeries\_truncation\_smooth\_clearance} (L432), \texttt{W8PopescuSmoothInd.singular\_ci\_point\_fails\_zariski\_density} (L598).\par
+\begin{lstlisting}
+theorem indSmooth_Lval_transfer
+    {K₀ M : Type u} [Field K₀] [Field M] [Algebra K₀ M]
+    {Γ₀ : Type v} [LinearOrderedCommGroupWithZero Γ₀]
+    {ΓM : Type w} [LinearOrderedCommGroupWithZero ΓM]
+    {Γw : Type v} [LinearOrderedCommGroupWithZero Γw]
+    (v₀ : Valuation K₀ Γ₀) [HenselianLocalRing (ValRing v₀)]
+    (vM : Valuation M ΓM) [HenselianLocalRing (ValRing vM)]
+    (w : Valuation M Γw)
+    (htriv : ∀ c : K₀, c ≠ 0 → w (algebraMap K₀ M c) = 1)
+    (p : ℕ) [hp : Fact p.Prime] [CharP K₀ p] [CharP M p]
+    {t₀ : K₀}
+    (ht₀_ne : v₀ t₀ ≠ 0) (ht₀_lt : v₀ t₀ < 1)
+    (ht₀_max : ∀ a : K₀, v₀ a < 1 → v₀ a ≤ v₀ t₀)
+    (htM_ne : vM (algebraMap K₀ M t₀) ≠ 0)
+    (htM_lt : vM (algebraMap K₀ M t₀) < 1)
+    (htM_max : ∀ a : M, vM a < 1 → vM a ≤ vM (algebraMap K₀ M t₀))
+    (hLargeK₀ : IsLargeField K₀)
+    (hLargeLaurent : ∀ (L : Type u) [Field L], IsLargeField (LaurentSeries L))
+    -- ...
+\end{lstlisting}
+
+\phantomsection\label{thm:17}
+\thmcard{17}{A}{82}{Generalized Mixed-Rank Katz--Gabber (W-Disj) Rigidity, Solvable W\_n Towers, vs. Degree-1 Berkovich Cover Counterexample}{Frontier C Neg (Sigma\_3 / Wild Defect)}{9}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (82/100):} Publishability 20/25 \textbar\ Unconditionality 19/20 \textbar\ Surprise 18/20 \textbar\ Proof Depth 15/20 \textbar\ Cross-Frontier Impact 10/15.}\par\vspace{2pt}
+\[
+\text{Poly / Solvable } W_n\text{ tower (W-Disj)} \implies \text{polar rigidity \& } H^*\text{-transfer};\qquad \text{Rational (W-Disj)} \implies H^*\text{-transfer YES, global single-branch rigidity FAILS at deg } 1.
+\]
+\noindent\textbf{Plain-English Statement.} Can a finite disjunction of wildly ramified Artin--Schreier or solvable Witt-tower branches cover a punctured ball without a single branch splitting? For arbitrary mixed-rank additive/Artin--Schreier polynomials and arbitrary-depth solvable W\_n towers we prove strict polar rigidity and transfer to H* --- YET for rational functions P\_i/Q\_i, global single-branch section rigidity breaks already at DEGREE 1 across all primes via a Berkovich open cover, while transfer to H* STILL succeeds!\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Maps the exact razor-sharp boundary of wild Artin--Schreier disjunctions (W-Disj) across polynomial, solvable tower, bounded-domain, and rational regimes.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} For polynomial/Laurent branches, construct a single Lucas-shifted witness u = t\textasciicircum{}\{-M\} + t\textasciicircum{}\{-(M-s)\} escaping all nontrivial branches simultaneously, and iterate finite-tree pruning for depth-n solvable towers. For general rational P\_i/Q\_i, isolate finite pole clusters for H*-transfer, while exhibiting an explicit 3-branch degree-1 cover \{y\textasciicircum{}\{-1\}, (y$-$1)\textasciicircum{}\{-1\}, \ldots{}\} that covers the valuation ring without any single branch holding globally.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2, arbitrary mixed ranks r\_i $\ge$ 1, and arbitrary solvable tower depth n $\in$ N.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W8Sigma3WildDefect.additive\_disj\_polar\_rigidity} (L1610), \texttt{W8Sigma3WildDefect.solvable\_as\_tower\_noncompact\_transfer} (L2384), \texttt{W9DefectCISeparator.additive\_disj\_general\_rational\_stdCoarsen\_transfer} (L2586), \texttt{W9DefectCISeparator.rational\_berkovich\_cover\_breaks\_global\_section\_rigidity} (L2879), \texttt{W8Sigma3WildDefect.finite\_index\_bounded\_disj\_covers\_ball} (L2095).\par
+\begin{lstlisting}
+theorem additive_disj_polar_rigidity
+    (v : Valuation K₀ Γ₀) [HenselianLocalRing (ValRing v)]
+    (p : ℕ) [hp : Fact p.Prime] [CharP K₀ p]
+    {t : K₀} (ht0 : v t ≠ 0) (ht1 : v t < 1)
+    (hgen : ∀ c : K₀, c ≠ 0 → ∃ m : ℤ, v c = ((Units.mk0 (v t) ht0) ^ m : ValGroup Γ₀))
+    (hcartier : ∀ a : K₀, ∃ c : Fin p → K₀, a = ∑ i : Fin p, c i ^ p * t ^ (i : ℕ))
+    {k : ℕ} (L : Fin k → SeparableAdditiveOp K₀)
+    (P : Fin k → Polynomial K₀) (hP0 : ∀ i, (P i).coeff 0 = 0)
+    (b : Fin k → K₀) (g : Fin k → K₀ → K₀) (N : ℕ)
+    (hg_tend : ∀ i : Fin k, ∀ γ : Γ₀, 0 < γ → ∃ N' : ℕ, ∀ y : K₀, y ≠ 0 → v y ≤ v t ^ N' → v (g i y) < γ)
+    (hdisj : ∀ y : K₀, y ≠ 0 → v y ≤ v t ^ N →
+      ∃ i : Fin k, ∃ x : K₀, (L i).eval p x = (P i).eval y⁻¹ + b i + g i y) :
+    ∃ i : Fin k,
+      (∃ Q : Polynomial K₀, Q.coeff 0 = 0 ∧ P i = (L i).evalPoly p Q) ∧
+      (∃ α : K₀, (L i).eval p α = b i) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:18}
+\thmcard{18}{A}{81}{Global 2-Variable Elliptic \& Singular Cubic Curve All-Length W\_n Classifications}{Frontier B (Perfect L / W\_n)}{9}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (81/100):} Publishability 21/25 \textbar\ Unconditionality 19/20 \textbar\ Surprise 14/20 \textbar\ Proof Depth 18/20 \textbar\ Cross-Frontier Impact 9/15.}\par\vspace{2pt}
+\[
+\forall p \ge 2,\; n \ge 1,\; G \in \{E_{\mathrm{Weier,smooth}},\ Y^2-X^3,\ Y^2-X^3-X^2\}:\ \operatorname{im}_{\wp_n}(W|_{L^2 \setminus V(G)}) = \bigcup_{k=1}^N (a_k + V_k^\perp).
+\]
+\noindent\textbf{Plain-English Statement.} Moves the Artin--Schreier--Witt classification from affine lines to genuine algebraic curves of genus 0 and 1! For EVERY residually smooth integral 5-coefficient Weierstrass cubic --- including char-2 supersingular good-reduction curves Y$^2$ + Y = X$^3$ + aX + b, residually smooth char-2 ordinary curves, and odd-p good-reduction elliptic curves --- as well as the singular cuspidal cubic Y$^2$ = X$^3$ and nodal cubic Y$^2$ = X$^3$ + X$^2$ in ALL characteristics p $\ge$ 2, the FULL GLOBAL W\_n-image on L$^2$ \textbackslash\{\} \{G = 0\} is a finite union of affine Z/p\textasciicircum{}nZ-cosets.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} First machine-verified global all-length Artin--Schreier--Witt classification on genus-1 elliptic curves and singular plane cubics over perfect valued fields across every characteristic p $\ge$ 2.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Cover the exterior of every integral 5-coefficient Weierstrass cubic uniformly via the formal-group infinity chart X = S\textasciicircum{}\{-2\}U, Y = S\textasciicircum{}\{-3\}U + tropical dominance + Hensel straightening at U = 1; glue with Theorem 3E on O\_L\textasciicircum{}2 (using the resultant identity for odd-p good reduction, $\partial$\_Y $\equiv$ 1 for char-2 supersingular, and explicit blowup Y = XT linearizing the node at (0,0) for the nodal cubic).\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all p $\ge$ 2 and all n $\ge$ 1 under PerfectRing L p, IsHenselianVal v (not even needed for cuspidal cubic), and hFinResidue.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W9PerfectWnGlobalBivar.rat2\_weierstrass\_smooth\_global\_finite\_union\_cosets\_Wn} (L10408), \texttt{W9PerfectWnGlobalBivar.rat2\_weierstrass\_exterior\_finite\_union\_cosets\_Wn} (L9896), \texttt{W9PerfectWnGlobalBivar.rat2\_elliptic\_char2\_global\_finite\_union\_cosets\_Wn} (L10465), \texttt{W9PerfectWnGlobalBivar.rat2\_elliptic\_odd\_good\_red\_global\_finite\_union\_cosets\_Wn} (L10530), \texttt{W9PerfectWnGlobalBivar.rat2\_nodal\_cubic\_global\_finite\_union\_cosets\_Wn} (L10683), \texttt{W9PerfectWnGlobalBivar.rat2\_cuspidal\_cubic\_global\_finite\_union\_cosets\_Wn} (L8107).\par
+\begin{lstlisting}
+theorem rat2_weierstrass_smooth_global_finite_union_cosets_Wn [PerfectRing L p]
+    (hHenselVal : IsHenselianVal v)
+    (hHensel : ∀ u : L, v u < 1 → InWP p u)
+    (hNontriv : ∃ π : L, π ≠ 0 ∧ v π < 1)
+    (hFinResidue : ∃ R : Finset L, (∀ r ∈ R, HasValGe v r 0) ∧
+      ∀ u : L, HasValGe v u 0 → ∃ r ∈ R, HasValGt v (u - r) 0)
+    {n m : ℕ} (hn : 1 ≤ n)
+    {c₁ c₂ c₃ c₄ c₆ : L}
+    (hc₁ : HasValGe v c₁ 0) (hc₂ : HasValGe v c₂ 0) (hc₃ : HasValGe v c₃ 0)
+    (hc₄ : HasValGe v c₄ 0) (hc₆ : HasValGe v c₆ 0)
+    (hSmooth : ∀ x₀ y₀ : L, HasValGe v x₀ 0 → HasValGe v y₀ 0 →
+      HasValGt v (MvPolynomial.eval ![x₀, y₀] (weierstrassPoly c₁ c₂ c₃ c₄ c₆)) 0 →
+      let Gs : MvPolynomial (Fin 2) L :=
+        MvPolynomial.bind₁ ![MvPolynomial.C x₀ + MvPolynomial.X (0 : Fin 2),
+          MvPolynomial.C y₀ + MvPolynomial.X (1 : Fin 2)] (weierstrassPoly c₁ c₂ c₃ c₄ c₆)
+      (Gs.coeff (Finsupp.single 1 1) ≠ 0 ∧ addVal v (Gs.coeff (Finsupp.single 1 1)) = 0) ∨
+      (Gs.coeff (Finsupp.single 0 1) ≠ 0 ∧ addVal v (Gs.coeff (Finsupp.single 0 1)) = 0))
+    (W : Fin m → Wn p n (Localization.Away (weierstrassPoly c₁ c₂ c₃ c₄ c₆))) :
+    -- ...
+\end{lstlisting}
+
+\phantomsection\label{thm:19}
+\thmcard{19}{A}{80}{Sharp All-Prime Perfection vs. Imperfect Boundary on a Fixed-Denominator Bad-Reduction Elliptic Family}{Frontier B (Perfect L / W\_n)}{9}{Constructive Refutation}
+{\footnotesize\noindent\textbf{Rubric (80/100):} Publishability 20/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 19/20 \textbar\ Proof Depth 11/20 \textbar\ Cross-Frontier Impact 10/15.}\par\vspace{2pt}
+\[
+\text{Perfect }(L,v) \implies F(s,u) = \Bigl(\frac{s}{\pi^2},\frac{s^p}{G_\pi(s,u)}\Bigr)\text{ globally }W_1\text{-surjective};\qquad \mathbb{Z}\text{-valued imperfect} \implies \frac{s}{\pi^2} \equiv_\wp a \Rightarrow \frac{s^p}{G_\pi} \in \mathcal{O}_L + \wp(L).
+\]
+\noindent\textbf{Plain-English Statement.} Is perfection genuinely needed for global 2-variable rational W\_1 collapse on a fixed curve, or is it just a proof artifact? On the explicit bad-reduction elliptic family G\_$\pi$(S, U) = S\textasciicircum{}p(U\textasciicircum{}p $-$ U) + $\pi$\textasciicircum{}\{-2\}S\textasciicircum{}\{p+1\} $-$ 2$\pi$\textasciicircum{}\{-1\}S\textasciicircum{}p + 1, we prove an exact all-prime dichotomy: over ANY perfect valued field (no Henselianity beyond hHensel, no finite residue field!), F(s, u) = (s/$\pi^2$, s\textasciicircum{}p/G\_$\pi$) is GLOBALLY W\_1-surjective onto (L/$\wp$(L))$^2$, whereas over ANY Z-valued imperfect field (like F\_p((t))), every target with pole order $\ge$ 2 forces the second coordinate into O\_L + $\wp$(L)!\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Delivers a crystal-clear, self-contained 2-variable demonstration that perfection is strictly essential for Artin--Schreier tameness even on a fixed-denominator rational map.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Use the all-prime identity G\_$\pi$(s, u)/s\textasciicircum{}p = (u + s\textasciicircum{}\{-1\})\textasciicircum{}p $-$ (u + s\textasciicircum{}\{-1\}) + (s $-$ $\pi$)$^2$/($\pi^2$ s). Over perfect L, iterated p\textasciicircum{}\{-k\}-th roots shrink any target $\xi_1$ $-$ $\pi^-^1$ into valuation > $-$v($\pi$)/2 so the error lies in m\_L $\subseteq$ $\wp$(L), yielding global surjectivity. Over Z-valued imperfect fields, discreteness of v(s) forces either v(s/$\pi^2$) $\ge$ $-$v($\pi$) or v(2$\pi^-^1$ $-$ s$^-^1$) $\ge$ $-$v($\pi$), blocking deep poles.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for every prime p $\ge$ 2; minimal hypotheses (no IsHenselianVal v, no hFinRes needed on either side).\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W9PerfectWnGlobalBivar.rat2\_bad\_red\_elliptic\_perfection\_surjective\_W1} (L11329), \texttt{W9PerfectWnGlobalBivar.rat2\_bad\_red\_elliptic\_imperfect\_obstruction} (L11492).\par
+\begin{lstlisting}
+/-- **THEOREM 4I.1 (Perfection-Driven Global $W_1$-Surjectivity on Bad-Reduction Elliptic Curve, ALL `p ≥ 2`!):**
+Consider the bad-reduction rational pair on `G_π(S, U) = S^p (U^p - U) + π⁻² S^{p+1} - 2 π⁻¹ S^p + 1`
+(which in char `2` specializes identically to `S²(U² - U) - π⁻² S³ + 1`):
+`F(S, U) = (S / π², S^p / G_π(S, U))`.
+Over ANY **perfect** valued field `(L, v)` of char `p ≥ 2` with `hHensel` and nontrivial uniformizer `π ∈ 𝔪_L \ {0}`
+(NO `IsHenselianVal v` and NO `hFinRes` needed!), the map `F` is **GLOBALLY SURJECTIVE** onto `(L / ℘(L))²`
+via iterated Frobenius root shrinking `frobInv p k`! -/
+theorem rat2_bad_red_elliptic_perfection_surjective_W1 [PerfectRing L p]
+    (hHensel : ∀ u : L, v u < 1 → InWP p u)
+    {π : L} (hπ_ne : π ≠ 0) (hπ_lt : v π < 1) :
+    ∀ ξ₁ ξ₂ : L, ∃ s u : L,
+      let G : L := s ^ p * (u ^ p - u) + π⁻¹ ^ 2 * s ^ (p + 1) - 2 * π⁻¹ * s ^ p + 1
+      s ≠ 0 ∧ G ≠ 0 ∧ ASEq p (s / π ^ 2) ξ₁ ∧ ASEq p (s ^ p / G) ξ₂ := by
+\end{lstlisting}
+
+\phantomsection\label{thm:20}
+\thmcard{20}{A}{80}{Two-Step Non-Model-Completeness Hierarchy \& Incompleteness of \{$\Phi$\_N\} $\cup$ \{$\Theta$'\_AS\} for Th(R\_1)}{Frontier A (Tilting / R\_1)}{7}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (80/100):} Publishability 20/25 \textbar\ Unconditionality 19/20 \textbar\ Surprise 16/20 \textbar\ Proof Depth 15/20 \textbar\ Cross-Frontier Impact 10/15.}\par\vspace{2pt}
+\[
+\mathrm{Th}(R_1) \text{ not MC in } \mathcal{L}_{\mathrm{ring}}\cup\{\mid\}\ (\forall p) \text{ nor } \mathcal{L}_{\mathrm{ring}}\cup\{\mid,P_{\mathrm{AS}}\}\ (p=2);\quad \{\Phi_N\} \cup \{\Theta'_{\mathrm{AS}}\} \not\vdash \Theta_{\mathrm{Moore}_4}.
+\]
+\noindent\textbf{Plain-English Statement.} Can Th(R\_1) be made model-complete by simply adding divisibility and a binary Artin--Schreier predicate? We prove NO in two explicit steps: Th(R\_1) is not model-complete in L\_ring $\cup$ \{|\} for any prime p $\ge$ 2 (via asExtEmbed), and at p = 2 STILL fails model completeness in L\_ring $\cup$ \{|, P\_AS\} (via moore4ExtEmbed killing Moore-4 while preserving/reflecting every binary AS equation!). Moreover, \{$\Phi$\_N\} $\cup$ \{$\Theta$'\_AS\} is provably incomplete for Th(R\_1), while linear L\_wild QE holds unconditionally.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Maps the exact model-completeness obstructions of truncated perfectoid rings, explaining why any complete QE language for R\_1 must include unbounded-degree Frobenius-Moore predicates.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Exhibit the non-elementary self-embedding asExtEmbed : R1Quot p $\hookrightarrow$ R1Quot p preserving | while splitting critical AS, and at p = 2 construct moore4ExtEmbed : R1Quot 2 $\hookrightarrow$ RM4Quot preserving and reflecting every binary Artin--Schreier equation across all 6 valuation regimes while killing ThetaMoore4 (and preserving all Phi\_N). Pair with B. H. Neumann coset covering for global linear L\_wild QE.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} R1\_not\_model\_complete\_Lring and R1\_Lwild\_linear\_QE\_global are Lean-verified for all primes p $\ge$ 2; the second step R1\_not\_model\_complete\_Lring\_div\_PAS and PhiN\_schema\_incomplete\_for\_R1 are Lean-verified at p = 2 (with all-prime paper generalization via prime-degree Frobenius groups).\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W7R1Completeness.R1\_not\_model\_complete\_Lring} (L1808), \texttt{W7R1Completeness.R1\_not\_model\_complete\_Lring\_div\_PAS} (L2826), \texttt{W7R1Completeness.PhiN\_schema\_incomplete\_for\_R1} (L1645), \texttt{W7R1Completeness.R1\_Lwild\_linear\_QE\_global} (L3473).\par
+\begin{lstlisting}
+/-- **TARGET 1B — HEADLINE THEOREM 2.1 ($\mathrm{Th}_{\mathcal{L}_{\mathrm{ring}}}(R_1)$ IS NOT MODEL-COMPLETE, ALL PRIMES $p \ge 2$):**
+For EVERY prime $p \ge 2$, the explicit first-order $\mathcal{L}_{\mathrm{ring}}$-embedding
+`emb := ringHomToLangEmbedding (asExtEmbed p) (asExtEmbed_injective p) : R1Quot p ↪[L_ring] R1Quot p`
+is **NON-ELEMENTARY** (and even preserves & reflects ring divisibility `∣`): the existential
+$\mathcal{L}_{\mathrm{ring}}$-formula `critASFormula p` (`∃ z, z^p - x_0 * z = 1`) fails at
+`betaR1 p` yet holds at `emb (betaR1 p)`. Thus $\mathrm{Th}(R_1)$ is NOT model-complete (and
+does NOT have quantifier elimination) in pure $\mathcal{L}_{\mathrm{ring}}$ or $\mathcal{L}_{\mathrm{ring}} \cup \{\mid\}$! -/
+theorem R1_not_model_complete_Lring (p : ℕ) [Fact p.Prime]
+    [FirstOrder.Ring.CompatibleRing (R1Quot p)] :
+    ∃ (emb : R1Quot p ↪[FirstOrder.Language.ring] R1Quot p)
+      (φ : FirstOrder.Language.ring.Formula (Fin 1)),
+      φ.IsExistential ∧
+      (∀ x y : R1Quot p, emb x ∣ emb y ↔ x ∣ y) ∧
+      ¬ φ.Realize (fun _ => betaR1 p) ∧
+      φ.Realize (fun _ => emb (betaR1 p)) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:21}
+\thmcard{21}{A}{79}{Complete Zero-Gap Heisenberg (f\_1, f\_2, f\_3) Dichotomy, Odd-p Quadratic Resonance, \& Simultaneous 2-Curve Surjectivity}{Frontier B (Perfect L / W\_n)}{6}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (79/100):} Publishability 19/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 16/20 \textbar\ Proof Depth 16/20 \textbar\ Cross-Frontier Impact 8/15.}\par\vspace{2pt}
+\[
+\forall p \ge 2,\ \forall\text{ uncollapsed } f_1,\ \forall (f_2, f_3, \alpha):\ \operatorname{im}_{\wp}(z_1 f_2 + f_3) \in \bigl\{\{[\beta_0]\},\; L/\wp(L)\bigr\}.
+\]
+\noindent\textbf{Plain-English Statement.} For any 2-step non-abelian Heisenberg Artin--Schreier system $\wp$(z\_1) = f\_1(x) $-$ $\alpha$, $\wp$(z\_2) = z\_1 f\_2(x) + f\_3(x) $-$ $\beta$ on an open ball over a perfect valued field, we close EVERY remaining gap: the $\beta$-image is EITHER a single point or ALL of L/$\wp$(L) (with a newly discovered odd-prime quadratic resonance collapse f\_2 = 2c(f\_1 $-$ $\alpha$), f\_3 = c(f\_1 $-$ $\alpha$)$^2$ collapsing via $\wp$(cz\_1$^2$)!), and two simultaneous uncollapsed nonlinear curves surject onto (L/$\wp$(L))$^2$ via B\'ezout + Chord--Newton freezing.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Completely classifies 2-step non-abelian nilpotent Artin--Schreier equations over perfect rank-1 valued fields with zero missing edge cases and uncovers a genuine char-p > 2 quadratic resonance phenomenon.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Develop the exact m-row Leibniz normal form and quadratic z\_1-shift equivalence, peel off collapsed f\_2 terms to expose the odd-p quadratic resonance obstruction, and handle all non-resonant cases via exact-shell Chord--Newton Freeze-and-Solve coupled with iterated B\'ezout perturbations.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean across all primes p $\ge$ 2, all uncollapsed f\_1, arbitrary (f\_2, f\_3, $\alpha$), and general nonconstant multipliers h\_1, h\_2.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{PosHeisLII.heisenberg\_general\_complete\_dichotomy} (L4651), \texttt{PosHeisLII.heisenberg\_odd\_prime\_quadratic\_resonance\_collapse} (L180), \texttt{PosHeisLII.two\_simultaneous\_nonlinear\_curves\_general\_h\_surjective} (L6245).\par
+\begin{lstlisting}
+theorem heisenberg_general_complete_dichotomy [PerfectRing L p]
+    (hHensel : ∀ u : L, v u < 1 → InWP p u)
+    (hHenselRoot : HasHenselSimpleRoot v)
+    (hNontriv : ∃ π : L, π ≠ 0 ∧ v π < 1)
+    (f₁ f₂ f₃ : Polynomial L) (x₀ : L) (r : ℝ)
+    (huncol1 : ¬ IsCollapsedAt v p (shiftPoly f₁ x₀) r)
+    (α : L) :
+    (∃ β₀ : L, ∀ β : L,
+      (∃ x z₁ : L, HasValGt v (x - x₀) r ∧ wp p z₁ = f₁.eval x - α ∧
+        ASEq p (z₁ * f₂.eval x + f₃.eval x) β) ↔ ASEq p β β₀) ∨
+    (∀ β : L, ∃ x z₁ : L, HasValGt v (x - x₀) r ∧ wp p z₁ = f₁.eval x - α ∧
+      ASEq p (z₁ * f₂.eval x + f₃.eval x) β) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:22}
+\thmcard{22}{A}{79}{Absolute K\_0-Unwinding of Kuhlmann Defect, Arbitrary-Depth \'Etal\'e AS Towers, \& Selective p-Basis Unwinding}{Frontier C Pos (d >= 4 LU / Unwinding)}{9}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (79/100):} Publishability 19/25 \textbar\ Unconditionality 19/20 \textbar\ Surprise 15/20 \textbar\ Proof Depth 15/20 \textbar\ Cross-Frontier Impact 11/15.}\par\vspace{2pt}
+\[
+K_0(\pi_N, z)\text{ 1D smooth},\ K_0(\pi_N, u)\text{ 2D std-étale }(\partial_{\pi_N} H \equiv 1 \bmod \mathfrak{m}_w);\quad \text{étale AS towers \& selective }p\text{-basis CIs unwind over }K_0.
+\]
+\noindent\textbf{Plain-English Statement.} Although relative ind-smoothness over non-defectless V\_K fails, breaking out to the regular ground field K\_0 works! We prove that finite stages of Kuhlmann's Artin--Schreier defect element z AND its transcendental perturbation u unwind absolutely over K\_0 into 1D smooth and 2D standard-\'etale charts, prove arbitrary-depth \'etale AS tower unwinding, selective p-basis unwinding of bilinear complete intersections, and simultaneous unwinding of coupled AS chains via single $\wp$\textasciicircum{}\{k+1\}-preimages.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Provides the first concrete positive families proving that non-birational absolute K\_0-unwinding inside (H*, w) genuinely overcomes char-p defect obstructions that stop birational local uniformization.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Write the finite-stage Kuhlmann defect equations with respect to the uniformizer $\pi$\_N so $\partial$\_\{$\pi$\_N\} H $\equiv$ 1 (mod m\_w) becomes a valuation unit; construct constructive multivariate power-series Artin--Schreier roots to iterate \'etale tower embeddings into IterLaurent K\_0 s; and expand selective p-basis coordinates to linearize bilinear complete intersections.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2, all stages N $\ge$ 1, and all chain depths k $\ge$ 0; multi-step coupled Kuhlmann/ferocious towers remain an active Wave 10 target.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W9NonBirationalUnwind.kuhlmann\_finiteStage\_z\_smooth\_param} (L1800), \texttt{W9NonBirationalUnwind.kuhlmann\_finiteStage\_u\_etale\_jacobian\_unit} (L1864), \texttt{W9NonBirationalUnwind.nonbirational\_as\_tower\_unwind\_Lval\_transfer} (L1700), \texttt{W9NonBirationalUnwind.selective\_pBasis\_unwind\_bilinear\_ci} (L2112), \texttt{W9NonBirationalUnwind.as\_coupled\_chain\_cascade\_and\_preimage\_unwind} (L2240).\par
+\begin{lstlisting}
+/-- **Absolute `K₀`-Unwinding of Kuhlmann Artin–Schreier Defect (`K₀(π_N, z)` Smooth 1D Chart!):**
+Even though `K(z)/K` (`K = K₀(ε^{1/p^∞})`, `z^p - z = ε⁻¹`) is a genuine degree-`p` Artin–Schreier
+defect extension (non-ind-smooth over `O_{K, w}`!), breaking out of `O_{K, w}` over `K₀` unwinds
+EVERY finite stage `K₀(π_N, z)` (`π_N^{p^N} = ε`) into a 1-dimensional smooth localized polynomial
+ring `K₀[v_N]_{(1 - v_N^{p-1})}` via `v_N := (z - e_N)⁻¹`:
+1. `w v_N < 1` and `w (1 - v_N^{p-1}) = 1` (unit denominator!),
+2. `π_N = v_N^p / (1 - v_N^{p-1})` and `ε = (v_N^p / (1 - v_N^{p-1}))^{p^N}`! -/
+theorem kuhlmann_finiteStage_z_smooth_param
+    {F : Type*} [Field F] {Γw : Type*} [LinearOrderedCommGroupWithZero Γw]
+    (w : Valuation F Γw) (p : ℕ) [hp : Fact p.Prime] [CharP F p]
+    {ε π_N z : F} {N : ℕ}
+    (hπ_ne : π_N ≠ 0) (hπ_lt : w π_N < 1)
+    (hπ_pow : π_N ^ (p ^ N) = ε)
+    (hz : z ^ p - z = ε⁻¹) :
+    let e_N : F := ∑ k ∈ Finset.range N, (π_N ^ (p ^ k))⁻¹
+    let v_N : F := (z - e_N)⁻¹
+    w v_N < 1 ∧ w (1 - v_N ^ (p - 1)) = 1 ∧
+      π_N = v_N ^ p / (1 - v_N ^ (p - 1)) ∧
+    -- ...
+\end{lstlisting}
+
+\phantomsection\label{thm:23}
+\thmcard{23}{A}{78}{Nottingham Automorphism Group G\_N $\le$ Aut(R\_1), Exact Fixed Rings, Sharp k-Fold Density, \& 3-Way $\exists\forall$ Separation}{Frontier A (Tilting / R\_1)}{6}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (78/100):} Publishability 20/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 15/20 \textbar\ Proof Depth 15/20 \textbar\ Cross-Frontier Impact 8/15.}\par\vspace{2pt}
+\[
+R_1^{N(\mathbb{F}_p)} = \mathbb{F}_p \oplus \bigoplus_{n \ge 1} \mathbb{F}_p t^{1-1/p^n};\qquad \bigl(\bigcap_{i=1}^k H_{x_i}\bigr) + H_z = R_1 \iff z \notin \operatorname{span}_{\mathbb{F}_p}(x_1,\dots,x_k);\qquad R_1 \not\equiv_{\exists\forall} R_{M_4} \not\equiv_{\exists\forall} R_{\mathrm{Hahn}}.
+\]
+\noindent\textbf{Plain-English Statement.} Maps the internal symmetry and additive geometry of R\_1: computes the exact fixed subrings of the Nottingham automorphism subgroups G\_N $\le$ Aut(R\_1) (R\_1\textasciicircum{}\{N(F\_p)\} = F\_p $\oplus$ $\bigoplus$ F\_p t\textasciicircum{}\{1-1/p\textasciicircum{}n\}), proves the sharp k-fold Artin--Schreier intersection density threshold r < 1 $-$ V\_max and iff spanning law (H\_\{x\_1\} $\cap$ \ldots{} $\cap$ H\_\{x\_k\}) + H\_z = R\_1, and constructs a zero-axiom 3-way parameter-free $\exists\forall$ separation of R\_1, R\_\{M4\}, and R\_Hahn.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Establishes the fundamental automorphism-group and additive-subgroup structure of truncated perfectoid rings R\_1, connecting Nottingham group theory directly to first-order definability.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Determine the exact Swan conductor threshold for G\_N fixing t\textasciicircum{}\{1-m/p\textasciicircum{}n\} (m $\le$ p\textasciicircum{}N), apply F\_p-valuation-echelonization for simultaneous k-fold surjectivity, and construct the complete Moore-4 tower subfield M4Subfield inside HahnSeries at p = 2 to separate R\_1, RM4Quot, and RHahnQuot pairwise by pure-ring $\exists\forall$ sentences.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} Nottingham fixed rings, k-fold intersection density, and Directed-Union $\forall\exists$-barrier are Lean-verified for all primes p $\ge$ 2; the explicit Moore-4 intermediate ring RM4Quot is constructed at p = 2.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{R1AntiHahn.R1\_nottingham\_fixed\_ring\_eq} (L1218), \texttt{R1AntiHahn.R1\_GN\_fixed\_ring\_eq} (L998), \texttt{R1AntiHahn.R1\_kfold\_inter\_add\_Hz\_iff} (L2278), \texttt{R1AntiHahn.R1\_RM4\_RHahn\_three\_way\_separation} (L6047), \texttt{R1AntiHahn.R1\_directed\_union\_ring\_barrier} (L3553).\par
+\begin{lstlisting}
+/-- **TARGET 1A — COROLLARY 1.6 (Exact Fixed Ring Under the Full Nottingham Group $N(\mathbb{F}_p) = G_0$):**
+$$R_1^{N(\mathbb{F}_p)} = \mathbb{F}_p \oplus \bigoplus_{n \ge 1} \mathbb{F}_p \cdot t^{1 - 1/p^n}.$$ -/
+theorem R1_nottingham_fixed_ring_eq (p : ℕ) [Fact p.Prime] (x : R1Quot p) :
+    (∀ F : ℕ → ZMod p, (hF0 : F 0 = 0) → (hF1 : F 1 = 1) → nottAut p F hF0 hF1 x = x) ↔
+    (∀ q : ℚ, 0 < q → (hq1 : q < 1) → r1Coeff p q hq1 x ≠ 0 →
+      ∃ n : ℕ, 1 ≤ n ∧ q = 1 - (1 : ℚ) / (p : ℚ) ^ n) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:24}
+\thmcard{24}{A}{77}{Zero-native\_decide A\_5 Pro-Solvable Galois Transfer \& Solvability Boundary of (W-Disj)}{Frontier C Neg (Sigma\_3 / Wild Defect)}{9}{Parametric Lean + Paper}
+{\footnotesize\noindent\textbf{Rubric (77/100):} Publishability 19/25 \textbar\ Unconditionality 17/20 \textbar\ Surprise 16/20 \textbar\ Proof Depth 15/20 \textbar\ Cross-Frontier Impact 10/15.}\par\vspace{2pt}
+\[
+\forall H < A_5,\; H \subseteq M_1 \cup M_2 \cup M_3\ \text{(breaks rigidity)},\ \text{yet}\ \mathrm{ProSolvable}(\mathrm{Gal}(K)) \implies \text{3-branch } A_5\text{ }\forall_1\exists_1\text{-cover transfers to } H^*.
+\]
+\noindent\textbf{Plain-English Statement.} Every proper subgroup of the simple group A\_5 lies inside one of three maximal subgroups (A\_4, D\_5, S\_3), breaking single-branch section rigidity for non-solvable Galois covers. Yet inside Lean (with zero native\_decide!), we prove BOTH the purely structural group theory of A\_5 AND the surprising flip side: because the absolute Galois group of F\_p((t)) is pro-solvable (via Hilbert's ramification filtration), the 3-branch A\_5 cover STILL transfers unconditionally to H*!\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Pinpoints solvability as the exact group-theoretic boundary of (W-Disj) section rigidity while showing how pro-solvability of local fields neutralizes non-solvable finite-group obstructions to $\Sigma$\_3 transfer.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Give a purely structural (no brute-force native\_decide) Lean proof via Sylow and conjugacy-class analysis that every proper/solvable subgroup of A\_5 falls into the 3 maximal subgroups A\_4, D\_5, S\_3; then prove that any finite Galois cover of a pro-solvable field factors into a solvable subgroup, forcing the 3-branch A\_5 disjunction to hold automatically.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} The A\_5 subgroup covering and pro-solvable transfer theorems are 100\% Lean-verified with zero native\_decide; instantiating IsProSolvableField for F\_p((t)) takes Hilbert's ramification tower as an explicit hypothesis (isProSolvableField\_of\_ramification\_tower).\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W8Sigma3WildDefect.A5\_not\_isSolvable} (L2686), \texttt{W8Sigma3WildDefect.A5\_every\_solvable\_subgroup\_in\_three\_maximals} (L3103), \texttt{W9DefectCISeparator.proSolvable\_galois\_disj\_transfer} (L2203), \texttt{W9DefectCISeparator.A5\_proSolvable\_three\_branch\_disj\_transfer} (L2253).\par
+\begin{lstlisting}
+/-- `A₅ = alternatingGroup (Fin 5)` is NOT solvable! -/
+theorem A5_not_isSolvable : ¬ Group.IsSolvable (alternatingGroup (Fin 5)) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:25}
+\thmcard{25}{A}{76}{All-Dimension Abhyankar Valuations, Exact $\ell$-th Root Witness Preservation, \& Cartier-Depth-2 Regime A2 Transfer}{Frontier C Pos (d >= 4 LU / Unwinding)}{7}{Parametric Lean + Paper}
+{\footnotesize\noindent\textbf{Rubric (76/100):} Publishability 19/25 \textbar\ Unconditionality 17/20 \textbar\ Surprise 15/20 \textbar\ Proof Depth 15/20 \textbar\ Cross-Frontier Impact 10/15.}\par\vspace{2pt}
+\[
+\mathrm{IsAbhyankar}(F(\bar w)) \iff \mathrm{IsAbhyankar}(F);\qquad \text{Knaf–Kuhlmann} \implies \text{all-}d\ \mathcal{L}_{\mathrm{val}}(t)\text{-transfer};\qquad \text{Cartier-depth-2 Regime A2} \implies \text{Abhyankar}.
+\]
+\noindent\textbf{Plain-English Statement.} For existential transfer in arbitrary transcendence degree d $\ge$ 1, Abhyankar valuations (those maximizing rational rank + residue transcendence degree) admit local uniformization by Knaf--Kuhlmann (2005). We prove inside Lean that adjoining algebraic $\ell$-th root O\_v-witnesses preserves the Abhyankar property as an exact iff, eliminate L\_val(t) to pure ring systems, and catch a subtle Cartier-depth-2 Regime A2 family in d = p$^2$ $\ge$ 4 that stays Abhyankar and transfers unconditionally!\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Extends positive existential transfer beyond dimension 3 to all Abhyankar valuations in every dimension d $\ge$ 1 and gives a clean Lean taxonomy of Cartier-depth-2 valuations.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Prove Abhyankar's inequality and algebraic invariance of valRatRk; lift O\_v-elimination witnesses without leaving the Abhyankar locus; package Knaf--Kuhlmann 2005 in a zero-custom-axiom parametric wrapper; and verify that equal coarse valuations with Q-independent difference valuations maximize rational rank in dimension p$^2$.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} The Abhyankar invariance, O\_v-elimination, Cartier-depth-2 Regime A2, and bivariate w-Newton--Hensel lifting proofs are unconditional in Lean; Knaf--Kuhlmann 2005 local uniformization is passed as an explicit theorem hypothesis.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W7Sigma3Abhyankar.isAbhyankar\_adjoin\_valWitnesses\_iff} (L3320), \texttt{W7Sigma3Abhyankar.abhyankar\_localUniformization\_Lval\_transfer} (L3773), \texttt{W7Sigma3Abhyankar.cartier\_depth2\_abhyankar\_of\_indep\_diff} (L3631), \texttt{W7Sigma3Abhyankar.coarse\_newton\_hensel\_lift\_powerSeries} (L1745).\par
+\begin{lstlisting}
+/-- **Headline Target 4B Theorem 1 — Exact Preservation of the Abhyankar Property under $\mathcal{O}_v$-Witness Adjunction:**
+Adjoining ANY finite family `w_wit : Fin r → M` of `ℓ_i`-th root valuation witnesses
+(`w_wit i ^ ℓ_i ∈ K₀(x̄)`, `ℓ_i ≠ 0`) preserves the Abhyankar property **EXACTLY (`↔`)**:
+$$K_0(\bar x, \bar w) \text{ is Abhyankar over } K_0 \;\Longleftrightarrow\; K_0(\bar x) \text{ is Abhyankar over } K_0.$$ -/
+theorem isAbhyankar_adjoin_valWitnesses_iff
+    {K₀ M : Type u} [Field K₀] [Field M] [Algebra K₀ M]
+    {Γ₀ : Type v} [LinearOrderedCommGroupWithZero Γ₀]
+    (w : Valuation M Γ₀)
+    (htriv : ∀ c : K₀, c ≠ 0 → w (algebraMap K₀ M c) = 1)
+    (hres : ∀ a : M, w a ≤ 1 → ∃ c : K₀, w (a - algebraMap K₀ M c) < 1)
+    {d r : ℕ} (x : Fin d → M) (w_wit : Fin r → M)
+    (hpow : ∀ i : Fin r, ∃ ℓ : ℕ, ℓ ≠ 0 ∧
+      w_wit i ^ ℓ ∈ IntermediateField.adjoin K₀ (Set.range x)) :
+    IsAbhyankarVal K₀ (IntermediateField.adjoin K₀ (Set.range x ∪ Set.range w_wit))
+      (w.comap (IntermediateField.adjoin K₀ (Set.range x ∪ Set.range w_wit)).val.toRingHom)
+    ↔
+    IsAbhyankarVal K₀ (IntermediateField.adjoin K₀ (Set.range x))
+      (w.comap (IntermediateField.adjoin K₀ (Set.range x)).val.toRingHom) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:26}
+\thmcard{26}{A}{75}{Non-Krasner-Open Defect Complete-Intersection Collapse \& Exact $\exists$\_2 Canonical Non-$\wp$ Witness Chasm}{Frontier C Neg (Sigma\_3 / Wild Defect)}{9}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (75/100):} Publishability 18/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 16/20 \textbar\ Proof Depth 12/20 \textbar\ Cross-Frontier Impact 9/15.}\par\vspace{2pt}
+\[
+\text{Singular \& Ferocious CIs violate Krasner openness yet transfer to }H^*;\quad \mathbb{Z}\text{-group } K \text{ has }\exists_2\text{-witness for } c \notin \wp(K)\ \text{vs. NONE on Kuhlmann defect subfields.}
+\]
+\noindent\textbf{Plain-English Statement.} Since singular and ferocious complete intersections violate Krasner openness, they looked like prime candidates to slip past the Compactness--Krasner $\Sigma$\_3 barrier and separate F\_p(t)\textasciicircum{}h from F\_p((t)). We prove they STILL collapse uniformly across H, K\_0, and H* (even degenerating ferocious families Z\textasciicircum{}p + (y$-$a)\textasciicircum{}m Z = P(y) for all p $\ge$ 2, m $\ge$ 1!), while discovering a sharp $\exists$\_2 chasm: discrete Z-group fields admit a canonical existential witness for c $\notin$ $\wp$(K), whereas Kuhlmann p-divisible defect subfields admit NONE.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Demonstrates that breaking Krasner openness alone does not break $\Sigma$\_3 transfer, and exposes a subtle quantifier-complexity separation ($\exists$\_2 canonical witnesses) between Z-valued ambient fields and p-divisible defect subfields.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Construct explicit valuation-dense failure sequences proving non-Krasner-openness of singular/ferocious CIs, yet show their standard-coarsening reductions collapse onto transferable Artin--Schreier / pure-inseparable fibers; for the $\exists$\_2 chasm, prove every c $\notin$ $\wp$(K) in a Z-group F\_p-residue field reduces to an odd/prime-to-p pole with an exact witness, whereas Kuhlmann p-divisible valuations erase minimal pole orders.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2 and all degeneration orders m $\ge$ 1.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W9DefectCISeparator.ferocious\_ci\_non\_krasner\_open} (L560), \texttt{W9DefectCISeparator.singular\_ci\_non\_krasner\_open} (L524), \texttt{W9DefectCISeparator.degenerating\_ferocious\_ci\_stdCoarsen\_transfer} (L861), \texttt{W9DefectCISeparator.as\_not\_mem\_wp\_iff\_canonical\_witness} (L1827), \texttt{W9DefectCISeparator.kuhlmann\_defect\_no\_canonical\_witness} (L1999).\par
+\begin{lstlisting}
+/-- **Strict Non-Krasner-Openness of the Ferocious Defect Hypersurface $Z^p + a_1 Z = c$:**
+Over ANY char-`p` rank-1 valued field `(K₀, v, t)` with `0 < v t < 1` and `v(t)`-generated value group:
+1. `(a₁, c) = (0, 0)` IS in the existential locus (`z = 0`), YET
+2. For EVERY `N : ℕ`, `a₁' = t^(p * N + 2)` and `c' = t^(p * N + 1)` satisfy
+   `v a₁' ≤ v t ^ N`, `v c' ≤ v t ^ N`, AND `∀ z : K₀, z^p + a₁' * z ≠ c'`!
+Hence the ferocious defect CI locus strictly fails `hOpen` in
+`PosLUBarrier.compact_krasner_exists_forall_exists_transfer`. -/
+theorem ferocious_ci_non_krasner_open
+    (v : Valuation K₀ Γ₀) (p : ℕ) [hp : Fact p.Prime]
+    {t : K₀} (ht0 : v t ≠ 0) (ht1 : v t < 1)
+    (hgen : ∀ c : K₀, c ≠ 0 → ∃ k : ℤ, v c = ((Units.mk0 (v t) ht0) ^ k : ValGroup Γ₀)) :
+    (∃ z : K₀, z ^ p + (0 : K₀) * z = 0) ∧
+    ∀ N : ℕ, ∃ a₁' c' : K₀,
+      v a₁' ≤ v t ^ N ∧ v c' ≤ v t ^ N ∧ ∀ z : K₀, z ^ p + a₁' * z ≠ c' := by
+\end{lstlisting}
+
+\phantomsection\label{thm:27}
+\thmcard{27}{A}{74}{Unconditional All-Prime Genus-$\ge$ 1 Artin--Schreier Superelliptic $\Sigma$\_3(1,2) Solvability \& Normic Conic H* vs. K\_0(($\varepsilon$)) Contrast}{Frontier C Neg (Sigma\_3 / Wild Defect)}{9}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (74/100):} Publishability 18/25 \textbar\ Unconditionality 19/20 \textbar\ Surprise 15/20 \textbar\ Proof Depth 14/20 \textbar\ Cross-Frontier Impact 8/15.}\par\vspace{2pt}
+\[
+\forall p \ge 2,\ m \ge 2\ (p \nmid m),\ A,B \in K:\ \exists x_1,x_2,\ x_1^p - x_1 = A x_2^m + B;\qquad \text{normic conic disj. holds in }H^*\text{ yet fails in }K_0((\varepsilon)).
+\]
+\noindent\textbf{Plain-English Statement.} At $\Sigma$\_3(m = 1, d = 2), algebraic curve fibers of higher genus enter the arena. We prove that EVERY genus-$\ge$ 1 Artin--Schreier superelliptic curve x\_1\textasciicircum{}p $-$ x\_1 = A x\_2\textasciicircum{}m + B (p $\nmid$ m, m $\ge$ 2) is unconditionally solvable over every nontrivial char-p Henselian valued field (with exact char-2 binomial correction!), establish a 2-variable smooth curve w-Hensel transfer engine, and uncover a sharp odd-prime normic conic contrast that holds in H* (Z-group) yet FAILS in iterated Laurent series K\_0(($\varepsilon$))!\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Closes a broad genus-$\ge$ 1 family at $\Sigma$\_3(1,2) and gives a concrete warning that K\_0(($\varepsilon$)) does NOT faithfully model every $\Sigma$\_3(1,2) normic sentence of the saturated model H*.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} For superelliptic curves, rescale x\_2 by a high uniformizer power to force A x\_2\textasciicircum{}m + B into m\_K or match a shifted p-th power (handling p = 2's binomial coefficient c\_\{j2\} explicitly); for normic conics, compare quadratic residue classes in Z-group vs. Z $\times$ Z iterated Laurent value groups.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2 (normic conic contrast for odd primes p $\ge$ 3), paired with sharp p | m and bounded-x\_2 boundary theorems.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W9DefectCISeparator.as\_superelliptic\_curve\_universal\_solvable} (L3064), \texttt{W9DefectCISeparator.normic\_conic\_disj\_holds\_on\_zgroup} (L3611), \texttt{W9DefectCISeparator.normic\_conic\_disj\_fails\_in\_iterated\_laurent} (L3720), \texttt{W9DefectCISeparator.noncompact\_tame\_stratified\_sigma3\_d2\_transfer} (L4014).\par
+\begin{lstlisting}
+/-- **Master Target 2B.3 Theorem — All-Prime Genus-$g \ge 1$ Artin–Schreier Superelliptic Curve
+Universal Solvability (All Primes $p \ge 2$, All $m \ge 2$ with $p \nmid m$, Arbitrary Rank!):**
+Over **EVERY** char-`p` Henselian valued field `(M, v)` possessing ANY element `0 < v π₀ < 1`
+(requiring ZERO discreteness, ZERO Archimedeanity, ZERO residue-field assumption — covering
+`H = 𝔽_p(t)^h`, `K₀ = 𝔽_p((t))`, `K₀((ε))`, AND nonstandard `H*` simultaneously!):
+For **EVERY** `m ≥ 2` with `¬ p ∣ m` (covering supersingular elliptic curves `x₁² + x₁ = A x₂³ + B`
+in char 2, genus-1 curves `x₁³ - x₁ = A x₂² + B` in char 3, and arbitrary genus
+`g = (p - 1)(m - 1)/2 ≥ 1`!), **EVERY** `A ≠ 0`, and **EVERY** `B ∈ M`:
+$$\exists x_1, x_2 \in M,\qquad x_1^p - x_1 = A \cdot x_2^m + B!!$$ -/
+theorem as_superelliptic_curve_universal_solvable
+    {M : Type*} [Field M] {ΓM : Type*} [LinearOrderedCommGroupWithZero ΓM]
+    (v : Valuation M ΓM) [HenselianLocalRing (ValRing v)]
+    (p : ℕ) [hp : Fact p.Prime] [CharP M p]
+    {π₀ : M} (hπ₀0 : v π₀ ≠ 0) (hπ₀1 : v π₀ < 1)
+    {m : ℕ} (hm2 : 2 ≤ m) (hndvd : ¬ p ∣ m)
+    {A : M} (hA : A ≠ 0) (B : M) :
+    ∃ x₁ x₂ : M, x₁ ^ p - x₁ = A * x₂ ^ m + B := by
+\end{lstlisting}
+
+\phantomsection\label{thm:28}
+\thmcard{28}{A}{73}{Exact k = 3 S\_4 Stabilizer Phase Transition \& Arbitrary Depth-D UT\_\{D+1\} Nilpotent Tower Decoupling}{Frontier C Neg (Sigma\_3 / Wild Defect)}{6}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (73/100):} Publishability 17/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 16/20 \textbar\ Proof Depth 13/20 \textbar\ Cross-Frontier Impact 7/15.}\par\vspace{2pt}
+\[
+\operatorname{Stab}(R_{\mathrm{Heis}_1}, S_{4,k})\text{ rigid for } k \le 2,\ \text{breaks }\forall k \ge 3;\qquad \forall D \ge 1,\ \mathrm{UT}_{D+1}\text{ decouples on } K^{p^{2D+3}} \setminus \mathcal{O}.
+\]
+\noindent\textbf{Plain-English Statement.} Seals the entire non-abelian nilpotent-group undecidability track over F\_p((t)): proves an exact k = 3 phase transition where literal Heisenberg stabilizer equality holds for k $\le$ 2 and breaks for ALL k $\ge$ 3 (yet Frobenius-sum laws remain indistinguishable), decouples 5-equation cross-coupled Heisenberg systems over K\textasciicircum{}\{p\textasciicircum{}\{11\}\}, and generalizes decoupling to ARBITRARY depth-D unipotent towers UT\_\{D+1\} over K\textasciicircum{}\{p\textasciicircum{}\{2D+3\}\} for all primes p $\ge$ 2.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Definitively closes arbitrary-depth unipotent/nilpotent Artin--Schreier coding over F\_p((t)) and reveals a crisp k = 2 vs. k = 3 algebraic transition in Heisenberg stabilizers.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Exhibit explicit Frobenius-sum reciprocals h\_H(p, k) = ($\sum$ t\textasciicircum{}\{-p\textasciicircum{}j\})\textasciicircum{}\{-1\} and ray-cancelled witnesses to break k $\ge$ 3 stabilizers; for arbitrary depth D, use finite (D $-$ 1)-step triangular perturbations and forward m-root absorption (zero infinite series) to decouple UT\_\{D+1\} towers completely.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2 (including char-2 proper S\_4\textasciicircum{}\{(2)\}) and all depths D $\ge$ 1.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{KillHeisCollision.Stab\_RHeis1\_spoof4\_k2\_all\_odd\_p} (L918), \texttt{KillHeisCollision.Stab\_RHeis1\_spoof4\_ne\_ge3} (L1405), \texttt{KillHeisCollision.heis\_twoscale\_5eq\_Kp11} (L2433), \texttt{KillHeisCollision.triNilpTower\_twoscale\_decoupling} (L4015), \texttt{KillHeisCollision.heis\_ty\_pair\_trapped} (L4447).\par
+\begin{lstlisting}
+/-- **All-Odd-`p` `k = 2` Exact Stabilizer Collision (`Stab_RHeis1_spoof4_k2_all_odd_p`):**
+Upgrades Wave 4's `d = 9` `[paper + comp.]` check to an unconditional ALL-odd-`p` Lean theorem:
+for EVERY odd prime `p ≥ 3`,
+`Stab p (RHeis1 p (t^{-p²} + t^{-p})) = Stab p (RHeis1 p (t^{-p²}))`! -/
+theorem Stab_RHeis1_spoof4_k2_all_odd_p (hp3 : 3 ≤ p) :
+    Stab p (RHeis1 p (HahnSeries.single (-((p ^ 2 : ℕ) : ℤ)) 1 + HahnSeries.single (-(p : ℤ)) 1)) =
+    Stab p (RHeis1 p (HahnSeries.single (-((p ^ 2 : ℕ) : ℤ)) 1)) := by
+\end{lstlisting}
+
+\section{Tier B: Sharp Technical, Boundary, & Counterexample Theorems (60--71)}
+\phantomsection\label{thm:29}
+\thmcard{29}{B}{71}{Shift-Orbit acl($\emptyset$) = F\_p Rigidity, Definable CritStep2Rel Bijection, $\Sigma$\_1 Split, \& Exact $\Sigma$\_2 Transfer Bridge}{Frontier A (Tilting / R\_1)}{9}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (71/100):} Publishability 17/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 14/20 \textbar\ Proof Depth 11/20 \textbar\ Cross-Frontier Impact 9/15.}\par\vspace{2pt}
+\[
+\operatorname{acl}_{\mathrm{RCrit}_p}(\emptyset) = \mathbb{F}_p;\quad \mathrm{CritStep2Rel} : \mathrm{IsInv2} \xrightarrow{\sim} \mathrm{SplitIsInv2};\quad \mathrm{RCrit}_p \preceq_{\Pi_1} R_1^{\mathcal{U}}\ \text{and}\ \Sigma_2\uparrow / \Pi_2\downarrow.
+\]
+\noindent\textbf{Plain-English Statement.} Maps the fine structural contrasts and quantifier-transfer funnel between RCrit p and R\_1: every non-scalar in RCrit p has an infinite shift orbit so acl\_\{RCrit p\}($\emptyset$) = F\_p; at p = 2 the pure-ring formula CritStep2Rel defines an exact bijection IsInvPElem 2 $\simeq$ SplitIsInv2 in BOTH rings; t\textasciicircum{}\{1/2\} and $\alpha$\_0 already split at $\Sigma$\_1 inside R\_1; and rcritToUltra is $\Pi$\_1-elementary, transferring ALL $\Sigma$\_2 upward and reflecting ALL $\Pi$\_2 downward.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Pinpoints the exact algebraic-closure contrast between Aut(R\_1) and Aut(RCrit) and narrows $\Sigma$\_2-elementarity of RCrit p $\hookrightarrow$ R1Ultra p to an exact witness-pullback criterion.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Prove exact strict layer growth minLayer(asExtEmbed a) = minLayer(a) + 1 (leading new term at (pr\_0 + p $-$ 1)/p\textasciicircum{}\{M+1\}) to force infinite shift orbits; prove CritStep2Rel bijectivity via char-2 Frobenius surjectivity; force infinite support e\_n = (1/6)(1 $-$ 4\textasciicircum{}\{-(n+1)\}) for U\textasciicircum{}4 = t\textasciicircum{}\{1/2\}(1+U); and derive the $\Sigma$\_2/$\Pi$\_2 transfer bridge directly from existential closedness.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} acl($\emptyset$) = F\_p and the $\Pi$\_1/$\Sigma$\_2/$\Pi$\_2 bridge hold for all primes p $\ge$ 2; CritStep2Rel bijection and R1\_t12\_vs\_alpha0\_sigma1\_split are formalized at p = 2.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W9RCritAcidTest.RCrit\_no\_nonscalar\_shift\_invariant\_finset} (L4188), \texttt{W9RCritAcidTest.asExtEmbed\_minLayer\_strict\_growth} (L3980), \texttt{W9RCritAcidTest.isInv2Elem\_critStep\_bijection\_R1\_and\_RCrit} (L4363), \texttt{W9RCritAcidTest.R1\_t12\_vs\_alpha0\_sigma1\_split} (L4413), \texttt{W9RCritAcidTest.rcritToUltra\_Sigma2\_elementary\_iff} (L4578).\par
+\begin{lstlisting}
+/-- **HEADLINE THEOREM 6C ($\mathrm{acl}_{\mathrm{RCrit}\,p}(\emptyset) = \mathbb{F}_p$ Rigidity, All Primes $p \ge 2$):**
+NO non-scalar element of `RCrit p` lies in ANY finite `rcritShift p`-invariant set — in particular,
+NO non-scalar element of `RCrit p` is parameter-free algebraically definable (`acl(∅) = 𝔽_p`)! -/
+theorem RCrit_no_nonscalar_shift_invariant_finset (p : ℕ) [Fact p.Prime]
+    (S : Finset (RCrit p)) (hinv : ∀ x ∈ S, rcritShift p x ∈ S) :
+    ∀ x ∈ S, ∃ c : ZMod p, x = toRCrit p 0 (mkScalar p c) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:30}
+\thmcard{30}{B}{71}{Exact Coupled Length-2 Artin--Schreier--Witt Image Over Perfect L \& B. H. Neumann Abelian Coset Theorem}{Frontier B (Perfect L / W\_n)}{3}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (71/100):} Publishability 17/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 13/20 \textbar\ Proof Depth 14/20 \textbar\ Cross-Frontier Impact 7/15.}\par\vspace{2pt}
+\[
+\operatorname{im}_{\wp_2}(W|_{B^\circ}) = a_0 + V^\perp \subseteq (W_2(L)/\wp_2 W_2(L))^m\ \text{(exact } \mathbb{Z}/p^2\mathbb{Z}\text{-coset)},\quad \text{failing over }\mathbb{F}_2((t)).
+\]
+\noindent\textbf{Plain-English Statement.} The Wave 3 breakthrough that first broke open length-2 Witt cohomology over perfect rank-1 valued fields: proves the exact Z/p$^2$Z-coset image of coupled W\_2 polynomials via Affine-Slope Automatic Demotion, formalizes B. H. Neumann's abelian group coset-covering lemma for mixed positive/negative Boolean combinations, and contrasts with the exact failure over imperfect F\_2((t)).\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Launched the entire all-length Witt vector classification program and contributed a clean, standalone Lean formalization of B. H. Neumann's abelian coset-covering theorem reused across Frontiers A and B.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Track the length-2 Witt carry polynomial and prove that whenever the top coordinate collapses on a ball, automatic slope demotion reduces the carry to a linear Z/pZ constraint; pair with B. H. Neumann's covering lemma for finite unions of cosets.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2; subsequently generalized to all lengths n $\ge$ 1 in Wave 5--9.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{PerfectWittLengthTwo.exact\_coupled\_W2\_image} (L3947), \texttt{PerfectWittLengthTwo.bh\_neumann\_abelian\_cosets} (L4467), \texttt{PerfectWittLengthTwo.exact\_coupled\_W2\_mixed\_boolean\_iff} (L4631), \texttt{PerfectWittLengthTwo.imperfect\_F2\_W2\_not\_hit\_V\_one} (L5158).\par
+\begin{lstlisting}
+/-- **MAIN THEOREM (OPTION A — Full Survival of Coupled `W_2` Coset Image over Perfect `L`):**
+Over ANY perfect rank-1 valued field `(L, v)` of characteristic `p` with `𝔪_L ⊆ ℘_1(L)` and
+nontrivial valuation (covering both `𝔽_q((t))^perf` and `\widehat{𝔽_q((t))^perf}`), the joint image
+of `m` arbitrary coupled polynomial length-2 Witt rows `W_1(x), ..., W_m(x) ∈ W_2(L[X])` on an open
+ball `B°(x₀, r)` in `(W_2(L) / ℘_2(W_2(L)))^m` is **EXACTLY** the `ℤ/p^2ℤ`-submodule coset cut out by
+`w2CollapsedSubmodule v p (fun i => w2Shift (W i) x₀) r`! -/
+theorem exact_coupled_W2_image
+    (hHensel : ∀ u : L, v u < 1 → InWP p u)
+    (hNontriv : ∃ π : L, π ≠ 0 ∧ v π < 1)
+    {m : ℕ} (W : Fin m → W2 (Polynomial L)) (x₀ : L) (r : ℝ) (ξ : Fin m → W2 L) :
+    (∃ x : L, HasValGt v (x - x₀) r ∧ ∀ i : Fin m, W2Eq p (w2Eval (W i) x) (ξ i)) ↔
+    (∀ c ∈ w2CollapsedSubmodule v p (fun i => w2Shift (W i) x₀) r,
+      W2Eq p (w2LinComb p (fun i => w2Eval (W i) x₀) c) (w2LinComb p ξ c)) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:31}
+\thmcard{31}{B}{70}{Global 2-Variable Polynomial Graphs, Wild Inseparable Lines, \& Central / 3-Line Triangle Arrangements (All W\_n)}{Frontier B (Perfect L / W\_n)}{9}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (70/100):} Publishability 17/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 12/20 \textbar\ Proof Depth 14/20 \textbar\ Cross-Frontier Impact 7/15.}\par\vspace{2pt}
+\[
+\forall p \ge 2,\ n \ge 1,\ G \in \{Y-P(X),\ aY^{p^k}+bX^{p^k}+c,\ \prod(a_j X+b_j Y),\ XY(X+Y-1)\}:\ \operatorname{im}_{\wp_n}(W|_{L^2 \setminus V(G)})\text{ finite union of cosets.}
+\]
+\noindent\textbf{Plain-English Statement.} Proves complete global L$^2$ \textbackslash\{\} \{G = 0\} all-length W\_n finite-union-of-cosets classifications for four sweeping 2-variable families WITHOUT needing IsHenselianVal v: arbitrary polynomial graphs Y $-$ P(X), wild purely inseparable curves a Y\textasciicircum{}\{p\textasciicircum{}k\} + b X\textasciicircum{}\{p\textasciicircum{}k\} + c, arbitrary finite central hyperplane arrangements $\prod$(a\_j X + b\_j Y), and the non-concurrent 3-line triangle arrangement X$\cdot$Y$\cdot$(X + Y $-$ 1).\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Demonstrates that non-concurrent intersections and arbitrary wild purely inseparable multiplicities do not break global all-length Artin--Schreier--Witt finiteness over perfect valued fields.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Straighten polynomial graphs via Laurent shearing, factor inseparable lines via Frobenius inverse [PerfectRing L p], project central arrangements to 1D projective ratios plus residue balls, and decompose the non-concurrent triangle into 9 normal-crossing valuation strata grouped into 7 charts.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2 and all n $\ge$ 1; Graphs and Wild Inseparable Lines need only hFinRes, while Central and Triangle Arrangements use hFinResidue (all without IsHenselianVal v).\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W9PerfectWnGlobalBivar.rat2\_poly\_graph\_global\_finite\_union\_cosets\_Wn} (L7267), \texttt{W9PerfectWnGlobalBivar.rat2\_wild\_inseparable\_line\_global\_finite\_union\_cosets\_Wn} (L7408), \texttt{W9PerfectWnGlobalBivar.rat2\_central\_hyperplane\_arr\_global\_finite\_union\_cosets\_Wn} (L7568), \texttt{W9PerfectWnGlobalBivar.rat2\_triangle\_hyperplane\_arr\_global\_finite\_union\_cosets\_Wn} (L9031).\par
+\begin{lstlisting}
+/-- **THEOREM 4A (Arbitrary Polynomial-Graph Curve `G(X, Y) = Y - P(X)`, ALL `n ≥ 1`, ALL `p ≥ 2`!):**
+For ANY 1-variable polynomial `P : Polynomial L` of arbitrary degree, under ONLY `PerfectRing L p`,
+`hHensel`, `hNontriv`, `hFinRes` (NO `IsHenselianVal v` and NO `hFinResidue`!), the global
+$W_n$-image of ANY rational Witt tuple `W : Fin m → Wn p n (Localization.Away (Y - P(X)))` on
+`{(x, y) ∈ L² | y ≠ P(x)}` is a **FINITE UNION OF AFFINE `ℤ/p^nℤ`-COSETS**! -/
+theorem rat2_poly_graph_global_finite_union_cosets_Wn [PerfectRing L p]
+    (hHensel : ∀ u : L, v u < 1 → InWP p u)
+    (hNontriv : ∃ π : L, π ≠ 0 ∧ v π < 1)
+    (hFinRes : ∃ S : Finset L, ∀ u : L, HasValGe v u 0 → ∃ s ∈ S, ASEq p u s)
+    {n m : ℕ} (hn : 1 ≤ n) (P : Polynomial L)
+    (W : Fin m → Wn p n (Localization.Away
+      (MvPolynomial.X (1 : Fin 2) - Polynomial.aeval (MvPolynomial.X (0 : Fin 2)) P))) :
+    let G : MvPolynomial (Fin 2) L :=
+      MvPolynomial.X (1 : Fin 2) - Polynomial.aeval (MvPolynomial.X (0 : Fin 2)) P
+    IsFiniteUnionAffineCosetsWn p fun ξ =>
+      ∃ (x y : L) (hG : MvPolynomial.eval ![x, y] G ≠ 0),
+        ∀ i : Fin m, WnEq p n (mvPolyLocWnEval p (W i) hG) (ξ i) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:32}
+\thmcard{32}{B}{69}{Explicit All-Prime IP \& TP\_2 in R\_1 via 3-Parameter Heisenberg Coupling \& Depth-3 Washout}{Frontier A (Tilting / R\_1)}{4}{Constructive Refutation}
+{\footnotesize\noindent\textbf{Rubric (69/100):} Publishability 18/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 15/20 \textbar\ Proof Depth 10/20 \textbar\ Cross-Frontier Impact 6/15.}\par\vspace{2pt}
+\[
+\forall p \ge 2:\ R_1 \text{ has explicit 3-param Heisenberg }\mathrm{IP}\text{ and }\mathrm{TP}_2;\quad \text{no }\mathrm{Aut}(R_1)\text{-invariant monomials, depth-3 washout.}
+\]
+\noindent\textbf{Plain-English Statement.} Establishes that the truncated perfectoid ring R\_1 itself is model-theoretically wild: a 3-parameter Heisenberg Artin--Schreier formula already witnesses BOTH the Independence Property (IP) and TP\_2 inside R\_1 for every prime p $\ge$ 2, while Nottingham automorphisms destroy all automorphism-invariant monomials and depth-3 Heisenberg valuation filters wash out completely.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Refutes any hope of NIP/NTP\_2 classification for R\_1 and rules out Pheidas-style unit-filter undecidability attacks inside R\_1 across all primes.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Construct explicit ray-pinned critical elements in R\_1 whose Heisenberg commutator recovers arbitrary subset membership (IP) and 2-inconsistent arrays (TP\_2); build genuine Nottingham automorphisms nottAut shifting every non-scalar monomial and collapsing Pheidas unit/tail filters.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2 (tail filter F\_2 collapse formalized at p = 2).\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{HeisenbergPerfectR1.R1\_heisenberg\_IP\_shattering} (L1855), \texttt{HeisenbergPerfectR1.R1\_heisenberg\_TP2\_array} (L2203), \texttt{R1UnitFilterDepth3.R1\_no\_aut\_invariant\_monomials} (L2310), \texttt{R1UnitFilterDepth3.R1\_heisenberg\_depth\_d\_val\_washout} (L2518), \texttt{R1UnitFilterDepth3.R1\_pheidas\_unit\_filter\_F1\_collapse} (L3234).\par
+\begin{lstlisting}
+/-- **PART II — THEOREM 4A (All-Prime Independence Property (IP) Shattering in $R_1$):**
+For EVERY prime $p$ and EVERY $N : \mathbb{N}$, there exist explicit Row-1 targets
+$c_1 : \mathrm{Fin}\,N \to R_1$ such that for EVERY subset $S : \mathrm{Fin}\,N \to \mathrm{Bool}$,
+there exists ONE deep $c_2 \in R_1$ ($\mathrm{supp}(c_2) \subseteq [1 - 1/p, \infty)$) satisfying
+$$\forall i : \mathrm{Fin}\,N,\quad
+\Bigl(\exists z_1\, z_2 \in R_1,\; \mathcal{A}_{t^{1 - 1/p}}(z_1) \equiv c_1(i) \land
+\mathcal{A}_{t^{1 - 1/p}}(z_2) \equiv z_1 c_2 \pmod t\Bigr) \iff S(i) = \mathrm{true}!$$
+Hence the pure binary Heisenberg relation $E(c_1, c_2)$ has the **Independence Property (IP)**
+inside $\mathrm{Th}(R_1)$ (so $\mathrm{Th}(R_1)$ is **NOT NIP**)! -/
+theorem R1_heisenberg_IP_shattering (p : ℕ) [Fact p.Prime] (N : ℕ) :
+    let β : HSeries p := tQ p (1 - (1 : ℚ) / (p : ℚ))
+    ∃ c₁ : Fin N → HSeries p, (∀ i : Fin N, InR1 p (c₁ i)) ∧
+      ∀ S : Fin N → Bool, ∃ c₂ : HSeries p, InR1 p c₂ ∧
+        (∀ q ∈ c₂.support, 1 - (1 : ℚ) / (p : ℚ) ≤ q) ∧
+        ∀ i : Fin N,
+          (∃ z₁ z₂ : HSeries p, InR1 p z₁ ∧ InR1 p z₂ ∧
+            TruncEq (asOp p β z₁) (c₁ i) ∧ TruncEq (asOp p β z₂) (z₁ * c₂)) ↔ S i = true := by
+\end{lstlisting}
+
+\phantomsection\label{thm:33}
+\thmcard{33}{B}{69}{Exact All-Prime Closed Form for Derivative-Free Moore-Gram Valuation Excess on Kuhlmann Defect}{Frontier C Pos (d >= 4 LU / Unwinding)}{8}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (69/100):} Publishability 18/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 14/20 \textbar\ Proof Depth 10/20 \textbar\ Cross-Frontier Impact 7/15.}\par\vspace{2pt}
+\[
+E_k = \frac{p^{2k}-1}{p^{k+1}(p+1)},\qquad \mu_m = \frac{(p^m-1)(p^{m-1}-1)}{p^{2m}(p^2-1)} \longrightarrow \frac{1}{p(p^2-1)}\quad (\forall p \ge 2).
+\]
+\noindent\textbf{Plain-English Statement.} Inspired by Alp\"oge's determinant methods and dreamer-bee's experiments, we prove the exact all-prime closed form for the derivative-free Moore-Gram Valuation Excess along Kuhlmann's Artin--Schreier defect tower: E\_k = (p\textasciicircum{}\{2k\} $-$ 1)/(p\textasciicircum{}\{k+1\}(p + 1)) and normalized excess $\mu$\_m $\to$ 1/(p(p$^2$ $-$ 1)) (1/6 at p = 2, 1/24 at p = 3) --- paired with an honest sharpness theorem proving E\_1 = 1 > 0 already occurs on defectless DVR partial sums.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Provides an exact, derivative-free characteristic-p quantitative invariant for Artin--Schreier defect approximations together with an immediate calibration showing why asymptotic limit rate (not mere positivity) matters.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Evaluate exact non-Archimedean valuations of Moore-matrix combinations with strictly decreasing tail valuations, sum the resulting double geometric series in closed form over Q, and exhibit an explicit defectless DVR partial sum with E\_1 = 1 > 0.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2; honestly records that E\_1 > 0 does not alone separate defect from defectless partial sums.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W8PopescuSmoothInd.kuhlmann\_moore\_step\_excess\_closed\_form} (L870), \texttt{W8PopescuSmoothInd.kuhlmann\_moore\_total\_excess\_and\_limit} (L884), \texttt{W8PopescuSmoothInd.moore\_excess\_pos\_on\_defectless\_partial\_sums} (L992).\par
+\begin{lstlisting}
+/-- **Headline Bonus Theorem 2 — Exact Closed-Form Step-$k$ Moore-Gram Excess on Kuhlmann Defect (ALL Primes $p \ge 2$!):**
+$$E_k = \frac{p^{2k} - 1}{p^{k+1}(p + 1)} \qquad (\forall k \ge 0).$$ -/
+theorem kuhlmann_moore_step_excess_closed_form (p k : ℕ) [hp : Fact p.Prime] :
+    letI : NeZero p := ⟨hp.out.ne_zero⟩
+    mooreStepExcess (kuhlmannCombVal p k) (-(1 : ℚ) / p) =
+      ((p : ℚ) ^ (2 * k) - 1) / ((p : ℚ) ^ (k + 1) * ((p : ℚ) + 1)) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:34}
+\thmcard{34}{B}{68}{Ferocious Coarsening Parity, Derivative Non-Cancellation, REL Counterexample, \& Hahn Truncation Invariance}{Frontier C Pos (d >= 4 LU / Unwinding)}{3}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (68/100):} Publishability 18/25 \textbar\ Unconditionality 19/20 \textbar\ Surprise 14/20 \textbar\ Proof Depth 11/20 \textbar\ Cross-Frontier Impact 6/15.}\par\vspace{2pt}
+\[
+k_{w_{\mathrm{std}}} \cong \mathbb{F}_p((t));\qquad \text{ferocious }\deg p\text{ derivative non-cancellation};\qquad \text{REL fails on Frobenius-AS pair}.
+\]
+\noindent\textbf{Plain-English Statement.} Formalizes the standard coarsening of saturated models of F\_p((t)) (proving residue field k\_w $\cong$ F\_p((t)) and Cartier orthogonality), proves derivative non-cancellation for degree-p ferocious polynomials, exhibits an explicit counterexample to naive REL (Residue Elimination / Lifting) via Frobenius-AS pairs, and proves that passing to a Hahn composite valuation leaves the truncation ring invariant.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Supplies the foundational Lean library for coarsening and Cartier coordinates in characteristic-p valued fields (imported by Waves 6--9) and kills naive REL-based AKE reductions.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Construct the exact standard coarsening valuation stdCoarsen and ring isomorphism from its residue field to LaurentSeries F\_p, prove non-Archimedean Cartier orthogonality, evaluate formal derivatives of ferocious polynomials mod the coarse maximal ideal, and exhibit the explicit REL obstruction.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{FerociousAKE.stdCoarsenResFieldEquivLaurentSeries} (L979), \texttt{FerociousAKE.ferocious\_poly\_deriv\_noncancellation} (L1784), \texttt{FerociousAKE.rel\_obstruction\_frob\_as\_pair} (L2059), \texttt{FerociousAKE.hahnExtension\_truncation\_ring\_equiv} (L2529), \texttt{FerociousAKE.val\_cartier\_eq\_exists\_max} (L1067).\par
+\begin{lstlisting}
+/-- **Coarsening Parity Theorem — Canonical Residue Field Isomorphism $k_w \simeq_{+*} \mathbb{F}_p((t))$:**
+For every char-$p$ valued field $(M, v)$ with maximal uniformizer $t$, residue field $\mathbb{F}_p$,
+and countable digit-realization ($\aleph_1$-saturation) — covering BOTH nonstandard
+$N \succ \mathbb{F}_p((t))$ AND $\aleph_1$-saturated $H^* \succ \mathbb{F}_p(t)^h$ — the
+coarsened residue field $\mathrm{ResField}(w)$ is canonically ring-isomorphic to
+`LaurentSeries (ZMod p)`. -/
+noncomputable def stdCoarsenResFieldEquivLaurentSeries
+    {t : K} (ht_ne : v t ≠ 0) (ht_lt : Units.mk0 (v t) ht_ne < 1)
+    (hγ_max : ∀ γ : ValGroup Γ₀, γ < 1 → γ ≤ Units.mk0 (v t) ht_ne)
+    (hres : ∀ x : K, v x ≤ 1 → ∃ c : ZMod p, v (x - liftZMod K p c) < 1)
+    (hsat : ∀ c : ℕ → ZMod p, ∃ b : ValRing v, ∀ m : ℕ,
+      v ((b : K) - ∑ i ∈ Finset.range m, liftZMod K p (c i) * t ^ i) ≤ v t ^ m) :
+    ResField (stdCoarsen v ht_ne ht_lt hγ_max) ≃+* LaurentSeries (ZMod p) :=
+\end{lstlisting}
+
+\phantomsection\label{thm:35}
+\thmcard{35}{B}{68}{Exact Coupled Polynomial W\_1 Affine Image Over Perfect L vs. Imperfect F\_3((t)) Quadratic Hypersurface}{Frontier B (Perfect L / W\_n)}{1}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (68/100):} Publishability 17/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 14/20 \textbar\ Proof Depth 11/20 \textbar\ Cross-Frontier Impact 6/15.}\par\vspace{2pt}
+\[
+\text{Perfect }L:\ \operatorname{im}_{\wp}\bigl((f_1,\dots,f_m)|_{B^\circ}\bigr) = a_0 + V^\perp;\qquad \mathbb{F}_3((t)):\ (t^{-1}x,\, t^{-2}x^2)\text{ is strictly non-affine.}
+\]
+\noindent\textbf{Plain-English Statement.} The Wave 1 cornerstone of Frontier B: for any tuple of univariate polynomials over a perfect rank-1 Henselian valued field (L, v), the joint Artin--Schreier image on any open ball is a SINGLE exact F\_p-affine coset, contrasting sharply with the imperfect field F\_3((t)) where (t\textasciicircum{}\{-1\}x, t\textasciicircum{}\{-2\}x$^2$) already cuts out a curved non-affine quadratic hypersurface!\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Cleanly establishes the fundamental perfection-driven affine rigidity principle that scaled across Waves 1--9 all the way to multivariable all-length W\_n rational curves.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Reduce each polynomial via asReduce into prime-to-p degrees, use perfection (p-th root extraction) to decouple independent prime-to-p monomials on open balls by valuation dominance, and contrast directly with the rigid quadratic residue identity over imperfect F\_3((t)).\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2 and all tuple sizes m $\ge$ 1.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{CoupledArtinSchreier.exact\_coupled\_AS\_image} (L3435), \texttt{CoupledArtinSchreier.imperfect\_F3\_quadratic\_coupling} (L3832), \texttt{CoupledArtinSchreier.imperfect\_F3\_non\_affine} (L3944).\par
+\begin{lstlisting}
+/-- **MAIN THEOREM — Exact Joint Image of Coupled Polynomial Artin–Schreier Rows:**
+Over any perfect rank-1 valued field `(L, v)` of characteristic `p` with `𝔪_L ⊆ wp(L)` and
+nontrivial valuation (including the completed perfection `widehat{𝔽_q((t))^perf}` and Henselian
+perfection `𝔽_q((t))^perf`), the joint image of `m` coupled polynomial Artin–Schreier rows
+`f_1(x), ..., f_m(x)` on an open ball `B°(x₀, r)` in `(L / wp(L))^m` is **EXACTLY** the affine
+`𝔽_p`-subspace defined by the collapsed subspace `V(x₀, r)`:
+`∀ c ∈ V(x₀, r), ∑ c_i [f_i(x)] = [∑ c_i f_i(x₀)]`! -/
+theorem exact_coupled_AS_image
+    (hHensel : ∀ u : L, v u < 1 → InWP p u)
+    (hNontriv : ∃ π : L, π ≠ 0 ∧ v π < 1)
+    {m : ℕ} (f : Fin m → Polynomial L) (x₀ : L) (r : ℝ) (α : Fin m → L) :
+    (∃ x : L, HasValGt v (x - x₀) r ∧ ∀ i : Fin m, ASEq p ((f i).eval x) (α i)) ↔
+    (∀ c ∈ collapsedSubspace v p (fun i => shiftPoly (f i) x₀) r,
+      ASEq p (∑ i : Fin m, zcast p (c i) * (f i).eval x₀)
+             (∑ i : Fin m, zcast p (c i) * α i)) := by
+\end{lstlisting}
+
+\phantomsection\label{thm:36}
+\thmcard{36}{B}{67}{Pole-Heisenberg Quotient-Descent Threshold, All-Length 2-Var Surjectivity, \& Anisotropic Quadratic Multi-Coset Break}{Frontier B (Perfect L / W\_n)}{8}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (67/100):} Publishability 17/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 14/20 \textbar\ Proof Depth 10/20 \textbar\ Cross-Frontier Impact 6/15.}\par\vspace{2pt}
+\[
+\wp(z_1)=x^{-1}-\alpha,\ z_1 x \equiv_\wp \beta \text{ jumps at } v(\alpha)=0;\quad (x^{-1},y^{-1},(x-y)^{-1})\text{ }W_n\text{-surj. on }\mathfrak{m}_L^2\setminus\Delta.
+\]
+\noindent\textbf{Plain-English Statement.} Charts the sharp intermediate layers of Frontier B's 4-layer hierarchy: a 2-step pole-Heisenberg system on m\_L \textbackslash\{\} \{0\} exhibits a sharp threshold at v($\alpha$) = 0 breaking descent to (L/$\wp$(L))$^2$; the 3-pole 2-variable map (x\textasciicircum{}\{-1\}, y\textasciicircum{}\{-1\}, (x $-$ y)\textasciicircum{}\{-1\}) is ALREADY all-length W\_n-surjective on m\_L$^2$ \textbackslash\{\} \{x = y\}; and anisotropic quadratic denominators X$^2$ + aXY + bY$^2$ produce genuine multi-coset finite unions (strictly non-affine yet tame).\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Pinpoints the exact boundary between single-coset affineness (Layer 0), multi-coset finite unions (Layer 1), and quotient-descent failure (Layer 2) in characteristic-p Artin--Schreier--Witt theory.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} For pole-Heisenberg, contrast $\alpha$\_1 = 0 vs. $\alpha$\_2 = $\wp$($\pi$\textasciicircum{}\{-1\}) to witness quotient-descent failure without any Hensel-root hypothesis; for (x\textasciicircum{}\{-1\}, y\textasciicircum{}\{-1\}, (x $-$ y)\textasciicircum{}\{-1\}), perform explicit W\_n ball perturbations along x $-$ y; for anisotropic quadratics, partition by residual valuation cones.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2 (and all Witt lengths n $\ge$ 1 for rat2\_invX\_invY\_invXsubY\_mL\_surjective\_Wn).\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{W7PerfectGlobal.pole\_heisenberg\_punctured\_mL\_sharp\_threshold} (L4930), \texttt{W8PerfectRationalWn.rat2\_invX\_invY\_invXsubY\_mL\_surjective\_Wn} (L8239), \texttt{W8PerfectRationalWn.rat2\_anisotropic\_denom\_finite\_union\_cosets} (L8510), \texttt{W8PerfectRationalWn.rat2\_X\_Y\_XdivWpYsubX\_surjective} (L7845).\par
+\begin{lstlisting}
+/-- **THEOREM 4C (Pole-Heisenberg Sharp Valuation Threshold on `𝔪_L \ {0}` & Failure of Quotient Descent):**
+Over ANY perfect rank-1 char-`p` valued field `(L, v)` with `𝔪_L ⊆ ℘(L)` and nontrivial valuation
+(ALL primes `p ≥ 2`, ZERO Hensel-root hypothesis!), consider the 2-step coupled pole-Heisenberg system
+on the punctured ball `x ∈ 𝔪_L \ {0}`:
+$$\wp(z_1) = x^{-1} - \alpha, \qquad z_1 x \equiv_{\wp} \beta.$$
+1. **Integer Regime (`v(α) ≥ 0`):** The Row-2 image is the **exact singleton `{[0]}`** (`β ∈ ℘(L)`).
+2. **Pole Regime (`v(α) < 0`):** The Row-2 image **SURJECTS ONTO ALL OF `L / ℘(L)`**!
+   (Proved uniformly via `k = 3`, `u = -(α^{1/p} + α^{1/p²} + α^{1/p³})`, `C = α^{1/p³}`,
+   `r_δ = (3/4)(p² - 2) η` + linear open-ball surjectivity on `δ ↦ (u/C² - (u/C²)^{1/p}) δ`!)
+3. **Failure of Quotient Descent to `(L / ℘(L))²`:** Even though `α₁ = 0` and `α₂ = ℘(π⁻¹)` represent
+   the **EXACT SAME class `[0] ∈ L / ℘(L)`**, `α₁` collapses Row 2 to `{[0]}` while `α₂` surjects
+   Row 2 onto ALL of `L / ℘(L)`! -/
+theorem pole_heisenberg_punctured_mL_sharp_threshold [PerfectRing L p]
+    (hHensel : ∀ u : L, v u < 1 → InWP p u)
+    (hNontriv : ∃ π : L, π ≠ 0 ∧ v π < 1) :
+    (∀ α : L, HasValGe v α 0 →
+      ∀ β : L, (∃ x z₁ : L, x ≠ 0 ∧ HasValGt v x 0 ∧ wp p z₁ = x⁻¹ - α ∧ ASEq p (z₁ * x) β) ↔
+        InWP p β) ∧
+    -- ...
+\end{lstlisting}
+
+\phantomsection\label{thm:37}
+\thmcard{37}{B}{66}{All-Prime Henselian Rank-2 Drinfeld Module Ore Factorization \& Reduction to 2-Step Heisenberg}{Frontier C Neg (Sigma\_3 / Wild Defect)}{4}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (66/100):} Publishability 18/25 \textbar\ Unconditionality 19/20 \textbar\ Surprise 13/20 \textbar\ Proof Depth 11/20 \textbar\ Cross-Frontier Impact 5/15.}\par\vspace{2pt}
+\[
+\phi_T = \psi_2 \circ \psi_1 \text{ in } K\{\tau\}\ \text{(all } p \ge 2\text{)} \implies \bigl(y \in \operatorname{im}(\phi_T) \iff \text{2-step Heisenberg predicate}\bigr).
+\]
+\noindent\textbf{Plain-English Statement.} Rank-2 Drinfeld modules were the last pure characteristic-p arithmetic-geometry escape hatch for encoding undecidability into F\_p((t)) after Tate curves collapsed. We prove an all-prime Henselian Ore polynomial factorization $\varphi$\_T = $\psi$\_2 $\circ$ $\psi$\_1 over K, reducing Drinfeld module image membership EXACTLY to 2-step Heisenberg Artin--Schreier predicates and establishing deep O\_K Delta-erasure.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} An attractive standalone characteristic-p arithmetic theorem showing rank-2 Drinfeld operators over Henselian Laurent fields factor completely in the Ore ring and yield no new definability beyond Heisenberg.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Solve the noncommutative twisted-polynomial Riccati equation via Henselian contraction to extract a unique Ore unit factoring $\varphi$\_T = $\psi$\_2 $\circ$ $\psi$\_1, match the resulting 2-step linear-Frobenius tower to a Heisenberg predicate, and show Carlitz/O\_K slices erase the discriminant Delta.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean for all primes p $\ge$ 2.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{DrinfeldRankTwo.drinfeld\_ore\_factorization} (L474), \texttt{DrinfeldRankTwo.drinfeld\_mem\_range\_iff\_heisenberg} (L552), \texttt{DrinfeldRankTwo.drinfeld\_OK\_carlitz\_erasure\_charTwo} (L1291), \texttt{DrinfeldRankTwo.drinfeld\_nonsplit\_single\_slope\_rigidity} (L1309).\par
+\begin{lstlisting}
+/-- **THEOREM (Unconditional All-Prime Tate–Drinfeld Ore Factorization in $K\{\tau\}$):**
+Over ANY Henselian valued field $(K, v)$ of characteristic $p$, for ANY rank-2 Drinfeld operator
+$\phi_T(X) = \theta X + g X^p + \Delta X^{p^2}$ in the split-slope regime
+$v(\Delta \theta^p) < v(g^{p+1})$ (with $g \ne 0$), there exist $U \in 1 + \mathfrak{m}$,
+$\gamma = (\theta/g) U$, and $\alpha = g / U$ such that
+$$\phi_T(X) = \alpha \cdot (\gamma X + X^p) + \Delta \cdot (\gamma X + X^p)^p$$
+for ALL $X \in K$! -/
+theorem drinfeld_ore_factorization (p : ℕ) [Fact p.Prime] [CharP K p]
+    {θ g Δ : K} (hg : g ≠ 0) (hsplit : v (Δ * θ ^ p) < v (g ^ (p + 1))) :
+    ∃ U : K,
+      let lam := Δ * θ ^ p / g ^ (p + 1)
+      let γ := (θ / g) * U
+      let α := g / U
+      v (U - 1) < 1 ∧
+      v U = 1 ∧
+      U ≠ 0 ∧
+      lam * U ^ (p + 1) - U + 1 = 0 ∧
+      v (U - 1) = v lam ∧
+    -- ...
+\end{lstlisting}
+
+\phantomsection\label{thm:38}
+\thmcard{38}{B}{65}{Perfectoid Coarsening Hasse--Arf Floor, 6-Regime R\_1 vs. R\_Hahn Classification, \& Degree-4 Moore F\_4-Ray Wall}{Frontier A (Tilting / R\_1)}{3}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (65/100):} Publishability 17/25 \textbar\ Unconditionality 19/20 \textbar\ Surprise 13/20 \textbar\ Proof Depth 10/20 \textbar\ Cross-Frontier Impact 6/15.}\par\vspace{2pt}
+\[
+v(\mathcal{D}_{\mathrm{AS}}) \ge \text{Hasse–Arf floor};\qquad \text{degree-4 Moore }\mathbb{F}_4\text{-ray obstruction separates } R_1\text{ at } v(c_2) = 1/2.
+\]
+\noindent\textbf{Plain-English Statement.} Establishes the early Frontier A bedrock: proves the exact Hasse--Arf different floor refuting naive Wild\_1 perfectoid bounds, classifies all 6 valuation regimes of coupled Artin--Schreier equations in R\_1 vs. R\_Hahn, and discovers the degree-4 Moore polynomial F\_4-ray obstruction separating R\_1 from binary-AS-closed rings.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Seeded the entire Frontier A non-model-completeness and irreducible Frobenius-Moore program (ThetaMoore4 $\to$ ThetaFrob).\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Compute exact different valuations from Artin--Schreier root separations, characterize the critical kernel in R\_1, and construct an F\_4-valued telescoping ray functional obstructing degree-4 Moore splitting at the critical threshold.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean (Hasse--Arf floor and critical kernel for all primes p $\ge$ 2; explicit degree-4 Moore separation at p = 2, later generalized to all primes and degrees in Wave 9).\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{PerfectoidCoarsening.artin\_schreier\_different\_floor} (L1637), \texttt{BoundedASOverR1.moore4\_double\_critical\_separation} (L4139), \texttt{BoundedASOverR1.R1\_critical\_kernel\_eq} (L4291), \texttt{BoundedASOverR1.nested\_heisenberg\_deep\_separation\_F2} (L4381).\par
+\begin{lstlisting}
+theorem artin_schreier_different_floor
+    (v : Valuation K Γ₀) (vE : Valuation E Γ₀)
+    (hv_ext : ∀ x : K, vE (algebraMap K E x) = v x)
+    (p : ℕ) [hp : Fact p.Prime] [CharP K p] [CharP E p]
+    {t : K} (ht_pos : 0 < v t) (ht_lt : v t < 1)
+    {r : ℕ} (hr_pos : 1 ≤ r) (hr_ndvd : ¬ p ∣ r)
+    {α πE u₀ : E}
+    (hα : α ^ p - α = algebraMap K E (t ^ r)⁻¹)
+    (hπE_pow : vE πE ^ p = v t)
+    (hβ_fac : α⁻¹ = u₀ * πE ^ r)
+    (hu₀_val : vE u₀ = 1)
+    (σ : E ≃ₐ[K] E)
+    (hσ_val : ∀ x : E, vE (σ x) = vE x)
+    (hσ_α : σ α = α + 1)
+    (hσ_u₀ : vE (σ u₀ - u₀) ≤ vE (σ πE - πE))
+    (hσ_πE_lt : vE (σ πE - πE) < vE πE) :
+    vE (σ πE - πE) = vE πE ^ (r + 1) ∧
+    ∀ (c : ℕ → K), (∀ j < p, v (c j) ≤ 1) →
+    -- ...
+\end{lstlisting}
+
+\phantomsection\label{thm:39}
+\thmcard{39}{B}{64}{Two-Scale Reciprocal-Linear Decoupling Hierarchy (W\_1 on K\textasciicircum{}\{p\textasciicircum{}6\}, W\_2 on K\textasciicircum{}\{p\textasciicircum{}\{12\}\}, Heisenberg on K\textasciicircum{}\{p\textasciicircum{}\{10\}\})}{Frontier C Neg (Sigma\_3 / Wild Defect)}{4}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (64/100):} Publishability 16/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 12/20 \textbar\ Proof Depth 11/20 \textbar\ Cross-Frontier Impact 5/15.}\par\vspace{2pt}
+\[
+W_1\text{ on } K^{p^6} \setminus \mathcal{O},\quad \mathrm{Heis}_3\text{ (4-eq) on } K^{p^{10}} \setminus \mathcal{O},\quad W_2\text{ on } K^{p^{12}} \setminus \mathcal{O}:\ \text{full two-scale decoupling \& spoof indistinguishability.}
+\]
+\noindent\textbf{Plain-English Statement.} Kills the Pheidas/Videla-style moving-multiplier undecidability strategy across length-1 Artin--Schreier, length-2 Witt vectors, scale-locked cones, and 4-equation non-abelian Heisenberg systems over F\_p((t)): in every case, two-scale reciprocal-linear perturbations decouple the coupled equations completely on deep Frobenius powers K\textasciicircum{}\{p\textasciicircum{}6\}, K\textasciicircum{}\{p\textasciicircum{}\{10\}\}, K\textasciicircum{}\{p\textasciicircum{}\{12\}\} \textbackslash\{\} O.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Provides a systematic, uniform no-go engine showing why classical p-power multiplier codings collapse over F\_p((t)) across W\_1, W\_2, and Heisenberg.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Introduce an auxiliary two-scale parameter splitting valuation bands cleanly so Henselian m-root absorption absorbs cross-couplings while keeping the spoof exponent intact, yielding unconditional decoupling across all primes p $\ge$ 2.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean across all primes p $\ge$ 2.\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{MovingMultiplierAS.twoscale\_reciprocal\_linear\_decoupling} (L2242), \texttt{WittLengthTwoAS.w2\_twoscale\_bundle\_Kp12} (L4275), \texttt{HeisenbergImperfectAS.heis\_twoscale\_4eq\_Kp10} (L2163), \texttt{LockedScaleAS.spoof4\_Ry\_exact\_collapse} (L2563).\par
+\begin{lstlisting}
+/-- **Theorem 5b (Two-Scale Reciprocal-Linear Frobenius–Moore Decoupling)**:
+For ANY `y = y_base^{p^4}` (pole depth `D = p^4 d_y`) and ANY outer commitment `u = u_base^{p^4}`
+(pole depth `U = p^4 d_u`) with `d_u ≥ 8 + 16 * p * (d_y + B)`, and ANY four targets
+`β₁, β₂, β₃, β₄ ∈ K` of pole depth `≤ B`, there exists a single `w ∈ K^×` with `w.order < u.order`
+simultaneously solving ALL FOUR linear + reciprocal Artin–Schreier equations:
+`[w] = [β₁]`, `[y w] = [β₂]`, `[u² w⁻¹] = [β₃]`, and `[y u² w⁻¹] = [β₄]`. -/
+theorem twoscale_reciprocal_linear_decoupling
+    {y_base u_base : K p} {d_y d_u B : ℕ}
+    (hdy : 1 ≤ d_y) (hyb : y_base ≠ 0) (hyb_ord : y_base.order = -(d_y : ℤ))
+    (hub : u_base ≠ 0) (hub_ord : u_base.order = -(d_u : ℤ))
+    (hdu_large : 8 + 16 * p * (d_y + B) ≤ d_u)
+    {β₁ β₂ β₃ β₄ : K p}
+    (hβ₁ : wt (-(B : ℤ)) ≤ β₁.orderTop) (hβ₂ : wt (-(B : ℤ)) ≤ β₂.orderTop)
+    (hβ₃ : wt (-(B : ℤ)) ≤ β₃.orderTop) (hβ₄ : wt (-(B : ℤ)) ≤ β₄.orderTop) :
+    ∃ w : K p, w ≠ 0 ∧ w.order < (u_base ^ (p ^ 4)).order ∧
+      ASEq p w β₁ ∧
+      ASEq p (y_base ^ (p ^ 4) * w) β₂ ∧
+      ASEq p ((u_base ^ (p ^ 4)) ^ 2 * w⁻¹) β₃ ∧
+    -- ...
+\end{lstlisting}
+
+\phantomsection\label{thm:40}
+\thmcard{40}{B}{63}{Split-Multiplicative Tate Curve p\textasciicircum{}k-Descent Closure, Char-2 Node Law, \& 1-Line All-Prime $\exists$-Valuation Definition}{Frontier C Neg (Sigma\_3 / Wild Defect)}{2}{Unconditional Lean}
+{\footnotesize\noindent\textbf{Rubric (63/100):} Publishability 16/25 \textbar\ Unconditionality 20/20 \textbar\ Surprise 12/20 \textbar\ Proof Depth 10/20 \textbar\ Cross-Frontier Impact 5/15.}\par\vspace{2pt}
+\[
+\text{Tate }p^k\text{-descent indistinguishable on } E_a(\mathbb{F}_p((t)));\qquad v(x) \le 1 \iff \exists z,\ z^p - z = t x^p\ (\forall p \ge 2,\ \text{zero division}).
+\]
+\noindent\textbf{Plain-English Statement.} Closes the Tate-curve divisibility and p\textasciicircum{}k-descent undecidability track (Frontiers Neg-B \& N2) across all primes --- proving Verschiebung surjectivity on formal groups, Q\_p characteristic-independence litmus walls, and exact node-chart indistinguishability --- paired with dreamer-bee's elegant 1-line all-prime existential definition of the valuation ring: v(x) $\le$ 1 $\leftrightarrow$ $\exists$z, z\textasciicircum{}p $-$ z = t$\cdot$x\textasciicircum{}p.\par\vspace{3pt}
+\noindent\textbf{Why It Matters Independently.} Closes the elliptic-curve divisibility/descent route to undecidability of F\_p((t)) and contributes an exceptionally slick uniform all-prime existential definition of O\_K.\par\vspace{3pt}
+\noindent\textbf{Proof Sketch.} Lift formal-group Verschiebung by Henselian iteration in chars 2 and 3, construct all-N Kummer spoofs exploiting torsion-freeness of principal units in char p, and note that v(t x\textasciicircum{}p) = 1 + p v(x) > 0 iff v(x) $\ge$ 0 for the 1-line Artin--Schreier valuation definition.\par\vspace{3pt}
+\noindent\textbf{Honest Scope \& Boundaries.} 100\% unconditional in Lean across all primes p $\ge$ 2 (with explicit char-2 and char-3 Verschiebung proofs).\par\vspace{3pt}
+\noindent\textbf{Verified Lean~4 Declarations:} \texttt{TateDescentN2.verschiebungCharTwo\_surjective} (L278), \texttt{TateDescentN2.divisible\_vs\_nondivisible\_pk\_descent\_indistinguishable} (L1082), \texttt{TateCurveDivisibility.charP\_kummer\_spoof} (L2008), \texttt{DreamerW7Theorems.mem\_valRing\_iff\_exists\_wp\_t\_frob} (L203).\par
+\begin{lstlisting}
+/-- **Theorem (Unconditional Surjectivity of $V_2 : E_{a^2}(K) \twoheadrightarrow E_a(K)$):**
+Over ANY Henselian valued field $(K, v)$ of characteristic $2$ and any $a \in K^\times$ with
+$v(a) < 1$, EVERY affine point $(x, y) \in E_a(K)$ has a preimage $(X, Y) \in E_{a^2}(K)$ with
+$X \ne 0$ under $V_2$! -/
+theorem verschiebungCharTwo_surjective {a : K} (ha0 : a ≠ 0) (ha : v a < 1)
+    {x y : K} (h : (tateCurve a).toAffine.Equation x y) :
+    ∃ X Y : K, X ≠ 0 ∧ (tateCurve (a ^ 2)).toAffine.Equation X Y ∧
+      X + a / X = x ∧ Y + a + a * (X + Y + a) / X ^ 2 = y := by
+\end{lstlisting}
+
+\end{document}

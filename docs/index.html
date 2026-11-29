@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laurent Decidability Research Observatory — Lean 4.36 Formalization Corpus</title>
+  <meta name="description" content="Interactive research observatory, standalone mathematical importance leaderboard, theorem explorer, and dependency graph for the MVLean Laurent Decidability formalization." />
+
+  <!-- Editorial & Mathematical Fonts (graceful system fallbacks when offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX via jsDelivr CDN with graceful text fallback -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Navigation Header -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <button class="brand" id="brand-home" type="button" aria-label="Return to Observatory overview">
+        <span class="brand-sigil" aria-hidden="true">𝔽<sub>p</sub>((t))</span>
+        <span class="brand-text">
+          <span class="brand-title">Laurent Decidability</span>
+          <span class="brand-subtitle">MVLean Research Observatory</span>
+        </span>
+      </button>
+
+      <nav class="main-nav" role="tablist" aria-label="Observatory Sections">
+        <button class="nav-tab active" data-tab="observatory" role="tab" aria-selected="true" id="tab-btn-observatory">
+          <span class="nav-icon" aria-hidden="true">◎</span>
+          <span>Observatory</span>
+        </button>
+        <button class="nav-tab" data-tab="leaderboard" role="tab" aria-selected="false" id="tab-btn-leaderboard">
+          <span class="nav-icon" aria-hidden="true">★</span>
+          <span>Top 40</span>
+          <span class="nav-count" id="nav-count-rankings">40</span>
+        </button>
+        <button class="nav-tab" data-tab="explorer" role="tab" aria-selected="false" id="tab-btn-explorer">
+          <span class="nav-icon" aria-hidden="true">⌘</span>
+          <span>Explorer</span>
+          <span class="nav-count" id="nav-count-decls">—</span>
+        </button>
+        <button class="nav-tab" data-tab="graph" role="tab" aria-selected="false" id="tab-btn-graph">
+          <span class="nav-icon" aria-hidden="true">⬡</span>
+          <span>DAG Graph</span>
+          <span class="nav-count" id="nav-count-modules">—</span>
+        </button>
+        <button class="nav-tab" data-tab="walls" role="tab" aria-selected="false" id="tab-btn-walls">
+          <span class="nav-icon" aria-hidden="true">⊘</span>
+          <span>Walls &amp; Graveyard</span>
+          <span class="nav-count" id="nav-count-retired">—</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="search-trigger" id="open-palette-btn" type="button" aria-label="Open global search">
+          <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="9" cy="9" r="6" />
+            <path d="M13.6 13.6L17.5 17.5" stroke-linecap="round" />
+          </svg>
+          <span class="search-trigger-label">Search corpus…</span>
+          <kbd class="kbd-hint">⌘K</kbd>
+        </button>
+        <button class="theme-toggle" id="theme-toggle-btn" type="button" title="Toggle light/dark theme" aria-label="Toggle color theme">
+          <span id="theme-toggle-icon" aria-hidden="true">☀</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero & Live Telemetry Ribbon -->
+  <section class="hero-band" id="hero-band">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span id="hero-waves-badge">Lean 4.36.0 + Mathlib4 · Waves 1–9 Verified Corpus</span>
+        </div>
+        <h1 class="hero-title">Decidability of Characteristic-<em>p</em> Laurent Series Fields</h1>
+        <p class="hero-lead">
+          Machine-verified formalization attacking the model theory of $\mathbb{F}_p((t))$, Henselian transfer $\mathbb{F}_p(t)^h \stackrel{?}{\equiv} \mathbb{F}_p((t))$, perfectoid tilting via $R_1$, and Artin–Schreier–Witt NIP/IP boundaries.
+        </p>
+        <div class="hero-actions" aria-label="Top 40 Compendium Downloads">
+          <a class="export-btn export-btn--pdf" href="downloads/top40_standalone_theorems.pdf" download="top40_standalone_theorems.pdf">
+            <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 14.5v1.5a1 1 0 001 1h10a1 1 0 001-1v-1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>Top 40 Compendium <code>.pdf</code></span>
+          </a>
+          <a class="export-btn export-btn--tex" href="downloads/top40_standalone_theorems.tex" download="top40_standalone_theorems.tex">
+            <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 14.5v1.5a1 1 0 001 1h10a1 1 0 001-1v-1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span>LaTeX Source <code>.tex</code></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="telemetry-grid" id="telemetry-grid" aria-label="Corpus Verification Telemetry">
+        <div class="kpi-card">
+          <div class="kpi-label">Lean Files</div>
+          <div class="kpi-value mono" id="kpi-files">—</div>
+          <div class="kpi-sub" id="kpi-files-sub">Production + Scratch</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Verified Lines</div>
+          <div class="kpi-value mono" id="kpi-lines">—</div>
+          <div class="kpi-sub">Lean 4.36.0</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Theorems &amp; Lemmas</div>
+          <div class="kpi-value mono" id="kpi-theorems">—</div>
+          <div class="kpi-sub" id="kpi-decls-sub">— public decls</div>
+        </div>
+        <div class="kpi-card kpi-card--verified">
+          <div class="kpi-label">Proof Integrity</div>
+          <div class="kpi-value mono" id="kpi-integrity">0 sorry</div>
+          <div class="kpi-sub" id="kpi-axioms-sub">100% standard axioms</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Python Probes</div>
+          <div class="kpi-value mono" id="kpi-probes">—</div>
+          <div class="kpi-sub">All pass <code>-W error</code></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Ranked Landmarks</div>
+          <div class="kpi-value mono" id="kpi-ranked">—</div>
+          <div class="kpi-sub" id="kpi-tier-sub">Tier S · A · B</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loading / Error Banner -->
+  <div class="container" id="status-banner-wrap" hidden>
+    <div class="status-banner" id="status-banner" role="alert"></div>
+  </div>
+
+  <!-- Main View Container -->
+  <main class="main-content container" id="main-content">
+
+    <!-- ==================== TAB 1: PROBLEM STATE & OBSERVATORY ==================== -->
+    <section class="tab-panel active" id="panel-observatory" role="tabpanel" aria-labelledby="tab-btn-observatory">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Strategic Architecture</span>
+          <h2 class="section-title">Three North Star Open Problems</h2>
+        </div>
+        <p class="section-desc">Live epistemic map of what has been proved unconditionally in Lean, where each classical wall now stands, and the active levers for Wave 10.</p>
+      </div>
+      <div class="north-star-grid" id="north-star-grid"></div>
+
+      <div class="section-header section-header--spaced">
+        <div>
+          <span class="section-kicker">Four Research Fronts</span>
+          <h2 class="section-title">Active Frontier Status</h2>
+        </div>
+        <p class="section-desc">Click any frontier to inspect its breakthrough modules, exact remaining wall, or jump straight to its ranked theorems.</p>
+      </div>
+      <div class="frontier-grid" id="frontier-grid"></div>
+
+      <div class="section-header section-header--spaced">
+        <div>
+          <span class="section-kicker">Corpus Evolution</span>
+          <h2 class="section-title">Wave Progression Timeline</h2>
+        </div>
+        <p class="section-desc">From foundational Artin–Schreier obstructions in Wave 1 to global 2-variable all-length $W_n$ curves and non-birational unwinding.</p>
+      </div>
+      <div class="timeline-card">
+        <div class="timeline-chart-wrap" id="timeline-chart-wrap"></div>
+        <div class="timeline-list" id="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: STANDALONE IMPORTANCE LEADERBOARD ==================== -->
+    <section class="tab-panel" id="panel-leaderboard" role="tabpanel" aria-labelledby="tab-btn-leaderboard" hidden>
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Centerpiece Curated Index</span>
+          <h2 class="section-title">Standalone Mathematical Importance Leaderboard</h2>
+        </div>
+        <div class="leaderboard-header-controls">
+          <div class="export-btn-group" role="group" aria-label="Download Top 40 Standalone Ranked Theorems">
+            <a class="export-btn export-btn--pdf" href="downloads/top40_standalone_theorems.pdf" download="top40_standalone_theorems.pdf" title="Download 25-page typeset PDF compendium of all Top 40 ranked theorems">
+              <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 14.5v1.5a1 1 0 001 1h10a1 1 0 001-1v-1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Download <code>.pdf</code></span>
+            </a>
+            <a class="export-btn export-btn--tex" href="downloads/top40_standalone_theorems.tex" download="top40_standalone_theorems.tex" title="Download self-contained LaTeX source of all Top 40 ranked theorems">
+              <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 14.5v1.5a1 1 0 001 1h10a1 1 0 001-1v-1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Download <code>.tex</code></span>
+            </a>
+          </div>
+          <div class="mode-switch-group" role="group" aria-label="Global reading mode">
+            <span class="mode-switch-label">Reading mode:</span>
+            <button class="seg-btn active" id="global-mode-math" type="button">Technical Math</button>
+            <button class="seg-btn" id="global-mode-plain" type="button">Plain English</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tier Summary & Rubric Bar -->
+      <div class="leaderboard-meta-grid">
+        <div class="tier-summary-strip" id="tier-summary-strip"></div>
+        <div class="rubric-legend-card">
+          <div class="rubric-legend-title">100-Point Independent Mathematical Importance Rubric</div>
+          <div class="rubric-axes-pills">
+            <span class="rubric-pill"><i class="axis-dot axis-pub"></i>Publishability <b>/25</b></span>
+            <span class="rubric-pill"><i class="axis-dot axis-unc"></i>Unconditionality <b>/20</b></span>
+            <span class="rubric-pill"><i class="axis-dot axis-sur"></i>Surprise &amp; Sharpness <b>/20</b></span>
+            <span class="rubric-pill"><i class="axis-dot axis-dep"></i>Proof Depth <b>/20</b></span>
+            <span class="rubric-pill"><i class="axis-dot axis-imp"></i>Cross-Frontier Impact <b>/15</b></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filter & Sort Toolbar -->
+      <div class="toolbar-card">
+        <div class="toolbar-row">
+          <div class="search-field">
+            <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" /><path d="M13.6 13.6L17.5 17.5" stroke-linecap="round" />
+            </svg>
+            <input type="search" id="lb-search" placeholder="Filter Top 40 by theorem, concept, Lean name, or statement…" autocomplete="off" />
+          </div>
+
+          <select class="select-ctrl" id="lb-tier" aria-label="Filter by Tier">
+            <option value="ALL">All Tiers</option>
+            <option value="S">Tier S — Landmark Publishable (85–100)</option>
+            <option value="A">Tier A — Major Standalone (72–84)</option>
+            <option value="B">Tier B — Sharp Technical / Boundary (60–71)</option>
+          </select>
+
+          <select class="select-ctrl" id="lb-frontier" aria-label="Filter by Frontier">
+            <option value="ALL">All Frontiers</option>
+          </select>
+
+          <select class="select-ctrl" id="lb-wave" aria-label="Filter by Wave">
+            <option value="ALL">All Waves</option>
+          </select>
+
+          <select class="select-ctrl" id="lb-epistemic" aria-label="Filter by Epistemic Badge">
+            <option value="ALL">All Epistemic Badges</option>
+          </select>
+
+          <select class="select-ctrl select-ctrl--sort" id="lb-sort" aria-label="Sort Leaderboard">
+            <option value="rank">Sort: Total Score (Rank)</option>
+            <option value="publishability">Sort: Publishability (/25)</option>
+            <option value="unconditionality">Sort: Unconditionality (/20)</option>
+            <option value="surprise_sharpness">Sort: Surprise &amp; Sharpness (/20)</option>
+            <option value="proof_depth">Sort: Proof Depth (/20)</option>
+            <option value="cross_frontier_impact">Sort: Cross-Frontier Impact (/15)</option>
+            <option value="wave_desc">Sort: Newest Wave First</option>
+          </select>
+        </div>
+
+        <div class="toolbar-footer">
+          <span class="result-meta" id="lb-result-meta">Showing 0 theorems</span>
+          <button class="link-btn" id="lb-reset-btn" type="button">Reset filters</button>
+        </div>
+      </div>
+
+      <div class="leaderboard-list" id="leaderboard-list"></div>
+    </section>
+
+    <!-- ==================== TAB 3: COMPLETE THEOREM & LEMMA EXPLORER ==================== -->
+    <section class="tab-panel" id="panel-explorer" role="tabpanel" aria-labelledby="tab-btn-explorer" hidden>
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Full Formal Corpus Index</span>
+          <h2 class="section-title">Complete Theorem &amp; Declaration Explorer</h2>
+        </div>
+        <p class="section-desc">Instant search across every public declaration, Lean 4 signature, and docstring. Click any row for full signature, docstring, and module context.</p>
+      </div>
+
+      <div class="toolbar-card">
+        <div class="toolbar-row">
+          <div class="search-field search-field--wide">
+            <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" /><path d="M13.6 13.6L17.5 17.5" stroke-linecap="round" />
+            </svg>
+            <input type="search" id="ex-search" placeholder="Search declaration names, signatures, docstrings (e.g. 'popescu', 'Wn', 'RCrit', 'Hensel')…" autocomplete="off" />
+          </div>
+
+          <select class="select-ctrl" id="ex-wave" aria-label="Filter by Wave">
+            <option value="ALL">All Waves</option>
+          </select>
+
+          <select class="select-ctrl" id="ex-frontier" aria-label="Filter by Frontier">
+            <option value="ALL">All Frontiers</option>
+          </select>
+
+          <select class="select-ctrl" id="ex-module" aria-label="Filter by Module">
+            <option value="ALL">All Modules</option>
+          </select>
+
+          <select class="select-ctrl" id="ex-kind" aria-label="Filter by Declaration Kind">
+            <option value="ALL">All Kinds</option>
+            <option value="theorem">theorem</option>
+            <option value="lemma">lemma</option>
+            <option value="def">def</option>
+            <option value="abbrev">abbrev</option>
+            <option value="structure">structure</option>
+            <option value="inductive">inductive</option>
+            <option value="class">class</option>
+          </select>
+        </div>
+
+        <div class="toolbar-footer">
+          <div class="toggle-chip-group">
+            <label class="toggle-chip">
+              <input type="checkbox" id="ex-ranked-only" />
+              <span>★ Ranked Only</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="ex-headlines-only" />
+              <span>Headlines Only</span>
+            </label>
+            <label class="toggle-chip">
+              <input type="checkbox" id="ex-theorems-only" />
+              <span>Theorems &amp; Lemmas Only</span>
+            </label>
+          </div>
+          <div class="toolbar-footer-right">
+            <span class="result-meta" id="ex-result-meta">Showing 0 declarations</span>
+            <button class="link-btn" id="ex-reset-btn" type="button">Reset filters</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="explorer-table-wrap">
+        <div class="explorer-list" id="explorer-list"></div>
+      </div>
+
+      <div class="pagination-bar" id="ex-pagination"></div>
+    </section>
+
+    <!-- ==================== TAB 4: INTERACTIVE MODULE DEPENDENCY DAG ==================== -->
+    <section class="tab-panel" id="panel-graph" role="tabpanel" aria-labelledby="tab-btn-graph" hidden>
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Architecture &amp; Import Topology</span>
+          <h2 class="section-title">Interactive Module Dependency &amp; Frontier DAG</h2>
+        </div>
+        <div class="dag-controls">
+          <label class="toggle-chip">
+            <input type="checkbox" id="dag-include-scratch" checked />
+            <span>Include Dreamer Scratch</span>
+          </label>
+          <div class="zoom-group" role="group" aria-label="Graph zoom controls">
+            <button class="icon-btn" id="dag-zoom-out" type="button" title="Zoom out">−</button>
+            <span class="zoom-label mono" id="dag-zoom-label">100%</span>
+            <button class="icon-btn" id="dag-zoom-in" type="button" title="Zoom in">+</button>
+            <button class="icon-btn" id="dag-zoom-reset" type="button" title="Reset zoom">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="dag-legend-bar">
+        <div class="dag-legend-items" id="dag-frontier-legend"></div>
+        <div class="dag-edge-legend">
+          <span class="edge-key"><i class="edge-line edge-up"></i>Upstream imports</span>
+          <span class="edge-key"><i class="edge-line edge-down"></i>Downstream dependents</span>
+        </div>
+      </div>
+
+      <div class="dag-workspace">
+        <div class="dag-viewport" id="dag-viewport">
+          <div class="dag-canvas-inner" id="dag-canvas-inner"></div>
+        </div>
+        <aside class="dag-inspector" id="dag-inspector" aria-label="Module Inspector">
+          <div class="inspector-placeholder">
+            <div class="placeholder-icon" aria-hidden="true">⬡</div>
+            <h3>Select any module node</h3>
+            <p>Hover to trace upstream imports and downstream dependents. Click a module to inspect its metrics, headline theorems, Python probes, and jump straight into its Lean declarations.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: OPEN WALLS & RETIRED BRANCHES GRAVEYARD ==================== -->
+    <section class="tab-panel" id="panel-walls" role="tabpanel" aria-labelledby="tab-btn-walls" hidden>
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Epistemic Boundary Map</span>
+          <h2 class="section-title">Exact Narrowed Walls vs. Retired Branches Graveyard</h2>
+        </div>
+        <p class="section-desc">Every open obstruction isolated after nine waves of formalization, paired with the complete archive of settled, collapsed, or refuted approaches so no future effort repeats dead ends.</p>
+      </div>
+
+      <div class="walls-block">
+        <h3 class="subsection-title">Exact Narrowed Open Walls</h3>
+        <div class="walls-grid" id="open-walls-grid"></div>
+      </div>
+
+      <div class="graveyard-block">
+        <div class="graveyard-header">
+          <div>
+            <h3 class="subsection-title">Retired Branches Graveyard</h3>
+            <p class="subsection-desc">Collapsed probes, refuted folklore conjectures, and superseded proof strategies — each tied to its refutation mechanism and Lean witness.</p>
+          </div>
+        </div>
+
+        <div class="toolbar-card">
+          <div class="toolbar-row">
+            <div class="search-field search-field--wide">
+              <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="9" cy="9" r="6" /><path d="M13.6 13.6L17.5 17.5" stroke-linecap="round" />
+              </svg>
+              <input type="search" id="gy-search" placeholder="Search retired branches, mechanisms, or Lean witness names…" autocomplete="off" />
+            </div>
+
+            <select class="select-ctrl" id="gy-frontier" aria-label="Filter graveyard by Frontier">
+              <option value="ALL">All Frontiers</option>
+            </select>
+
+            <select class="select-ctrl" id="gy-wave" aria-label="Filter graveyard by Wave Settled">
+              <option value="ALL">All Waves</option>
+            </select>
+          </div>
+          <div class="toolbar-footer">
+            <span class="result-meta" id="gy-result-meta">Showing 0 retired branches</span>
+            <button class="link-btn" id="gy-reset-btn" type="button">Reset filters</button>
+          </div>
+        </div>
+
+        <div class="graveyard-grid" id="graveyard-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <strong>MVLean · Laurent Decidability Research Observatory</strong>
+        <span class="footer-sep">·</span>
+        <span id="footer-generated">Generated from verified Lean 4.36.0 corpus</span>
+      </div>
+      <div class="footer-right mono">
+        Standard axioms only: [propext, Classical.choice, Quot.sound]
+      </div>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Declaration Detail Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="detail-drawer" id="detail-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-header">
+      <div class="drawer-header-meta" id="drawer-badges"></div>
+      <button class="icon-btn drawer-close" id="drawer-close-btn" type="button" aria-label="Close detail drawer">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <!-- Global Command Palette Modal (⌘K / /) -->
+  <div class="palette-backdrop" id="palette-backdrop" hidden>
+    <div class="palette-modal" role="dialog" aria-modal="true" aria-label="Global Corpus Search">
+      <div class="palette-input-row">
+        <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="9" cy="9" r="6" /><path d="M13.6 13.6L17.5 17.5" stroke-linecap="round" />
+        </svg>
+        <input type="search" id="palette-input" placeholder="Jump to any Top 40 theorem, module, declaration, or retired branch…" autocomplete="off" />
+        <kbd class="kbd-hint">ESC</kbd>
+      </div>
+      <div class="palette-results" id="palette-results"></div>
+      <div class="palette-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> open</span>
+        <span><kbd>ESC</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
