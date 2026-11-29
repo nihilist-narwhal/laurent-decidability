@@ -44,21 +44,28 @@ import MVLean.Research.LaurentDecidability.W7PerfectGlobal
 import MVLean.Research.LaurentDecidability.W7R1Completeness
 import MVLean.Research.LaurentDecidability.W7Sigma3Abhyankar
 
--- Wave 8: Dimension-4 Wall, Kato rsw, Non-APF & Global Rational W_1
+-- Wave 8: Dimension-4 Wall, Hasse–Schmidt, Non-APF & Global Rational W_1
 import MVLean.Research.LaurentDecidability.W8Dim4WallReduction
 import MVLean.Research.LaurentDecidability.W8PerfectRationalWn
 import MVLean.Research.LaurentDecidability.W8PopescuSmoothInd
 import MVLean.Research.LaurentDecidability.W8R1NonAPF
 import MVLean.Research.LaurentDecidability.W8Sigma3WildDefect
 
--- Wave 9: Non-Birational Refutation, Defect CIs, Acid Test & Global Bivar W_n
+-- Wave 9: Non-Birational Obstruction, Defect CIs, Acid Test & Global Bivar W_n
 import MVLean.Research.LaurentDecidability.W9DefectCISeparator
 import MVLean.Research.LaurentDecidability.W9NonBirationalUnwind
 import MVLean.Research.LaurentDecidability.W9PerfectWnGlobalBivar
 import MVLean.Research.LaurentDecidability.W9RCritAcidTest
 
+-- Wave 10 (Round X): Hilbert Tower, Char >= 5 Weierstrass, Infinite-Res W_n, Multi-Op CRT & EF Tower
+import MVLean.Research.LaurentDecidability.W10HStarAbsUnwind
+import MVLean.Research.LaurentDecidability.W10PerfectBivarGeneral
+import MVLean.Research.LaurentDecidability.W10R1MultiOpCRT
+import MVLean.Research.LaurentDecidability.W10RCritEFGame
+import MVLean.Research.LaurentDecidability.W10Sigma3CurvesCI
+
 /-!
-# MVLean — Laurent Decidability Standalone Corpus (Waves 1–9)
+# MVLean — Laurent Decidability Standalone Corpus (Waves 1–10)
 
 Root import for the Lean 4.36.0 + Mathlib4 formalization of the positive-characteristic
 Laurent series decidability research program (`Th(𝔽_p((t)))`, `𝔽_p(t)^h ≡? 𝔽_p((t))`,

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-MVLean Laurent Decidability Research Explorer — Top 40 Compendium Exporter.
+MVLean Laurent Decidability Research Explorer — Dual-Lens Top 40 Compendium Exporter.
 
 Reads:
   - MVLean/Research/Explorer/data/rankings.json
@@ -23,10 +23,9 @@ import re
 import shutil
 import subprocess
 import sys
-from pathlib import Path
 from typing import Any
 
-REPO_ROOT = str(Path(__file__).resolve().parents[4])
+REPO_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 EXPLORER_DIR = os.path.join(REPO_ROOT, "MVLean", "Research", "Explorer")
 DATA_DIR = os.path.join(EXPLORER_DIR, "data")
 DOWNLOADS_DIR = os.path.join(EXPLORER_DIR, "downloads")
@@ -44,6 +43,12 @@ FRONTIER_NAMES_PRETTY = {
     "B": "Frontier B · Perfect L / Wₙ",
     "C-Pos": "Frontier C Pos · d ≥ 4 LU / Unwinding",
     "C-Neg": "Frontier C Neg · Σ₃ / Wild Defect",
+}
+
+BUCKET_TEX_COLORS = {
+    1: "BucketOneColor",
+    2: "BucketTwoColor",
+    3: "BucketThreeColor",
 }
 
 
@@ -66,12 +71,14 @@ UNICODE_TO_TEX_PROSE: dict[str, str] = {
     "≢": r"$\not\equiv$",
     "⪯": r"$\preceq$",
     "≺": r"$\prec$",
+    "◁": r"$\triangleleft$",
     "↪": r"$\hookrightarrow$",
     "→": r"$\to$",
     "↔": r"$\leftrightarrow$",
     "↦": r"$\mapsto$",
     "×": r"$\times$",
     "·": r"$\cdot$",
+    "•": r"$\bullet$",
     "∘": r"$\circ$",
     "∂": r"$\partial$",
     "∑": r"$\sum$",
@@ -94,6 +101,8 @@ UNICODE_TO_TEX_PROSE: dict[str, str] = {
     "δ": r"$\delta$",
     "ε": r"$\varepsilon$",
     "η": r"$\eta$",
+    "θ": r"$\theta$",
+    "ι": r"$\iota$",
     "π": r"$\pi$",
     "ξ": r"$\xi$",
     "σ": r"$\sigma$",
@@ -103,11 +112,13 @@ UNICODE_TO_TEX_PROSE: dict[str, str] = {
     "μ": r"$\mu$",
     "ρ": r"$\rho$",
     "τ": r"$\tau$",
+    "Γ": r"$\Gamma$",
     "Δ": r"$\Delta$",
     "Θ": r"$\Theta$",
     "Φ": r"$\Phi$",
     "Π": r"$\Pi$",
     "Σ": r"$\Sigma$",
+    "Ω": r"$\Omega$",
     "ℓ": r"$\ell$",
     "√": r"$\sqrt{}$",
     "∩": r"$\cap$",
@@ -121,10 +132,14 @@ UNICODE_TO_TEX_PROSE: dict[str, str] = {
     "ℚ": r"$\mathbb{Q}$",
     "ℝ": r"$\mathbb{R}$",
     "ℕ": r"$\mathbb{N}$",
+    "⁰": r"$^0$",
+    "¹": r"$^1$",
     "²": r"$^2$",
     "³": r"$^3$",
-    "¹": r"$^1$",
-    "⁰": r"$^0$",
+    "⁴": r"$^4$",
+    "⁵": r"$^5$",
+    "⁶": r"$^6$",
+    "ˣ": r"$^\times$",
     "₀": r"$_0$",
     "₁": r"$_1$",
     "₂": r"$_2$",
@@ -148,14 +163,19 @@ UNICODE_TO_TEX_PROSE: dict[str, str] = {
     "í": r"\'{\i}",
     "ā": r"\={a}",
     "t̄": r"$\bar{t}$",
+    "̄": "",
     "̂": "",
 }
 
 
 def tex_escape_prose(text: str) -> str:
     """Escape plain prose with light math/Unicode into safe pdflatex LaTeX."""
-    # Handle √2, √3 cleanly before single-char replacement
-    s = text.replace("t\u0304", "TEX_TBAR_TOKEN").replace("√2", "TEX_SQRT2_TOKEN").replace("√3", "TEX_SQRT3_TOKEN")
+    s = (
+        text.replace("t\u0304", "TEX_TBAR_TOKEN")
+        .replace("G\u0304", "TEX_GBAR_TOKEN")
+        .replace("√2", "TEX_SQRT2_TOKEN")
+        .replace("√3", "TEX_SQRT3_TOKEN")
+    )
     s = s.replace("\\", r"\textbackslash{}")
     for ch, rep in [
         ("{", r"\{"),
@@ -174,6 +194,7 @@ def tex_escape_prose(text: str) -> str:
             s = s.replace(uni, rep)
     s = (
         s.replace("TEX_TBAR_TOKEN", r"$\bar{t}$")
+        .replace("TEX_GBAR_TOKEN", r"$\bar{G}$")
         .replace("TEX_SQRT2_TOKEN", r"$\sqrt{2}$")
         .replace("TEX_SQRT3_TOKEN", r"$\sqrt{3}$")
     )
@@ -212,6 +233,7 @@ def build_latex_literate_block() -> str:
         ("∉", r"{$\notin$}1"),
         ("⊆", r"{$\subseteq$}1"),
         ("⊂", r"{$\subset$}1"),
+        ("◁", r"{$\triangleleft$}1"),
         ("×", r"{$\times$}1"),
         ("∑", r"{$\sum$}1"),
         ("∏", r"{$\prod$}1"),
@@ -224,8 +246,10 @@ def build_latex_literate_block() -> str:
         ("⟨", r"{$\langle$}1"),
         ("⟩", r"{$\rangle$}1"),
         ("·", r"{$\cdot$}1"),
+        ("•", r"{$\bullet$}1"),
         ("∘", r"{$\circ$}1"),
         ("⁻¹", r"{$^{-1}$}2"),
+        ("⁻", r"{$^-$}1"),
         ("−", r"{$-$}1"),
         ("–", r"{--}1"),
         ("—", r"{---}1"),
@@ -247,14 +271,20 @@ def build_latex_literate_block() -> str:
         ("₇", r"{$_7$}1"),
         ("₈", r"{$_8$}1"),
         ("₉", r"{$_9$}1"),
+        ("⁰", r"{$^0$}1"),
+        ("¹", r"{$^1$}1"),
         ("²", r"{$^2$}1"),
         ("³", r"{$^3$}1"),
+        ("⁴", r"{$^4$}1"),
+        ("⁵", r"{$^5$}1"),
+        ("⁶", r"{$^6$}1"),
         ("α", r"{$\alpha$}1"),
         ("β", r"{$\beta$}1"),
         ("γ", r"{$\gamma$}1"),
         ("δ", r"{$\delta$}1"),
         ("ε", r"{$\varepsilon$}1"),
         ("η", r"{$\eta$}1"),
+        ("θ", r"{$\theta$}1"),
         ("ι", r"{$\iota$}1"),
         ("λ", r"{$\lambda$}1"),
         ("μ", r"{$\mu$}1"),
@@ -272,6 +302,7 @@ def build_latex_literate_block() -> str:
         ("Φ", r"{$\Phi$}1"),
         ("Π", r"{$\Pi$}1"),
         ("Σ", r"{$\Sigma$}1"),
+        ("Ω", r"{$\Omega$}1"),
         ("ℓ", r"{$\ell$}1"),
         ("∂", r"{$\partial$}1"),
         ("∞", r"{$\infty$}1"),
@@ -281,7 +312,6 @@ def build_latex_literate_block() -> str:
         ("É", r"{\'E}1"),
         ("ö", r"{\"o}1"),
         ("í", r"{\'{\i}}1"),
-        ("θ", r"{$\theta$}1"),
         ("ˣ", r"{$^\times$}1"),
         ("ₐ", r"{$_a$}1"),
         ("∪", r"{$\cup$}1"),
@@ -299,12 +329,16 @@ def generate_tex(corpus: dict[str, Any], rankings: dict[str, Any]) -> str:
     meta = corpus["meta"]
     ranked = rankings["ranked_theorems"]
     tier_counts = rankings["tier_counts"]
+    camp_tier_counts = rankings["campaign_tier_counts"]
+    bucket_counts = rankings["bucket_counts"]
+    vetting_guide = rankings["vetting_guide"]
+    lenses = rankings["lenses"]
     waves = meta["waves_included"]
-    waves_str = f"Waves {waves[0]}--{waves[-1]}" if waves else "Waves 1--9"
+    waves_str = f"Waves {waves[0]}--{waves[-1]}" if waves else "Waves 1--10"
 
     lines: list[str] = []
-    lines.append(r"""\documentclass[10.5pt,letterpaper]{article}
-\usepackage[margin=0.8in]{geometry}
+    lines.append(r"""\documentclass[10.2pt,letterpaper]{article}
+\usepackage[margin=0.75in]{geometry}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
@@ -319,6 +353,11 @@ def generate_tex(corpus: dict[str, Any], rankings: dict[str, Any]) -> str:
 \definecolor{GoldAccent}{HTML}{9A6B16}
 \definecolor{EmeraldAccent}{HTML}{1E6B4B}
 \definecolor{SlateAccent}{HTML}{475569}
+\definecolor{AmberBorder}{HTML}{B45309}
+\definecolor{AmberBg}{HTML}{FFFBEB}
+\definecolor{BucketOneColor}{HTML}{166534}
+\definecolor{BucketTwoColor}{HTML}{1D4ED8}
+\definecolor{BucketThreeColor}{HTML}{9A3412}
 \definecolor{SoftBg}{HTML}{F8FAFC}
 \definecolor{CodeBg}{HTML}{F1F5F9}
 \definecolor{RuleGray}{HTML}{CBD5E1}
@@ -337,17 +376,17 @@ def generate_tex(corpus: dict[str, Any], rankings: dict[str, Any]) -> str:
   belowskip=4pt,
 """ + build_latex_literate_block() + r"""}
 
-\newcommand{\thmcard}[7]{%
-  \vspace{0.6em}\noindent
+\newcommand{\thmcard}[9]{%
+  \vspace{0.55em}\noindent
   \fcolorbox{RuleGray}{SoftBg}{%
     \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
       \textbf{\large \#{#1} \textbar\ Tier {#2} ({#3}/100) --- {#4}}\\[2pt]
-      {\footnotesize\color{SlateAccent}\textbf{#5} \;\textbullet\; Wave {#6} \;\textbullet\; \emph{#7}}
+      {\footnotesize\color{SlateAccent}\textbf{#5} \;\textbullet\; Wave {#6} \;\textbullet\; \emph{#7} \;\textbullet\; \textbf{\color{NavyBlue}Campaign \#{#8}} \;\textbullet\; \textbf{#9}}
     \end{minipage}%
-  }\par\nopagebreak\vspace{0.3em}
+  }\par\nopagebreak\vspace{0.28em}
 }
 
-\title{\textbf{Top 40 Standalone Ranked Theorems in Positive-Characteristic Laurent Decidability}\\[4pt]
+\title{\textbf{Top 40 Dual-Lens Ranked Theorems in Positive-Characteristic Laurent Decidability}\\[4pt]
 \large Machine-Verified Compendium Across """ + waves_str + r""" (\texttt{MVLean})}
 \author{Laurent Decidability Research Program \textbullet\ Independent Verifier Export}
 \date{""" + meta["generated_at"][:10] + r"""}
@@ -356,7 +395,7 @@ def generate_tex(corpus: dict[str, Any], rankings: dict[str, Any]) -> str:
 \maketitle
 
 \begin{abstract}
-\noindent This standalone compendium curates and ranks the \textbf{Top 40 proved theorems and theorem-clusters}
+\noindent This standalone compendium curates and ranks the \textbf{Top 40 de-splintered, literature-calibrated theorem-clusters}
 from the \texttt{MVLean} formalization campaign on the first-order theory of $\mathbb{F}_p((t))$,
 $\mathbb{F}_p(t)^h \stackrel{?}{\equiv} \mathbb{F}_p((t))$, and the truncated perfectoid ring
 $\mathrm{Th}(R_1) \equiv_T \mathrm{Th}(\widehat{\mathbb{F}_p((t))^{\mathrm{perf}}})$.
@@ -364,34 +403,86 @@ Across \textbf{""" + f"{meta['total_files']}" + r""" Lean~4.36.0 modules} (""" +
 every declaration has been independently audited with \textbf{""" + f"{meta['sorry_count']}" + r""" \texttt{sorry}},
 \textbf{""" + f"{meta['custom_axiom_count']}" + r""" custom axioms} (100\% standard Lean axioms \texttt{[propext, Classical.choice, Quot.sound]}),
 and \textbf{""" + f"{meta['python_probes_count']}" + r""" computational Python probes} passing under \texttt{python3 -W error}.
+Every theorem is scored under \textbf{two complementary lenses}---external mathematical publishability (Lens~A) and internal North-Star campaign leverage (Lens~B)---and classified into a transparent \textbf{3-Bucket Publication \& Domain-Vetting Guide}.
 \end{abstract}
 
-\section*{Scoring Rubric \& Tier Distribution}
-Each theorem-cluster is scored on a transparent 100-point standalone importance rubric:
+\noindent\fcolorbox{AmberBorder}{AmberBg}{%
+  \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+    \textbf{\color{AmberBorder}Epistemic Calibration \& 3-Bucket Publication / Domain-Vetting Guide}\\[3pt]
+    {\small\noindent\emph{""" + tex_escape_prose(vetting_guide["epistemic_note"]) + r"""}}\\[4pt]
+    \begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=1pt,parsep=0pt]
+""")
+
+    for bkey in ("1", "2", "3"):
+        b = vetting_guide["buckets"][bkey]
+        bcol = BUCKET_TEX_COLORS[int(bkey)]
+        bcnt = bucket_counts[bkey]
+        lines.append(
+            f"      \\item {{\\small\\textbf{{\\color{{{bcol}}}{tex_escape_prose(b['code'])} ({bcnt} theorems) --- "
+            f"{tex_escape_prose(b['label'])}:}} {tex_escape_prose(b['guidance'])}}}"
+        )
+
+    lines.append(r"""    \end{itemize}
+  \end{minipage}%
+}\par\vspace{0.6em}
+
+\section*{Dual-Lens Scoring Rubric \& Tier Distribution}
+\begin{itemize}[leftmargin=1.2em,itemsep=2pt,topsep=2pt]
+  \item \textbf{""" + tex_escape_prose(lenses["external"]["label"]) + r""" (Primary Ordering):} """ + tex_escape_prose(lenses["external"]["description"]) + r"""
+  \item \textbf{""" + tex_escape_prose(lenses["campaign"]["label"]) + r""" (Secondary Rank):} """ + tex_escape_prose(lenses["campaign"]["description"]) + r"""
+\end{itemize}
 \begin{center}
 \small
 \begin{tabular}{@{}lrl@{}}
 \toprule
-\textbf{Rubric Axis} & \textbf{Max} & \textbf{Evaluation Criterion} \\
+\textbf{Lens A Rubric Axis} & \textbf{Max} & \textbf{Evaluation Criterion} \\
 \midrule
 Publishability & 25 & Standalone interest to model theorists, valuation theorists, and algebraic geometers \\
-Unconditionality & 20 & Unconditional Lean proof vs.\ assumption-parametric, all primes $p \ge 2$, minimal hypotheses \\
-Surprise \& Sharpness & 20 & Unexpected dichotomy, sharp phase transition, or counterexample refuting folklore/literature \\
-Proof Depth & 20 & Conceptual ingenuity and formal proof engineering depth \\
-Cross-Frontier Impact & 15 & Unlocks, redirects, or connects multiple frontiers toward the North Star problems \\
+Unconditionality & 20 & Uniform forensic scale: 20 all-prime minimal hyps; 19 w/ \texttt{hFinRes}/\texttt{hFinResidue}/split; 18 $p\ge 5$ or mixed; 17 $p=2$-core or parametric \\
+Surprise \& Sharpness & 20 & Literature-calibrated unexpected dichotomy, sharp phase transition, or constructive boundary \\
+Proof Depth & 20 & Conceptual ingenuity and formal proof engineering depth (calibrated for parametric hypotheses) \\
+Cross-Frontier Impact & 15 & Unlocks, redirects, or connects multiple frontiers toward the three North Star open problems \\
 \bottomrule
 \end{tabular}
 \end{center}
-\noindent\textbf{Tiers:}
-\textbf{Tier S} (85--100, Landmark Publishable): """ + str(tier_counts["S"]) + r""" theorems;\quad
-\textbf{Tier A} (72--84, Major Standalone): """ + str(tier_counts["A"]) + r""" theorems;\quad
-\textbf{Tier B} (60--71, Sharp Technical / Boundary): """ + str(tier_counts["B"]) + r""" theorems.
+\noindent\textbf{Lens A Tiers (External Publishability):}
+\textbf{Tier S} (85--100): """ + str(tier_counts["S"]) + r""";\quad
+\textbf{Tier A} (72--84): """ + str(tier_counts["A"]) + r""";\quad
+\textbf{Tier B} (60--71): """ + str(tier_counts["B"]) + r""".\\
+\noindent\textbf{Lens B Tiers (Campaign Leverage):}
+\textbf{Tier S} (85--100): """ + str(camp_tier_counts["S"]) + r""";\quad
+\textbf{Tier A} (72--84): """ + str(camp_tier_counts["A"]) + r""";\quad
+\textbf{Tier B} (60--71): """ + str(camp_tier_counts["B"]) + r""".\quad
+\textbf{Vetting Buckets:} B1=""" + str(bucket_counts["1"]) + r""", B2=""" + str(bucket_counts["2"]) + r""", B3=""" + str(bucket_counts["3"]) + r""".
 
-\section*{Master Leaderboard Index (Top 40)}
+\section*{Top 10 North-Star Campaign Leverage (Lens B Spotlight)}
 {\footnotesize
-\begin{longtable}{@{}r c r l c p{5.9cm} l@{}}
+\begin{longtable}{@{}r r r c c p{4.2cm} p{6.2cm}@{}}
 \toprule
-\textbf{\#} & \textbf{Tier} & \textbf{Score} & \textbf{Frontier} & \textbf{W} & \textbf{Theorem / Cluster} & \textbf{Primary Lean Module} \\
+\textbf{Camp \#} & \textbf{Score} & \textbf{Ext \#} & \textbf{Bkt} & \textbf{W} & \textbf{Theorem / Cluster} & \textbf{Strategic Campaign Rationale} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+""")
+
+    top10_camp = sorted(ranked, key=lambda r: r["campaign_rank"])[:10]
+    for item in top10_camp:
+        lines.append(
+            f"\\textbf{{{item['campaign_rank']}}} & {item['campaign_score']} & "
+            f"\\hyperref[thm:{item['rank']}]{{A\\#{item['rank']}}} & B{item['vetting_bucket']} & W{item['wave']} & "
+            f"\\hyperref[thm:{item['rank']}]{{{tex_escape_prose(item['short_title'])}}} & "
+            f"{tex_escape_prose(item['campaign_rationale'])} \\\\"
+        )
+
+    lines.append(r"""\end{longtable}
+}
+
+\section*{Dual-Lens Master Leaderboard Index (All 40, Ordered by Lens A)}
+{\scriptsize
+\begin{longtable}{@{}r c r r c l c p{4.8cm} l@{}}
+\toprule
+\textbf{Ext \#} & \textbf{Tier} & \textbf{Ext} & \textbf{Camp \# (Sc)} & \textbf{Bkt} & \textbf{Front.} & \textbf{W} & \textbf{Theorem / Cluster} & \textbf{Primary Lean Module} \\
 \midrule
 \endhead
 \bottomrule
@@ -402,6 +493,7 @@ Cross-Frontier Impact & 15 & Unlocks, redirects, or connects multiple frontiers 
         prim_mod = item["lean_decls"][0]["module_id"]
         lines.append(
             f"{item['rank']} & \\textbf{{{item['tier']}}} & {item['score']} & "
+            f"\\#{item['campaign_rank']} ({item['campaign_score']}) & B{item['vetting_bucket']} & "
             f"{tex_escape_prose(item['frontier'])} & W{item['wave']} & "
             f"\\hyperref[thm:{item['rank']}]{{{tex_escape_prose(item['short_title'])}}} & "
             f"\\texttt{{{tex_escape_code_identifier(prim_mod)}}} \\\\"
@@ -413,9 +505,9 @@ Cross-Frontier Impact & 15 & Unlocks, redirects, or connects multiple frontiers 
 """)
 
     tier_sections = [
-        ("S", "Tier S: Landmark Publishable Theorems (85--100)"),
-        ("A", "Tier A: Major Standalone Theorems (72--84)"),
-        ("B", "Tier B: Sharp Technical, Boundary, & Counterexample Theorems (60--71)"),
+        ("S", "Tier S: Landmark Publishable Theorems (Lens A: 85--100)"),
+        ("A", "Tier A: Major Standalone Theorems (Lens A: 72--84)"),
+        ("B", "Tier B: Sharp Technical, Boundary, & Counterexample Theorems (Lens A: 60--71)"),
     ]
 
     for tier_code, sec_title in tier_sections:
@@ -424,14 +516,20 @@ Cross-Frontier Impact & 15 & Unlocks, redirects, or connects multiple frontiers 
         for item in tier_items:
             sc = item["scores"]
             f_label = FRONTIER_NAMES.get(item["frontier"], item["frontier"])
+            b_id = item["vetting_bucket"]
+            b_meta = vetting_guide["buckets"][str(b_id)]
+            b_col = BUCKET_TEX_COLORS[b_id]
+            b_badge = f"\\color{{{b_col}}}{tex_escape_prose(b_meta['code'])}: {tex_escape_prose(b_meta['short_label'])}"
+            camp_badge = f"{item['campaign_rank']} ({item['campaign_score']}/100)"
             lines.append(f"\\phantomsection\\label{{thm:{item['rank']}}}")
             lines.append(
                 f"\\thmcard{{{item['rank']}}}{{{item['tier']}}}{{{item['score']}}}"
                 f"{{{tex_escape_prose(item['title'])}}}"
                 f"{{{tex_escape_prose(f_label)}}}{{{item['wave']}}}{{{tex_escape_prose(item['epistemic_badge'])}}}"
+                f"{{{camp_badge}}}{{{b_badge}}}"
             )
             lines.append(
-                f"{{\\footnotesize\\noindent\\textbf{{Rubric ({item['score']}/100):}} "
+                f"{{\\footnotesize\\noindent\\textbf{{Lens A Rubric ({item['score']}/100):}} "
                 f"Publishability {sc['publishability']}/25 \\textbar\\ "
                 f"Unconditionality {sc['unconditionality']}/20 \\textbar\\ "
                 f"Surprise {sc['surprise_sharpness']}/20 \\textbar\\ "
@@ -439,26 +537,45 @@ Cross-Frontier Impact & 15 & Unlocks, redirects, or connects multiple frontiers 
                 f"Cross-Frontier Impact {sc['cross_frontier_impact']}/15.}}\\par\\vspace{{2pt}}"
             )
             lines.append("\\[")
-            lines.append(item["math_statement_latex"])
+            tex_math = (
+                item["math_statement_latex"]
+                .replace("–", "--")
+                .replace("—", "---")
+                .replace("é", r"\'e")
+                .replace("·", r"\cdot ")
+            )
+            lines.append(tex_math)
             lines.append("\\]")
             lines.append(
-                f"\\noindent\\textbf{{Plain-English Statement.}} {tex_escape_prose(item['plain_english'])}\\par\\vspace{{3pt}}"
+                f"\\noindent\\textbf{{Plain-English Statement.}} {tex_escape_prose(item['plain_english'])}\\par\\vspace{{2.5pt}}"
             )
             lines.append(
-                f"\\noindent\\textbf{{Why It Matters Independently.}} {tex_escape_prose(item['standalone_why'])}\\par\\vspace{{3pt}}"
+                f"\\noindent\\textbf{{Why It Matters Independently.}} {tex_escape_prose(item['standalone_why'])}\\par\\vspace{{2.5pt}}"
             )
             lines.append(
-                f"\\noindent\\textbf{{Proof Sketch.}} {tex_escape_prose(item['proof_sketch'])}\\par\\vspace{{3pt}}"
+                f"\\noindent\\textbf{{North-Star Campaign Leverage (Lens B \\#{item['campaign_rank']}, {item['campaign_score']}/100).}} "
+                f"{tex_escape_prose(item['campaign_rationale'])}\\par\\vspace{{2.5pt}}"
             )
             lines.append(
-                f"\\noindent\\textbf{{Honest Scope \\& Boundaries.}} {tex_escape_prose(item['honest_scope'])}\\par\\vspace{{3pt}}"
+                f"\\noindent\\textbf{{Proof Sketch.}} {tex_escape_prose(item['proof_sketch'])}\\par\\vspace{{2.5pt}}"
             )
+            lines.append(
+                f"\\noindent\\textbf{{Honest Scope \\& Boundaries.}} {tex_escape_prose(item['honest_scope'])}\\par\\vspace{{2.5pt}}"
+            )
+            lines.append(
+                f"\\noindent\\textbf{{\\color{{{b_col}}}Publication \\& Domain-Vetting Note ({tex_escape_prose(b_meta['code'])}).}} "
+                f"{tex_escape_prose(item['vetting_note'])}\\par\\vspace{{2.5pt}}"
+            )
+            if item["literature_calibration"].strip():
+                lines.append(
+                    f"\\noindent\\textbf{{Literature Calibration.}} "
+                    f"{tex_escape_prose(item['literature_calibration'])}\\par\\vspace{{2.5pt}}"
+                )
             decl_refs = ", ".join(
                 f"\\texttt{{{tex_escape_code_identifier(d['module_id'])}.{tex_escape_code_identifier(d['name'])}}} (L{d['line']})"
                 for d in item["lean_decls"]
             )
             lines.append(f"\\noindent\\textbf{{Verified Lean~4 Declarations:}} {decl_refs}.\\par")
-            # Keep compact Lean signature excerpt in listing
             excerpt_lines = item["lean_excerpt"].splitlines()[:18]
             excerpt_str = "\n".join(excerpt_lines)
             if len(item["lean_excerpt"].splitlines()) > 18:
@@ -498,7 +615,6 @@ def _typst_escape_str(txt: str) -> str:
 
 
 def _convert_text_arg(inner: str) -> str:
-    # Unescape LaTeX prose escapes inside \text{...}
     cleaned = inner.replace(r"\&", "&").replace(r"\%", "%").replace(r"\_", "_")
     return f'"{_typst_escape_str(cleaned)}"'
 
@@ -510,7 +626,6 @@ def latex_to_typst_math(latex: str) -> str:
     i = 0
     n = len(s)
 
-    # Multi-token special sequences first
     special_prefixes = [
         (r"\not\equiv", "equiv.not"),
         (r"\not\cong", "tilde.equiv.not"),
@@ -547,12 +662,15 @@ def latex_to_typst_math(latex: str) -> str:
         "setminus": "without",
         "bigcup": "union.big",
         "bigcap": "inter.big",
+        "bigvee": "or.big",
+        "bigwedge": "and.big",
         "cup": "union",
         "cap": "inter",
         "bigoplus": "plus.o.big",
         "oplus": "plus.o",
         "prod": "product",
         "sum": "sum",
+        "times": "times",
         "cdot": "dot.c",
         "cdots": "dots.c",
         "dots": "dots",
@@ -568,6 +686,7 @@ def latex_to_typst_math(latex: str) -> str:
         "sim": "tilde.op",
         "prec": "prec",
         "preceq": "prec.eq",
+        "triangleleft": "triangle.l",
         "models": "models",
         "land": "and",
         "lor": "or",
@@ -584,10 +703,12 @@ def latex_to_typst_math(latex: str) -> str:
         "quad": "quad",
         "qquad": "wide",
         "varepsilon": "epsilon.alt",
+        "varphi": "phi.alt",
         "alpha": "alpha",
         "beta": "beta",
         "gamma": "gamma",
         "delta": "delta",
+        "theta": "theta",
         "pi": "pi",
         "rho": "rho",
         "sigma": "sigma",
@@ -596,19 +717,23 @@ def latex_to_typst_math(latex: str) -> str:
         "psi": "psi",
         "omega": "omega",
         "mu": "mu",
+        "ell": "ell",
+        "Gamma": "Gamma",
         "Delta": "Delta",
         "Phi": "Phi",
         "Theta": "Theta",
         "Sigma": "Sigma",
         "Pi": "Pi",
+        "Omega": "Omega",
         "ker": "ker",
         "deg": "deg",
+        "det": "det",
+        "gcd": "gcd",
         "log": "log",
         "bmod": 'op("mod")',
     }
 
     while i < n:
-        # Check special prefixes
         matched_spec = False
         for pref, rep in special_prefixes:
             if s.startswith(pref, i):
@@ -669,7 +794,7 @@ def latex_to_typst_math(latex: str) -> str:
                     i += 1
                 inner, i = _read_brace_group(s, i)
                 out.append(f"arrow.r^({latex_to_typst_math(inner)})")
-            elif cmd == "bar":
+            elif cmd in ("bar", "tilde", "hat"):
                 while i < n and s[i] == " ":
                     i += 1
                 if i < n and s[i] == "{":
@@ -677,7 +802,8 @@ def latex_to_typst_math(latex: str) -> str:
                 else:
                     inner = s[i]
                     i += 1
-                out.append(f"overline({latex_to_typst_math(inner)})")
+                typ_fn = {"bar": "overline", "tilde": "tilde", "hat": "hat"}[cmd]
+                out.append(f"{typ_fn}({latex_to_typst_math(inner)})")
             elif cmd in cmd_map:
                 out.append(f" {cmd_map[cmd]} ")
             else:
@@ -689,7 +815,6 @@ def latex_to_typst_math(latex: str) -> str:
                 inner, i = _read_brace_group(s, i)
                 out.append(f"{op_ch}({latex_to_typst_math(inner)})")
             elif i < n and s[i] == "\\":
-                # e.g. _\wp or _\infty or ^\perp
                 m2 = re.match(r"\\([A-Za-z]+)", s[i:])
                 assert m2 is not None
                 tok = m2.group(0)
@@ -713,19 +838,12 @@ def latex_to_typst_math(latex: str) -> str:
 
     res = "".join(out)
     res = re.sub(r" {2,}", " ", res).strip()
-    # Fix Typst `bar.v` used as restriction pipe `|_`
     res = res.replace("bar.v _", "bar.v_")
-    # Also check raw inline `/` in Typst math: escape as `\/` so quotient rings
-    # `W_n(L)/wp_n W_n(L)` and `Z[1/p]` stay inline instead of stacking into tall fractions!
-    # (Explicit LaTeX `\frac{a}{b}` already emitted `frac(a, b)`.)
-    # Also ensure subscript/superscript single-char tokens followed by `(` get a space
-    # so `W_n(L)` renders as $W_n(L)$ instead of $W_{n(L)}$!
     parts = re.split(r'("[^"]*")', res)
     for idx in range(0, len(parts), 2):
         seg = parts[idx]
         seg = re.sub(r"(?<!\\)/", r"\\/", seg)
         seg = re.sub(r"([_^][A-Za-z0-9])\(", r"\1 (", seg)
-        # Replace standalone multi-letter math products that Typst would treat as unknown identifiers
         for prod, spaced in [
             (r"\bby\b", "b y"),
             (r"\bab\b", "a b"),
@@ -734,20 +852,20 @@ def latex_to_typst_math(latex: str) -> str:
             (r"\baY\b", "a Y"),
             (r"\bbX\b", "b X"),
             (r"\bXY\b", "X Y"),
+            (r"\btV\b", "t V"),
+            (r"\btX\b", "t X"),
+            (r"\btx\b", "t x"),
         ]:
             seg = re.sub(prod, spaced, seg)
         parts[idx] = seg
     res = "".join(parts)
 
-    # Break long formulas cleanly into 2-3 display lines so nothing overflows card width!
-    # Split at `; wide`, `; quad`, or `: ` / `, quad` when line is long.
     if len(res) > 92:
         res = re.sub(r";\s*(wide|quad)\s*", "; \\\n  ", res)
     if max((len(ln) for ln in res.splitlines()), default=0) > 102:
         new_lines = []
         for ln in res.splitlines():
             if len(ln) > 102:
-                # Break cleanly before `==>` or `<==>` or `:` near middle
                 m_brk = None
                 for pat in [r"\s+(<==>)\s+", r"\s+(==>)\s+", r"(:\s+)"]:
                     matches = list(re.finditer(pat, ln))
@@ -766,7 +884,6 @@ def latex_to_typst_math(latex: str) -> str:
                 new_lines.append(ln)
         res = "\n".join(new_lines)
 
-    # Verify zero leftover LaTeX backslashes (Typst `\/` and line-break `\` are valid Typst!)
     check_no_typst_bs = re.sub(r"\\(/|\s*\n|\s*$)", "", res)
     assert "\\" not in check_no_typst_bs, f"Leftover LaTeX backslash in Typst math: {res!r}"
     return res
@@ -784,24 +901,28 @@ def generate_typst(corpus: dict[str, Any], rankings: dict[str, Any]) -> str:
     meta = corpus["meta"]
     ranked = rankings["ranked_theorems"]
     tier_counts = rankings["tier_counts"]
+    camp_tier_counts = rankings["campaign_tier_counts"]
+    bucket_counts = rankings["bucket_counts"]
+    vetting_guide = rankings["vetting_guide"]
+    lenses = rankings["lenses"]
     waves = meta["waves_included"]
-    waves_str = f"Waves {waves[0]}–{waves[-1]}" if waves else "Waves 1–9"
+    waves_str = f"Waves {waves[0]}–{waves[-1]}" if waves else "Waves 1–10"
 
     lines: list[str] = []
     lines.append(f"""#set document(
-  title: "Top 40 Standalone Ranked Theorems in Positive-Characteristic Laurent Decidability",
+  title: "Top 40 Dual-Lens Ranked Theorems in Positive-Characteristic Laurent Decidability",
   author: "Laurent Decidability Research Program (MVLean)",
 )
 
 #set page(
   paper: "us-letter",
-  margin: (top: 0.66in, bottom: 0.66in, left: 0.72in, right: 0.72in),
+  margin: (top: 0.64in, bottom: 0.64in, left: 0.68in, right: 0.68in),
   numbering: "1",
   number-align: center,
   header: context {{
     if counter(page).get().first() > 1 [
-      #set text(size: 8.0pt, fill: luma(105))
-      #smallcaps[Top 40 Standalone Ranked Theorems --- MVLean ({waves_str})]
+      #set text(size: 7.9pt, fill: luma(105))
+      #smallcaps[Top 40 Dual-Lens Ranked Theorems --- MVLean ({waves_str})]
       #h(1fr)
       #smallcaps[{meta["generated_at"][:10]}]
       #v(-4pt)
@@ -812,125 +933,213 @@ def generate_typst(corpus: dict[str, Any], rankings: dict[str, Any]) -> str:
 
 #set text(
   font: "New Computer Modern",
-  size: 9.4pt,
+  size: 9.2pt,
   lang: "en",
 )
-#show math.equation: set text(font: "New Computer Modern Math", size: 8.8pt)
+#show math.equation: set text(font: "New Computer Modern Math", size: 8.65pt)
 #show raw: set text(font: ("DejaVu Sans Mono", "Menlo"))
-#set par(justify: true, leading: 0.56em, spacing: 0.54em)
+#set par(justify: true, leading: 0.54em, spacing: 0.50em)
 
 #let tier-color(t) = if t == "S" {{ rgb("#9a6b16") }} else if t == "A" {{ rgb("#1e3a5f") }} else {{ rgb("#1e6b4b") }}
 #let tier-bg(t) = if t == "S" {{ rgb("#fffdf5") }} else if t == "A" {{ rgb("#f6f9fc") }} else {{ rgb("#f5faf7") }}
 
-#let thm-card(rank, tier, score, title, frontier, wave, epistemic, rubric-line, math-eq, plain, why, sketch, scope, decls, code-str) = {{
+#let bucket-color(b) = if b == 1 {{ rgb("#166534") }} else if b == 2 {{ rgb("#1d4ed8") }} else {{ rgb("#9a3412") }}
+#let bucket-bg(b) = if b == 1 {{ rgb("#ecfdf5") }} else if b == 2 {{ rgb("#eff6ff") }} else {{ rgb("#fff7ed") }}
+
+#let pill(bg, fg, body) = box(
+  fill: bg,
+  stroke: 0.4pt + fg.lighten(55%),
+  inset: (x: 4.5pt, y: 1.8pt),
+  radius: 2pt,
+  baseline: 12%,
+)[#text(size: 7.3pt, weight: "bold", fill: fg)[#body]]
+
+#let thm-card(rank, tier, score, title, frontier, wave, epistemic, rubric-line, camp-rank, camp-score, bucket-id, bucket-short, math-eq, plain, why, camp-why, sketch, scope, vet-note, lit-cal, decls, code-str) = {{
   block(
     width: 100%,
-    inset: (left: 8.5pt, right: 8pt, top: 6.5pt, bottom: 6.5pt),
+    inset: (left: 8.5pt, right: 8pt, top: 6.2pt, bottom: 6.2pt),
     stroke: (left: 2.5pt + tier-color(tier), rest: 0.4pt + luma(215)),
     fill: tier-bg(tier),
     radius: 2.5pt,
     breakable: true,
-    above: 0.68em,
-    below: 0.68em,
+    above: 0.62em,
+    below: 0.62em,
   )[
     #block(breakable: false)[
-      #text(size: 9.8pt, weight: "bold", fill: tier-color(tier))[#rank · Tier #tier (#score/100)]
-      #h(0.45em)
-      #text(size: 9.8pt, weight: "bold")[#title]
+      #text(size: 9.6pt, weight: "bold", fill: tier-color(tier))[#rank · Tier #tier (#score/100)]
+      #h(0.35em)
+      #pill(rgb("#e8eef6"), rgb("#1e3a5f"))[Campaign \\##camp-rank · #camp-score/100]
+      #h(0.28em)
+      #pill(bucket-bg(bucket-id), bucket-color(bucket-id))[Bucket #bucket-id · #bucket-short]
       #v(0.18em)
-      #text(size: 7.9pt, fill: luma(75))[#strong[#frontier] · Wave #wave · #emph[#epistemic] · #rubric-line]
-      #v(0.26em)
-      #block(width: 100%, inset: (x: 6pt, y: 4.5pt), fill: white, stroke: 0.35pt + luma(210), radius: 2pt)[
+      #text(size: 9.6pt, weight: "bold")[#title]
+      #v(0.15em)
+      #text(size: 7.8pt, fill: luma(75))[#strong[#frontier] · Wave #wave · #emph[#epistemic] · #rubric-line]
+      #v(0.24em)
+      #block(width: 100%, inset: (x: 6pt, y: 4.2pt), fill: white, stroke: 0.35pt + luma(210), radius: 2pt)[
         #align(center)[#math-eq]
       ]
     ]
-    #v(0.28em)
-    #set text(size: 8.65pt)
+    #v(0.24em)
+    #set text(size: 8.55pt)
     *Plain-English Statement.* #plain
-    #v(0.20em)
+    #v(0.18em)
     *Why It Matters Independently.* #why
-    #v(0.20em)
+    #v(0.18em)
+    *North-Star Campaign Leverage (Lens B \\##camp-rank · #camp-score/100).* #camp-why
+    #v(0.18em)
     *Proof Sketch.* #sketch
-    #v(0.20em)
+    #v(0.18em)
     *Honest Scope & Boundaries.* #scope
-    #v(0.20em)
+    #v(0.18em)
+    #text(fill: bucket-color(bucket-id))[*Publication & Domain-Vetting Note (Bucket #bucket-id).*] #vet-note
+    #if lit-cal != none [
+      #v(0.18em)
+      *Literature Calibration.* #lit-cal
+    ]
+    #v(0.18em)
     #block(width: 100%)[
       #set par(justify: false)
-      #text(size: 8.0pt, fill: luma(55))[*Verified Lean 4 Declarations:* #decls]
+      #text(size: 7.9pt, fill: luma(55))[*Verified Lean 4 Declarations:* #decls]
     ]
-    #v(0.22em)
-    #block(width: 100%, inset: (x: 6pt, y: 4.5pt), fill: rgb("#f3f5f8"), stroke: 0.35pt + luma(205), radius: 2pt)[
-      #set text(size: 7.1pt)
+    #v(0.20em)
+    #block(width: 100%, inset: (x: 6pt, y: 4.2pt), fill: rgb("#f3f5f8"), stroke: 0.35pt + luma(205), radius: 2pt)[
+      #set text(size: 7.0pt)
       #raw(code-str, block: true, lang: "lean")
     ]
   ]
 }}
 
 #align(center)[
-  #text(size: 13.8pt, weight: "bold")[
-    Top 40 Standalone Ranked Theorems in Positive-Characteristic Laurent Decidability
+  #text(size: 13.0pt, weight: "bold")[
+    Top 40 Dual-Lens Ranked Theorems in \\
+    Positive-Characteristic Laurent Decidability
   ]
-  #v(0.16em)
-  #text(size: 9.2pt, style: "italic", fill: luma(65))[
+  #v(0.14em)
+  #text(size: 9.0pt, style: "italic", fill: luma(65))[
     Machine-Verified Compendium Across {waves_str} · Lean 4.36.0 + Mathlib4 (MVLean)
   ]
-  #v(0.18em)
-  #text(size: 8.4pt)[
-    Generated {meta["generated_at"][:10]} #h(0.6em) · #h(0.6em) {meta["total_files"]} Modules ({meta["prod_files"]} prod + {meta["scratch_files"]} scratch) #h(0.6em) · #h(0.6em) {meta["total_lines"]:,} Lines #h(0.6em) · #h(0.6em) {meta["total_public_decls"]:,} Public Decls ({meta["total_theorems_lemmas"]:,} Thms/Lemmas)
+  #v(0.16em)
+  #text(size: 8.2pt)[
+    Generated {meta["generated_at"][:10]} #h(0.5em) · #h(0.5em) {meta["total_files"]} Modules ({meta["prod_files"]} prod + {meta["scratch_files"]} scratch) #h(0.5em) · #h(0.5em) {meta["total_lines"]:,} Lines #h(0.5em) · #h(0.5em) {meta["total_public_decls"]:,} Public Decls ({meta["total_theorems_lemmas"]:,} Thms/Lemmas)
   ]
 ]
 
-#v(0.35em)
+#v(0.28em)
 #block(
   width: 100%,
-  inset: (x: 9pt, y: 6pt),
+  inset: (x: 8.5pt, y: 5.5pt),
   stroke: 0.6pt + rgb("#1e3a5f"),
   fill: rgb("#f6f9fc"),
   radius: 2.5pt,
   breakable: false,
 )[
-  #set text(size: 8.55pt)
-  *Verification & Epistemic Integrity.* Every declaration indexed in this compendium was audited under Lean 4.36.0 (`autoImplicit = false`, `relaxedAutoImplicit = false`) with *{meta["sorry_count"]} `sorry`*, *{meta["custom_axiom_count"]} custom axioms* (100% strictly standard Lean axioms `[propext, Classical.choice, Quot.sound]`), and *{meta["python_probes_count"]} computational Python probes* passing under `python3 -W error`. Every theorem below explicitly separates unconditional machine-verified results from assumption-parametric literature bridges.
+  #set text(size: 8.35pt)
+  *Verification & Formal Integrity ({waves_str}).* Every declaration indexed in this compendium was independently audited under Lean 4.36.0 (`autoImplicit = false`, `relaxedAutoImplicit = false`) with *{meta["sorry_count"]} `sorry`*, *{meta["custom_axiom_count"]} custom axioms* (100% strictly standard Lean axioms `[propext, Classical.choice, Quot.sound]`), and *{meta["python_probes_count"]} computational Python probes* passing under `python3 -W error`.
 ]
 
-#v(0.35em)
-== Scoring Rubric & Tier Breakdown
+#v(0.24em)
+#block(
+  width: 100%,
+  inset: (x: 8.5pt, y: 6pt),
+  stroke: (left: 2.5pt + rgb("#b45309"), rest: 0.45pt + rgb("#f59e0b")),
+  fill: rgb("#fffbeb"),
+  radius: 2.5pt,
+  breakable: false,
+)[
+  #set text(size: 8.25pt)
+  #text(weight: "bold", fill: rgb("#92400e"))[Epistemic Calibration & 3-Bucket Publication / Domain-Vetting Guide]
+  #v(0.14em)
+  #emph[{typst_escape_prose(vetting_guide["epistemic_note"])}]
+  #v(0.22em)
+""")
 
+    for bkey in ("1", "2", "3"):
+        b = vetting_guide["buckets"][bkey]
+        bcnt = bucket_counts[bkey]
+        lines.append(
+            f"  - #pill(bucket-bg({bkey}), bucket-color({bkey}))[{typst_escape_prose(b['code'])} · {bcnt} thms] "
+            f"*{typst_escape_prose(b['label'])}:* {typst_escape_prose(b['guidance'])}"
+        )
+
+    lines.append(f"""]
+
+#v(0.28em)
+== Dual-Lens Architecture & Lens A Scoring Rubric
+
+- *{typst_escape_prose(lenses["external"]["label"])} (Primary Ordering \\#1–40):* {typst_escape_prose(lenses["external"]["description"])}
+- *{typst_escape_prose(lenses["campaign"]["label"])} (Secondary Rank Camp \\#1–40):* {typst_escape_prose(lenses["campaign"]["description"])}
+
+#v(0.18em)
 #table(
   columns: (auto, auto, 1fr),
-  inset: (x: 6pt, y: 3.5pt),
+  inset: (x: 5.5pt, y: 3pt),
   stroke: 0.35pt + luma(185),
   fill: (x, y) => if y == 0 {{ luma(238) }} else if calc.odd(y) {{ none }} else {{ luma(249) }},
-  [*Axis*], [*Max*], [*Criterion*],
+  [*Lens A Axis*], [*Max*], [*Criterion*],
   [Publishability], [25], [Standalone interest to model theorists, valuation theorists, and algebraic geometers outside this project],
-  [Unconditionality], [20], [Unconditional Lean proof vs. assumption-parametric, all primes $p >= 2$, minimal hypotheses],
-  [Surprise & Sharpness], [20], [Unexpected dichotomy, sharp phase transition, or counterexample refuting folklore/literature],
-  [Proof Depth], [20], [Conceptual ingenuity and formal proof engineering depth],
+  [Unconditionality], [20], [Uniform forensic scale: 20 all-prime minimal hyps; 19 all-prime w/ `hFinRes`/`hFinResidue`/split; 18 $p >= 5$ or mixed; 17 $p=2$-core or parametric],
+  [Surprise & Sharpness], [20], [Literature-calibrated unexpected dichotomy, sharp phase transition, or constructive boundary],
+  [Proof Depth], [20], [Conceptual ingenuity and formal proof engineering depth (calibrated for passed parametric hypotheses)],
   [Cross-Frontier Impact], [15], [Unlocks, redirects, or connects multiple frontiers toward the three North Star open problems],
 )
 
-#v(0.25em)
-*Tiers:* *Tier S* (85–100, Landmark Publishable): *{tier_counts["S"]}* · *Tier A* (72–84, Major Standalone): *{tier_counts["A"]}* · *Tier B* (60–71, Sharp Technical / Boundary): *{tier_counts["B"]}*.
+#v(0.18em)
+#text(size: 8.4pt)[
+  *Lens A Tiers (External):* *S* (85–100): *{tier_counts["S"]}* · *A* (72–84): *{tier_counts["A"]}* · *B* (60–71): *{tier_counts["B"]}*
+  #h(0.8em) | #h(0.8em)
+  *Lens B Tiers (Campaign):* *S*: *{camp_tier_counts["S"]}* · *A*: *{camp_tier_counts["A"]}* · *B*: *{camp_tier_counts["B"]}*
+  #h(0.8em) | #h(0.8em)
+  *Buckets:* *B1*={bucket_counts["1"]} · *B2*={bucket_counts["2"]} · *B3*={bucket_counts["3"]}
+]
 
-#v(0.35em)
-== Master Leaderboard Summary (Top 40)
+#v(0.28em)
+== Top 10 North-Star Campaign Leverage (Lens B Spotlight)
 
 #block[
-  #set text(size: 7.45pt)
-  #set par(justify: false, leading: 0.45em)
+  #set text(size: 7.35pt)
+  #set par(justify: false, leading: 0.44em)
   #table(
-    columns: (2.2em, 2.8em, 3.4em, 4.4em, 3.0em, 1fr, auto),
-    inset: (x: 4pt, y: 2.3pt),
+    columns: (3.2em, 2.5em, 3.2em, 2.4em, 2.6em, 11.4em, 1fr),
+    inset: (x: 3.4pt, y: 2.3pt),
     stroke: 0.32pt + luma(185),
-    fill: (x, y) => if y == 0 {{ luma(236) }} else if calc.odd(y) {{ none }} else {{ luma(249) }},
-    align: (right, center, right, center, center, left, left),
-    [*\\#*], [*Tier*], [*Score*], [*Front.*], [*Wave*], [*Theorem / Cluster*], [*Primary Module*],
+    fill: (x, y) => if y == 0 {{ rgb("#e8eef6") }} else if calc.odd(y) {{ none }} else {{ luma(249) }},
+    align: (center, right, center, center, center, left, left),
+    table.header([*Camp*], [*Sc*], [*Ext*], [*Bkt*], [*W*], [*Theorem / Cluster*], [*Strategic Campaign Rationale*]),
+""")
+
+    top10_camp = sorted(ranked, key=lambda r: r["campaign_rank"])[:10]
+    for item in top10_camp:
+        lines.append(
+            f"    [*\\#{item['campaign_rank']}*], [*{item['campaign_score']}*], [A\\#{item['rank']}], "
+            f"[B{item['vetting_bucket']}], [W{item['wave']}], "
+            f"[*{typst_escape_prose(item['short_title'])}*], "
+            f"[{typst_escape_prose(item['campaign_rationale'])}],"
+        )
+
+    lines.append("""  )
+]
+
+#v(0.28em)
+== Dual-Lens Master Leaderboard Index (All 40, Ordered by Lens A)
+
+#block[
+  #set text(size: 7.05pt)
+  #set par(justify: false, leading: 0.42em)
+  #table(
+    columns: (2.4em, 1.9em, 2.3em, 5.7em, 2.3em, 4.1em, 2.6em, 1fr, auto),
+    inset: (x: 3.0pt, y: 2.0pt),
+    stroke: 0.32pt + luma(185),
+    fill: (x, y) => if y == 0 { luma(236) } else if calc.odd(y) { none } else { luma(249) },
+    align: (right, center, right, center, center, center, center, left, left),
+    table.header([*Ext*], [*T*], [*Sc*], [*Camp (Sc)*], [*Bkt*], [*Front.*], [*W*], [*Theorem / Cluster*], [*Primary Module*]),
 """)
 
     for item in ranked:
         prim_mod = item["lean_decls"][0]["module_id"]
         lines.append(
             f"    [{item['rank']}], [*{item['tier']}*], [{item['score']}], "
+            f"[\\#{item['campaign_rank']} ({item['campaign_score']})], [B{item['vetting_bucket']}], "
             f"[{typst_escape_prose(item['frontier'])}], [W{item['wave']}], "
             f"[{typst_escape_prose(item['short_title'])}], "
             f"[#raw({json.dumps(prim_mod)})],"
@@ -939,9 +1148,9 @@ def generate_typst(corpus: dict[str, Any], rankings: dict[str, Any]) -> str:
     lines.append("  )\n]\n\n#pagebreak()\n")
 
     tier_sections = [
-        ("S", "Tier S — Landmark Publishable Theorems (85–100)"),
-        ("A", "Tier A — Major Standalone Theorems (72–84)"),
-        ("B", "Tier B — Sharp Technical, Boundary & Counterexample Theorems (60–71)"),
+        ("S", "Tier S — Landmark Publishable Theorems (Lens A: 85–100)"),
+        ("A", "Tier A — Major Standalone Theorems (Lens A: 72–84)"),
+        ("B", "Tier B — Sharp Technical, Boundary & Counterexample Theorems (Lens A: 60–71)"),
     ]
 
     for tier_code, sec_title in tier_sections:
@@ -950,6 +1159,8 @@ def generate_typst(corpus: dict[str, Any], rankings: dict[str, Any]) -> str:
         for item in tier_items:
             sc = item["scores"]
             f_label = FRONTIER_NAMES_PRETTY.get(item["frontier"], item["frontier"])
+            b_id = item["vetting_bucket"]
+            b_short = vetting_guide["buckets"][str(b_id)]["short_label"]
             rubric_line = (
                 f"Pub {sc['publishability']}/25 · Unc {sc['unconditionality']}/20 · "
                 f"Surp {sc['surprise_sharpness']}/20 · Depth {sc['proof_depth']}/20 · "
@@ -964,6 +1175,11 @@ def generate_typst(corpus: dict[str, Any], rankings: dict[str, Any]) -> str:
             excerpt_str = "\n".join(excerpt_lines)
             if len(item["lean_excerpt"].splitlines()) > 18:
                 excerpt_str += "\n    -- ..."
+            lit_cal_arg = (
+                f"[{typst_escape_prose(item['literature_calibration'])}]"
+                if item["literature_calibration"].strip()
+                else "none"
+            )
 
             lines.append(
                 "#thm-card(\n"
@@ -975,11 +1191,18 @@ def generate_typst(corpus: dict[str, Any], rankings: dict[str, Any]) -> str:
                 f"  {item['wave']},\n"
                 f"  [{typst_escape_prose(item['epistemic_badge'])}],\n"
                 f"  [{typst_escape_prose(rubric_line)}],\n"
+                f"  {item['campaign_rank']},\n"
+                f"  {item['campaign_score']},\n"
+                f"  {b_id},\n"
+                f"  [{typst_escape_prose(b_short)}],\n"
                 f"  $ {typ_math} $,\n"
                 f"  [{typst_escape_prose(item['plain_english'])}],\n"
                 f"  [{typst_escape_prose(item['standalone_why'])}],\n"
+                f"  [{typst_escape_prose(item['campaign_rationale'])}],\n"
                 f"  [{typst_escape_prose(item['proof_sketch'])}],\n"
                 f"  [{typst_escape_prose(item['honest_scope'])}],\n"
+                f"  [{typst_escape_prose(item['vetting_note'])}],\n"
+                f"  {lit_cal_arg},\n"
                 f"  [{decl_chips}],\n"
                 f"  {json.dumps(excerpt_str, ensure_ascii=False)},\n"
                 ")\n"
@@ -1024,7 +1247,7 @@ def main() -> None:
     assert pdf_size > 10_000, f"PDF unexpectedly small: {pdf_size} bytes"
 
     print(
-        f"[OK] Generated Top 40 Compendium Exports:\n"
+        f"[OK] Generated Dual-Lens Top 40 Compendium Exports:\n"
         f"  .tex : {tex_path} ({tex_size:,} bytes)\n"
         f"  .typ : {typ_path} ({typ_size:,} bytes)\n"
         f"  .pdf : {pdf_path} ({pdf_size:,} bytes, typst exit 0, 0 warnings)"

@@ -1,59 +1,58 @@
 {
-  "generated_at": "2026-11-29T19:00:08Z",
+  "generated_at": "2026-11-29T21:33:39Z",
   "north_stars": [
     {
       "id": "th-fp-laurent",
       "title": "Decidability of Th(F_p((t)))",
       "latex": "\\mathrm{Th}\\bigl(\\mathbb{F}_p((t))\\bigr)\\ \\stackrel{?}{\\text{decidable}}",
-      "status_label": "OPEN — Narrowed to d ≥ 4 Rank-1 Defect vs. Unbounded-Pole / Wild-Curve Σ_3",
-      "status_summary": "The classic 60-year open problem of Ax–Kochen–Ershov in positive characteristic remains open, but Waves 1–9 sealed every classical undecidability track (Tate curves, Drinfeld modules, W_1/W_2/UT_{D+1} Heisenberg, Kato rsw, non-Krasner-open ferocious/singular CIs, A_5 pro-solvable covers) while pushing positive transfer to all d ≤ 3, all composite-rank 4-folds, all Abhyankar valuations in all d, and all purely transcendental / defectless rank-1 4-folds.",
+      "status_label": "OPEN — Hilbert Tower Internalized; Narrowed to d ≥ 4 Rank-1 Defect vs. Wild 1D Curves",
+      "status_summary": "Waves 1–10 sealed every classical undecidability track (Tate curves, Drinfeld modules, W_1/W_2/UT_{D+1} Heisenberg, 1st-order Hasse–Schmidt differentials, unbounded multi-layer defect CIs S1–S3, polynomial Katz–Gabber / W_2 / Kummer curves, 2-var moving-pole M_{0,4} (W-Disj)) AND 100% internalized Hilbert's ramification tower (isProSolvableField_of_henselian_finite_residue), while pushing positive transfer to d ≤ 3, all composite-rank 4-folds, all-d Abhyankar valuations, purely transcendental/defectless 4-folds, multi-step Kuhlmann/ferocious/Cartier–Weil unwinding, and rat.rk = 2 4-folds.",
       "proved_pillars": [
-        "Unconditional existential-universal transfer for d = 1 in Lean (and d ≤ 3 via Abhyankar/Lipman + Cossart–Piltant), plus ALL composite-rank 4-folds via diamond-free K_0-algebra Cohen engine (W8Dim4WallReduction).",
-        "All-dimension Abhyankar valuation transfer + Popescu ind-smooth transfer carving out purely transcendental & defectless rank-1 4-folds (W7Sigma3Abhyankar, W8PopescuSmoothInd).",
-        "Complete kill of all classical undecidability coding tracks: Tate curves, rank-2 Drinfeld modules, W_1/W_2/Heisenberg/UT_{D+1} nilpotent towers, and Compactness–Krasner Σ_3 formulas (Waves 1–6).",
-        "Exact 3-way Popescu Néron-Desingularization equivalence + constructive Hahn-series refutation of relative ind-smoothness over non-defectless V_K + absolute K_0-unwinding of Kuhlmann defect & étale AS towers (W9NonBirationalUnwind).",
-        "Mixed-rank Katz–Gabber (W-Disj), solvable W_n towers, zero-native_decide A_5 pro-solvable transfer, genus-≥ 1 superelliptic Σ_3(1,2) curves, and defect CI collapse (W8Sigma3WildDefect, W9DefectCISeparator)."
+        "100% Lean-internalized Hilbert ramification tower & unconditional pro-solvability of every arbitrary-rank Henselian valued field with finite residue field + A_5 3-branch Galois transfer (W10Sigma3CurvesCI).",
+        "Unconditional d = 1 LU in Lean (d ≤ 3 via Abhyankar/Lipman + Cossart–Piltant), ALL composite-rank 4-folds, all-d Abhyankar transfer, and Popescu ind-smooth transfer carving out purely transcendental & defectless 4-folds (PosLUBarrier, W7Sigma3Abhyankar, W8Dim4WallReduction, W8PopescuSmoothInd).",
+        "Exact 3-way Popescu equivalence + explicit Hahn-series obstruction to relative ind-smoothness over defect bases + absolute K_0-unwinding of multi-step coupled Kuhlmann, unified Bézout ferocious, multi-equation Cartier–Weil, and cross-coupled rat.rk = 2 (d ≥ 4) towers (W9NonBirationalUnwind, W10HStarAbsUnwind).",
+        "Complete kill of classical undecidability tracks (Tate, Drinfeld, W_1/W_2/Heis/UT_{D+1}, Compactness–Krasner Σ_3) plus Wave 10 closure of general Katz–Gabber / W_2 / Kummer curves, arbitrary-rank 2-var M_{0,4} moving-pole (W-Disj), and unbounded multi-layer defect CIs S1–S3 (Waves 1–10)."
       ],
-      "exact_remaining_wall": "Positive side: absolute K_0-unwinding of multi-step coupled algebraic char-p defect (rank-1, rat.rk ∈ {1,2,3}, trdeg ≥ 4) inside (H*, w). Negative side: non-Krasner-open / unbounded-pole Σ_3(1,2) wild-curve or multi-layer nested defect CI coding.",
+      "exact_remaining_wall": "Positive side: bridging formal MvPowerSeries / rat.rk = 2 absolute K_0-unwinding to end-to-end L_val(t)-transfer and resolving the infinite S1 collision-ray ladder & p | m critical ferocious wall. Negative / Σ_3 side: arbitrary wild 1D algebraic curve disjunctions over H* (Mini-North-Star 2) or non-Krasner-open higher-degree polar curves.",
       "next_levers": [
-        "Wave 10 Pod 2 (W10HStarAbsUnwind): absolute K_0-unwinding of multi-step Kuhlmann & ferocious defect towers + Popescu over regular base K_0.",
-        "Wave 10 Pod 3 (W10Sigma3CurvesCI): wild ASW/hyperelliptic Σ_3(1,2) curves, moving-pole 2-var (W-Disj), and multi-layer nested defect CIs."
+        "Wave 11 Mini-North-Star 2 (w11-sigma3-11-curves → W11Sigma3DimOneCurves): full unconditional F_p(t)^h ≡_{∃∀_1∃_1} F_p((t)) via Γ_w-divisibility + internalized pro-solvable Galois theory over arbitrary 1D curve fibers.",
+        "Wave 11 Pod 4 (w11-defect-s1s3-unwind → W11DefectS1S3Unwind): end-to-end L_val(t)-transfer for perturbed multi-step Kuhlmann & rat.rk = 2 4-folds + infinite S1 collision-ray ladder (k ≥ 1) & p | m critical ferocious equations."
       ]
     },
     {
       "id": "henselization-equiv",
       "title": "Elementary Equivalence F_p(t)^h ≡? F_p((t))",
       "latex": "\\mathbb{F}_p(t)^h \\;\\stackrel{?}{\\equiv}\\; \\mathbb{F}_p((t))",
-      "status_label": "OPEN — Proved at ∀∃_{d≤3}, All Composite-Rank d=4, All-d Abhyankar & Sealed Σ_3(1,1)",
-      "status_summary": "Equivalent to existential closedness of F_p(t)^h in F_p((t)) for Σ_2 and to ∀_1∃_1-elementarity of σ(K) in H* at Σ_3(1,1). Waves 6–9 proved two-sided fixed-(1,1) Σ_3 equivalence via Disjoint-Ball Quantifier Compression, closed d ≤ 3 and composite-rank d = 4, and narrowed Σ_3 obstructions strictly past Krasner-open, solvable, and genus-≥ 1 superelliptic curves.",
+      "status_label": "OPEN — Mini-North-Star 2 Active: Targeting Full Unconditional Σ_3(1,1) Over All 1D Curves",
+      "status_summary": "Equivalent to existential closedness at Σ_2 and to σ(K_0) ≺_{∀_1∃_1} H* at Σ_3(1,1) via Disjoint-Ball Quantifier Compression. With Wave 10's 100% Lean-internalized pro-solvability of arbitrary-rank Henselian fields, universal Katz–Gabber / W_2 / Kummer curve solvability, arbitrary-rank M_{0,4} moving-pole transfer, and absolute K_0-unwinding of multi-step defect, the campaign is directly attacking full unconditional Σ_3(1,1) in Wave 11.",
       "proved_pillars": [
         "Two-sided fixed-(1,1) Σ_3 saturation equivalence via Valued-Field Disjoint-Ball Quantifier Compression across all characteristics including p = 2 (W7Sigma3Abhyankar).",
-        "Uniform all-prime division-free O_v-definability & Compactness–Krasner Σ_3 Barrier (PosLUBarrier).",
-        "Exact ∃_2 canonical non-℘ witness dichotomy separating Z-group ambient fields from Kuhlmann p-divisible defect subfields (W9DefectCISeparator).",
-        "Sharp normic conic contrast showing K_0((ε)) diverges from H* at Σ_3(1,2) while H* still transfers (W9DefectCISeparator)."
+        "Unconditional pro-solvability of arbitrary-rank Henselian valued fields with finite residue field (H, K_0, H*) closing Wave 9's paper boundary 100% in Lean (W10Sigma3CurvesCI).",
+        "Universal solvability of general polynomial-RHS Katz–Gabber, length-2 W_2 superelliptic, and Kummer/hyperelliptic curves + arbitrary-rank 2-var Laurent / moving-pole / M_{0,4} transfer (W10Sigma3CurvesCI).",
+        "Absolute K_0-unwinding of infinite-depth pure & arbitrary-depth perturbed Kuhlmann towers, Bézout ferocious defect, and multi-equation Cartier–Weil systems (W10HStarAbsUnwind)."
       ],
-      "exact_remaining_wall": "Either unwind arbitrary rank-1 char-p algebraic defect over regular K_0 inside (H*, w) (proving ∃∀ transfer for all d ≥ 4), OR exhibit a wild non-superelliptic / nested-CI Σ_3 separator.",
+      "exact_remaining_wall": "At Σ_3(1,1): general wild multi-branch 1D algebraic curve disjunctions F_1(y, x) = 0 ∨ … ∨ F_k(y, x) = 0 with valuation bounds over H* (Mini-North-Star 2). At Σ_2 (d ≥ 4): general rank-1 char-p algebraic defect unwinding over regular K_0.",
       "next_levers": [
-        "Wave 10 Pod 2: generalized selective p-basis unwinding for mixed Cartier/inseparable systems.",
-        "Wave 10 Pod 3: internalize Hilbert ramification tower for IsProSolvableField & probe wild ASW / hyperelliptic Σ_3(1,2) fibers."
+        "Wave 11 Mini-North-Star 2 (W11Sigma3DimOneCurves): formalize Z-group divisibility of Γ_w (`stdCoarsen`) + close pure valuation inequalities, all tame/Kummer/solvable 1D curve disjunctions, and attack general wild 1D curve fibers.",
+        "Wave 11 Pod 4 (W11DefectS1S3Unwind): unwind stubborn multi-layer defect walls & wild 1D curve covers in tandem with Pod 2."
       ]
     },
     {
       "id": "perfectoid-tilt-r1",
       "title": "Decidability of Th(F_p((t))^{perf,^}) ≡_T Th(R_1)",
       "latex": "\\mathrm{Th}\\!\\bigl(\\widehat{\\mathbb{F}_p((t))^{\\mathrm{perf}}}\\bigr) \\equiv_T \\mathrm{Th}(R_1)\\ \\stackrel{?}{\\text{decidable}}",
-      "status_label": "OPEN — Narrowed to the Exact Acid Test RCrit p ≡? R1Quot p & Nonlinear Σ_2 Pullback",
-      "status_summary": "Via Jahnke–Kartas tilting, deciding the perfectoid field F_p((t))^{perf,^} (and mixed-char Q_p(p^{1/p^∞}), Q_p(ζ_{p^∞})) is Turing-equivalent to deciding the truncated ring R_1 = O/t. Waves 7–9 collapsed all APF towers (R_half ≅ R_1), separated unperfected RCritUnperf p, proved EVERY linear, finite-layer, irreducible Frobenius-Moore, and saturated-spine invariant agrees identically between RCrit p and R_1, and closed global 1-var rational W_n + sweeping 2-var curves over perfect L.",
+      "status_label": "OPEN — Mini-North-Stars 1 & 3 Active: General 2D Curve W_n & Settling RCrit p ≡? R1Quot p",
+      "status_summary": "Wave 10 eliminated EVERY proposed linear multi-operator, E_n (n ≥ 2), W_2-carry, I_∞ 2-tuple, (T-depth = ∞, E_2), and infinite vertical 2^N-root tower separator between RCrit and R_1 — tilting empirical evidence strongly toward RCrit p ≡ R1Quot p — while closing ALL char-p ≥ 5 Weierstrass cubics, ALL finite affine planar line arrangements, arbitrary binomial curves, infinite-residue 2-var Laurent × split-polynomial engines, and the exact all-length W_n NIP/IP dichotomy over perfect L.",
       "proved_pillars": [
-        "APF Truncation-Ring Collapse R_half ≅ R_1 ≅ R(L^{elem-p}) as literal rings (W7R1Completeness).",
-        "All-prime FO separation of RCritUnperf p vs. non-isomorphic yet existentially closed perfected RCrit p ⪯_∃ R1Ultra p (W8R1NonAPF).",
-        "Exact 1-dim AS kernel, all-N Phi_N, all-prime Theta_AS, all-degree irreducible Theta_Frob, global linear L_wild QE, full R1SaturatedSpineAxioms + Z-chains in RCritUltra, and exact Π_1/Σ_2 transfer bridge (W9RCritAcidTest).",
-        "Complete global 1-var general rational all-length W_n classification + universal tropical & Hensel-smooth curve W_n engines + sharp perfection boundary over perfect L (W9PerfectWnGlobalBivar)."
+        "APF Collapse R_half ≅ R_1 (W7), FO separation of RCritUnperf p vs. RCrit p ⪯_∃ R1Ultra p (W8), and total collapse of Φ_N, Θ_AS, all-deg Θ_Frob, saturated-spine, same-var 2-op, and arbitrary-k multi-op CRT & linear L_wild QE across all primes (W9RCritAcidTest, W10R1MultiOpCRT).",
+        "Galois involution tau2 & all-n ≥ 2 EnRel orthogonality, unconditional zero W_2 carry at t^{1/4}, exact 0 vs. ∞ disjoint Z-chain dichotomy, odd-p 2/p-ball asymmetry, power-of-p ultrapower u_0 law, and infinite vertical 2^N-root tower + (T-depth = ∞, E_2) EF matching (W10RCritEFGame, DreamerW10EFDeep).",
+        "Complete 1-var general rational W_n (W9), ALL char-p ≥ 5 5-coeff Weierstrass cubics, ALL finite affine planar line arrangements (zero IsHenselianVal), arbitrary binomial & A_{2k-1} tacnode curves, and infinite-residue (hFinRes-only) 2-var master engine + 4 global corollaries (W10PerfectBivarGeneral).",
+        "Exact all-length W_n NIP/IP dichotomy: pure combinatorial VC-bound proving NIP for all fixed-denominator curve families vs. strict top-layer & zero-equality W_n shattering for moving poles (W10PerfectBivarGeneral)."
       ],
-      "exact_remaining_wall": "The exact acid test RCrit p ≡? R1Quot p (equivalently, nonlinear coupled wild-inertia Σ_2/Π_2 witness pullback across rcritToUltra p : RCrit p ↪ R1Ultra p), plus general arbitrary-singularity 2-var rational W_n over perfect L.",
+      "exact_remaining_wall": "Frontier A: settling RCrit p ≡? R1Quot p (arbitrary-tuple EF isomorphism RCritUltra ≅ R1Ultra vs. a nonlinear multi-variable Σ_2/Π_2 or odd-p separator). Frontier B: arbitrary 2-variable polynomial denominators G(X, Y) ∈ L[X, Y] via embedded 2D plane-curve resolution + wild additive char-2/3 Weierstrass defect balls.",
       "next_levers": [
-        "Wave 10 Pod 1 (W10RCritEFGame) + dreamer-bee-w9: finite-tuple EF back-and-forth game between RCritUltra and R1Ultra, p = 2 vs. p ≥ 3 (2/p < 1) gap, and simultaneous two-operator (H_{α_1}, H_{α_2}) / (H_α, H_{F(α)}) coupling.",
-        "Wave 10 Pod 4 (W10PerfectBivarGeneral): general singular/bad-reduction 2-var curves, general affine line arrangements, and dropping hFinResidue → hFinRes."
+        "Wave 11 Mini-North-Star 1 (w11-bivar-curve-res → W11BivarCurveResolution): general embedded 2D plane-curve resolution to normal crossings + fiberwise-in-Y zero-Galois Witt descent attack on char-2/3 wild additive Weierstrass defect balls + broader hFinRes coverage.",
+        "Wave 11 Mini-North-Star 3 (w11-rcrit-equiv-attack → W11RCritEquivAttack) + dreamer-bee-w9: direct attack on settling RCrit p ≡? R1Quot p via k-tuple EF back-and-forth or nonlinear coupled wild-inertia / odd-p separator."
       ]
     }
   ],
@@ -64,8 +63,8 @@
       "name": "Truncated Perfectoid Ring R_1 & Non-APF Towers",
       "tagline": "Recursive axiomatization of Th(R_1) ≡_T Th(L̂) via the acid test RCrit p ≡? R1Quot p",
       "north_star_id": "perfectoid-tilt-r1",
-      "status_label": "Acid Test Narrowed to Nonlinear Coupled Wild-Inertia Σ_2/Π_2 Pullback",
-      "summary": "Tracks the first-order theory of R_1 = O_{L̂}/(t). After resolving APF tower collapse (R_half ≅ R_1), separating unperfected RCritUnperf p, and proving non-isomorphism RCrit p ≇ R_1, Wave 9 proved that EVERY linear, Frobenius-Moore, finite-layer, and saturated-spine invariant agrees identically between RCrit p and R_1 for all primes p ≥ 2.",
+      "status_label": "All Tested Linear, E_n, W_2 & Vertical-Tower Separators Eliminated — Mini-North-Star 3 Active",
+      "summary": "Tracks the first-order theory of R_1 = O_{L̂}/(t). After Waves 7–9 collapsed all APF towers and single-operator linear/Frobenius-Moore/spine invariants, Wave 10 eliminated arbitrary-k multi-operator CRT & linear QE (all primes), all-n ≥ 2 E_n (via Galois involution tau2), ring-level W_2 carry at t^{1/4}, (T-depth = ∞, E_2) mixed types, and matched the entire infinite vertical 2^N-root tower between RCritUltra 2 and R1Ultra 2.",
       "key_modules": [
         "PerfectoidCoarsening",
         "BoundedASOverR1",
@@ -74,35 +73,39 @@
         "R1AntiHahn",
         "W7R1Completeness",
         "W8R1NonAPF",
-        "W9RCritAcidTest"
+        "W9RCritAcidTest",
+        "W10R1MultiOpCRT",
+        "W10RCritEFGame",
+        "DreamerW9RCritDeep",
+        "DreamerW10EFDeep"
       ],
       "key_breakthroughs": [
-        "APF collapse R_half ≅ R_1 ≅ R(L^{elem-p}) literally as rings (W7).",
-        "All-prime FO separation of RCritUnperf p via ∀x ∃y, y^p = x vs. non-isomorphic RCrit p ⪯_∃ R1Ultra p (W8).",
-        "Exact 1-dim AS kernel, all-N Phi_N, all-prime Theta_AS, all-degree irreducible Theta_Frob, and global linear L_wild QE in RCrit p (W9).",
-        "Full R1SaturatedSpineAxioms + Double Annihilator Duality + bi-infinite Z-chains in BOTH RCritUltra/P_std and R1Ultra/P_std (W9).",
-        "acl_{RCrit p}(∅) = F_p rigidity, definable CritStep2Rel bijection, and exact Π_1/Σ_2 transfer bridge (W9)."
+        "Fontaine–Wintenberger APF collapse R_half ≅ R_1 ≅ R(L^{elem-p}) literally as rings (W7).",
+        "All-prime FO separation of RCritUnperf p vs. non-isomorphic yet existentially closed RCrit p ⪯_∃ R1Ultra p (W8).",
+        "All-prime 1-dim AS kernel, all-N Φ_N, all-deg Θ_Frob, saturated spine + Z-chains, same-var 2-op collapse, and arbitrary-k multi-op CRT & full linear L_wild QE (W9–W10).",
+        "Order-2 Galois involution tau2 & all-n ≥ 2 EnRel orthogonality, unconditional zero W_2 carry at t^{1/4}, and 0 vs. ∞ disjoint CritStep2Rel Z-chains (W10).",
+        "Power-of-p Pascal collapse, denominator-free u_0 = t/(1 + t/δ) law, explicit 2-tuple & infinite vertical 2^N-root tower EF match, (T-depth = ∞, E_2) closure, and odd-p 2/p-ball asymmetry (W10)."
       ],
       "open_walls": [
-        "Does RCrit p ≡ R1Quot p hold in full first-order logic, or does a nonlinear coupled wild-inertia Π_2/Σ_3 sentence separate them?",
-        "Can simultaneous two-operator coupling (H_{α_1}, H_{α_2}) or (H_α, H_{F(α)}) or the p ≥ 3 valuation gap 2/p < 1 obstruct 2-tuple EF back-and-forth between RCritUltra and R1Ultra?",
-        "What exact nonlinear wild-coupled axioms complete T_{R_1}^{cand}?"
+        "Settling RCrit p ≡? R1Quot p: full k-tuple EF back-and-forth isomorphism RCritUltra ≅ R1Ultra vs. a genuinely nonlinear multi-variable Σ_2/Π_2 separator (e.g., E_{3,5} + T + I_∞ or odd-p a ∉ I_∞, a² ∈ I_∞).",
+        "Extending tau2 / all-n EnRel reflection and vertical-tower EF matching from p = 2 to odd primes p ≥ 3.",
+        "Identifying the exact nonlinear wild-coupled axioms completing T_{R_1}^{cand}."
       ],
-      "wave10_active": "w9-rcrit-acid-test → W10RCritEFGame.lean + dreamer-bee-w9 → DreamerW9RCritDeep.lean",
-      "module_count": 8,
-      "lines": 34779,
-      "decl_count": 717,
-      "theorem_count": 536,
+      "wave10_active": "Wave 11 Mini-North-Star 3: w11-rcrit-equiv-attack → W11RCritEquivAttack.lean + dreamer-bee-w9",
+      "module_count": 12,
+      "lines": 44016,
+      "decl_count": 884,
+      "theorem_count": 676,
       "breakthrough_count": 5
     },
     {
       "id": "B",
       "code": "Frontier B",
       "name": "Perfect Valued Fields & Artin–Schreier–Witt W_n Classification",
-      "tagline": "Exact affine-coset & finite-union tameness vs. minimal IP / TP_2 boundaries over perfect L",
+      "tagline": "Exact affine-coset & finite-union tameness vs. all-length W_n NIP/IP dichotomy over perfect L",
       "north_star_id": "perfectoid-tilt-r1",
-      "status_label": "1-Var Global W_n 100% Closed; Sweeping 2-Var Curves Closed; Arbitrary Singularities Next",
-      "summary": "Maps the exact algebraic and model-theoretic geometry of polynomial, Laurent, and rational Artin–Schreier–Witt equations of arbitrary length n ≥ 1 over perfect rank-1 Henselian valued fields (L, v), contrasting fixed-denominator finite-union tameness with sharp moving-pole IP and imperfect obstructions.",
+      "status_label": "All p ≥ 5 Weierstrass, All Line Arrangements, Infinite-Res Engine & W_n NIP/IP Closed — Mini-North-Star 1 Active",
+      "summary": "Maps the exact algebraic and model-theoretic geometry of polynomial, Laurent, and rational Artin–Schreier–Witt equations of arbitrary length n ≥ 1 over perfect rank-1 valued fields (L, v). Wave 10 closed EVERY 5-coefficient Weierstrass cubic in char p ≥ 5, EVERY finite affine planar line arrangement (zero IsHenselianVal), arbitrary binomial & tacnode curves, infinite-residue (hFinRes-only) 2-var Laurent × split-polynomial curves, and the exact all-length W_n NIP/IP dichotomy.",
       "key_modules": [
         "CoupledArtinSchreier",
         "PerfectWittLengthTwo",
@@ -111,70 +114,71 @@
         "PosHeisLII",
         "W7PerfectGlobal",
         "W8PerfectRationalWn",
-        "W9PerfectWnGlobalBivar"
+        "W9PerfectWnGlobalBivar",
+        "W10PerfectBivarGeneral"
       ],
       "key_breakthroughs": [
-        "Carry-free all-length coupled W_n exact affine coset theorem on open polydisks & global L^k (W5–W7).",
-        "Zero-gap general Heisenberg (f_1, f_2, f_3) dichotomy + odd-p quadratic resonance (W6).",
-        "Exact minimal zero-equality pure-rational IP, plane-curve 1-step W_1 IP, and TP_2 iff [L : ℘(L)] = ∞ (W7–W8).",
-        "100% closure of global 1-variable general rational all-length W_n across all p ≥ 2, n ≥ 1, split & non-split denominators (W9).",
-        "Universal k-var tropical & 2-var smooth-curve box W_n engines, global elliptic/cubic/arrangement W_n theorems, and sharp perfection boundary on G_π(S, U) (W9)."
+        "Carry-free all-length coupled W_n exact affine coset theorem on polydisks, global L^k, and multivariable Laurent tori (W5–W8).",
+        "Complete global 1-variable general rational all-length W_n across all p ≥ 2, n ≥ 1, split & non-split denominators (W9).",
+        "UNCONDITIONAL global W_n for ALL char-p ≥ 5 5-coeff Weierstrass cubics (all Kodaira types), ALL p ≥ 2 good/multiplicative/cuspidal/tacnode/binomial curves, and ALL finite affine planar line arrangements (zero IsHenselianVal) (W10).",
+        "Infinite-residue breakthrough (hFinRes ONLY, zero hFinResidue, zero IsHenselianVal): master 2-var Laurent × split-polynomial engine + 4 global curve corollaries (W10).",
+        "Exact all-length W_n NIP/IP dichotomy: combinatorial VC-bound (K+1)^N < 2^K proving NIP for fixed-denominator curves vs. strict top-layer & zero-equality W_n shattering for moving poles (W10)."
       ],
       "open_walls": [
-        "Arbitrary fixed-denominator 2-variable polynomials G(X, Y) with general bad-reduction / high-multiplicity singularities (positive-char resolution / toric compactification).",
-        "Dropping hFinResidue (finite residue field) to hFinRes (finite k/℘(k)) on non-trivial plane curves.",
-        "Exact quantifier-free vs. parameter-varying NIP/IP dichotomy for all lengths W_n."
+        "Complete unconditional 2-variable arbitrary fixed-denominator polynomial G(X, Y) ∈ L[X, Y] via 2D embedded resolution to normal crossings (Wave 11 Mini-North-Star 1).",
+        "Wild additive bad-reduction Weierstrass cubics in char 2 and char 3 hitting immediate Artin–Schreier defect extensions (test fiberwise-in-Y zero-Galois Witt descent vs. genuine defect obstruction).",
+        "Extending hFinRes-only infinite-residue coverage to non-central affine arrangements and non-split binomial / general curves."
       ],
-      "wave10_active": "w10-perf-bivar-general → W10PerfectBivarGeneral.lean",
-      "module_count": 8,
-      "lines": 53936,
-      "decl_count": 1000,
-      "theorem_count": 835,
+      "wave10_active": "Wave 11 Mini-North-Star 1: w11-bivar-curve-res → W11BivarCurveResolution.lean + dreamer-bee-w9",
+      "module_count": 9,
+      "lines": 70433,
+      "decl_count": 1057,
+      "theorem_count": 881,
       "breakthrough_count": 5
     },
     {
       "id": "C-Pos",
       "code": "Frontier C (Pos)",
-      "name": "Local Uniformization, Popescu Desingularization, & Positive Transfer",
-      "tagline": "Chipping away at the 60-year d ≥ 4 char-p Local Uniformization wall for F_p(t)^h ≺_∃ F_p((t))",
+      "name": "Local Uniformization, Popescu Desingularization, & Absolute K_0-Unwinding",
+      "tagline": "Overcoming the 60-year d ≥ 4 char-p Local Uniformization wall via absolute K_0-unwinding inside (H*, w)",
       "north_star_id": "henselization-equiv",
-      "status_label": "Relative Ind-Smoothness Refuted; Absolute K_0-Unwinding Inside (H*, w) Launched",
-      "summary": "Attacks existential and Σ_3 transfer from F_p((t)) to F_p(t)^h via valuation theory, Local Uniformization, and Popescu Néron-Desingularization. After sealing d ≤ 3, composite-rank d = 4, all-d Abhyankar, and purely transcendental / defectless rank-1 4-folds, Wave 9 constructively refuted relative ind-smoothness over non-defectless V_K while launching positive absolute K_0-unwinding.",
+      "status_label": "Multi-Step Kuhlmann, Ferocious, Cartier–Weil & rat.rk = 2 Unwound Over K_0 — Bridging to L_val Transfer",
+      "summary": "Attacks existential and Σ_3 transfer from F_p((t)) to F_p(t)^h via valuation theory, Local Uniformization, and absolute K_0-unwinding. Following Wave 9's explicit Hahn-series obstruction to relative ind-smoothness over non-defectless V_K, Wave 10 unwound arbitrary-depth pure & perturbed Kuhlmann towers, higher-order Bézout ferocious equations, multi-equation Cartier–Weil selective p-basis systems, and cross-coupled rat.rk = 2 (d ≥ 4) towers directly over regular K_0.",
       "key_modules": [
         "FerociousAKE",
         "PosLUBarrier",
         "W7Sigma3Abhyankar",
         "W8Dim4WallReduction",
         "W8PopescuSmoothInd",
-        "W9NonBirationalUnwind"
+        "W9NonBirationalUnwind",
+        "W10HStarAbsUnwind"
       ],
       "key_breakthroughs": [
-        "Uniform all-prime division-free O_v-definability, d = 1 LU in Lean, and Compactness–Krasner Σ_3 Barrier (W6).",
-        "Valued-Field Disjoint-Ball Quantifier Compression recovering two-sided fixed-(1,1) Σ_3 equivalence + all-d Abhyankar transfer (W7).",
-        "E_0/K_1 inseparability trap + diamond-free K_0-algebra Cohen engine closing composite-rank d = 4 + Temkin p-alteration pushforward (W8).",
-        "Popescu ind-smooth transfer vs. singular CI Zariski-density no-go + exact Moore-Gram excess closed form (W8).",
-        "Constructive Hahn-series refutation of relative ind-smoothness + absolute K_0-unwinding of Kuhlmann defect & étale AS towers + 3-way Popescu equivalence (W9)."
+        "Uniform all-prime division-free O_v-definability, d = 1 LU in Lean, Compactness–Krasner Σ_3 Barrier, and two-sided Disjoint-Ball Σ_3(1,1) equivalence (W6–W7).",
+        "E_0/K_1 inseparability trap + diamond-free K_0-algebra Cohen engine closing composite-rank d = 4 + Temkin p-alteration pushforward + Popescu ind-smooth vs. singular CI no-go (W8).",
+        "Explicit Hahn-series obstruction to relative ind-smoothness over defect bases V_K + exact 3-way Popescu Néron-Desingularization equivalence (W9).",
+        "Infinite-depth pure Kuhlmann L_val(t)-transfer, arbitrary-depth perturbed unit-Jacobian & constructive MvPowerSeries lifts, unified Bézout ferocious master & trichotomy, multi-equation Cartier–Weil Jacobian laws, and cross-coupled rat.rk = 2 (d ≥ 4) unwinding (W10)."
       ],
       "open_walls": [
-        "Absolute K_0-unwinding of multi-step coupled Kuhlmann and ferocious algebraic defect towers inside (H*, w).",
-        "Generalized selective p-basis unwinding for multi-equation Cartier/inseparable systems.",
-        "Popescu arXiv:2507.06743 over a regular base K_0 on rank-1 rat.rk ∈ {1,2,3} defect 4-folds."
+        "Bridging constructive MvPowerSeries / standard-étale charts for perturbed multi-step Kuhlmann & rat.rk = 2 (d ≥ 4) towers to end-to-end L_val(t)-existential transfer.",
+        "Unwinding the infinite discrete collision-ray ladder w(V) = w(U)^{2 - 1/p^k} (k ≥ 1) on S1 and resolving p | m critical ferocious equations.",
+        "General rank-1 char-p algebraic defect unwinding over regular K_0 inside (H*, w)."
       ],
-      "wave10_active": "w10-hstar-abs-unwind → W10HStarAbsUnwind.lean",
-      "module_count": 6,
-      "lines": 19152,
-      "decl_count": 311,
-      "theorem_count": 227,
-      "breakthrough_count": 5
+      "wave10_active": "Wave 11 Pod 4: w11-defect-s1s3-unwind → W11DefectS1S3Unwind.lean",
+      "module_count": 7,
+      "lines": 23846,
+      "decl_count": 361,
+      "theorem_count": 267,
+      "breakthrough_count": 4
     },
     {
       "id": "C-Neg",
       "code": "Frontier C (Neg / Σ_3)",
-      "name": "Wild Ramification Obstructions, Defect CIs, & Negative Kill Suite",
-      "tagline": "Sealing classical undecidability tracks & probing the razor-thin Σ_3(1,2) / wild-defect dual",
+      "name": "Wild Ramification Obstructions, Curves, Moving Poles, & Hilbert Ramification",
+      "tagline": "Internalized pro-solvable Galois theory & pushing the Σ_3(1,1) / Σ_3(1,2) / Σ_3(2,1) dual frontier",
       "north_star_id": "th-fp-laurent",
-      "status_label": "All Classical Kill Tracks Sealed; Hunting Wild Σ_3(1,2) Curves & Nested Defect CIs",
-      "summary": "Systematically tests every plausible undecidability or elementary-inequivalence mechanism over imperfect F_p((t)) — from Tate curves, Drinfeld modules, and arbitrary-depth nilpotent towers to Kato's rsw, Hasse–Schmidt derivations, non-solvable A_5 covers, non-Krasner-open defect CIs, and genus-≥ 1 Σ_3(1,2) curves.",
+      "status_label": "Hilbert Tower 100% Internalized; M_{0,4} / W_2 Curves / Unbounded CIs Sealed — Mini-North-Star 2 Active",
+      "summary": "Systematically tests every plausible undecidability or elementary-inequivalence mechanism over imperfect F_p((t)). Wave 10 completely internalized Hilbert's ramification tower (proving arbitrary-rank Henselian finite-residue fields are unconditionally pro-solvable inside Lean), closed general Katz–Gabber / W_2 superelliptic / Kummer curves, proved arbitrary-rank 2-var moving-pole & M_{0,4} crossing (W-Disj) transfer, and sealed unbounded multi-layer defect CIs S1–S3.",
       "key_modules": [
         "MovingMultiplierAS",
         "TateCurveDivisibility",
@@ -186,25 +190,25 @@
         "KillHeisCollision",
         "W7ImperfectBilinear",
         "W8Sigma3WildDefect",
-        "W9DefectCISeparator"
+        "W9DefectCISeparator",
+        "W10Sigma3CurvesCI"
       ],
       "key_breakthroughs": [
-        "Complete closure of Tate curve descent, rank-2 Drinfeld modules, W_1/W_2/Heisenberg two-scale decoupling, and depth-D UT_{D+1} towers (W1–W6).",
-        "Global odd-p vs. char-2 bilinear hyperquadric dichotomy & sharp moving-depth washout cutoffs (W7).",
-        "Kato logarithmic rsw defect-zero dichotomy & Hasse–Schmidt ∂^{[p^k]} verdict (W8).",
-        "Mixed-rank Katz–Gabber (W-Disj) rigidity, solvable W_n towers, zero-native_decide A_5 pro-solvable transfer, and degree-1 Berkovich cover counterexample (W8–W9).",
-        "Non-Krasner-open defect CI uniform collapse, ∃_2 canonical witness chasm, and genus-≥ 1 superelliptic Σ_3(1,2) universal solvability (W9)."
+        "Complete closure of Tate curve descent, rank-2 Drinfeld modules, W_1/W_2/Heisenberg two-scale decoupling, and arbitrary depth-D UT_{D+1} towers (W1–W6).",
+        "Global odd-p vs. char-2 bilinear hyperquadric dichotomy & 1st-order Hasse–Schmidt differential defectlessness criterion (W7–W8).",
+        "100% Lean-internalized Hilbert ramification tower & unconditional pro-solvability of arbitrary-rank Henselian valued fields with finite residue field + A_5 transfer (W10).",
+        "Universal solvability of general Katz–Gabber, length-2 W_2 superelliptic, and Kummer/hyperelliptic curves + arbitrary-rank 2-var Laurent / moving-pole / M_{0,4} crossing (W-Disj) transfer (W10).",
+        "Unbounded multi-layer defect CIs (S1–S3), k = 1 collision-ray odd-p vs. char-2 dichotomy, and rigid 2-layer fixed-a_1 ferocious tower collapse (W10)."
       ],
       "open_walls": [
-        "Wild non-superelliptic ASW and hyperelliptic Σ_3(1,2) curves over K_0((ε)) vs. H*.",
-        "Moving-pole 2-variable (W-Disj) and multi-layer nested defect complete intersections.",
-        "Internalizing Hilbert's ramification tower in Lean to remove the parametric hypothesis from IsProSolvableField."
+        "Full unconditional F_p(t)^h ≡_{∃∀_1∃_1} F_p((t)) (Σ_3(1,1)) for arbitrary wild 1D algebraic curve disjunctions with valuation constraints (Wave 11 Mini-North-Star 2).",
+        "General independent two-polynomial W_2 curves (deg P_1 ≥ p deg P_0) and higher-degree singular polar curves Q(y_1, y_2) = 0 in Σ_3(2,1)."
       ],
-      "wave10_active": "w10-sig3-curves-and-ci → W10Sigma3CurvesCI.lean",
-      "module_count": 11,
-      "lines": 32209,
-      "decl_count": 690,
-      "theorem_count": 600,
+      "wave10_active": "Wave 11 Mini-North-Star 2: w11-sigma3-11-curves → W11Sigma3DimOneCurves.lean + dreamer-bee-w9",
+      "module_count": 12,
+      "lines": 40478,
+      "decl_count": 733,
+      "theorem_count": 635,
       "breakthrough_count": 5
     }
   ],
@@ -349,7 +353,7 @@
       "decl_count": 312,
       "cumulative_decls": 2164,
       "headlines": [
-        "APF collapse R_half ≅ R_1, two-step non-model-completeness & wild R_1^U/P_std spine (W7R1Completeness)",
+        "Fontaine–Wintenberger APF collapse R_half ≅ R_1, two-step non-model-completeness & wild R_1^U/P_std spine (W7R1Completeness)",
         "4-layer hierarchy over perfect L, Laurent W_1 finite unions & minimal IP/IP_d/TP_2 (W7PerfectGlobal)",
         "Odd-p vs. char-2 global bilinear hyperquadric dichotomy & sharp moving-depth washout (W7ImperfectBilinear)",
         "Disjoint-Ball Quantifier Compression two-sided Σ_3(1,1) & all-d Abhyankar transfer (W7Sigma3Abhyankar)"
@@ -357,8 +361,8 @@
     },
     {
       "wave": 8,
-      "label": "XHigh Rebuild: d = 4 Wall, Kato rsw, Non-APF & Global Rational W_1",
-      "title": "XHigh Rebuild: d = 4 Wall, Kato rsw, Non-APF & Global Rational W_1",
+      "label": "XHigh Rebuild: d = 4 Wall, Hasse–Schmidt, Non-APF & Global Rational W_1",
+      "title": "XHigh Rebuild: d = 4 Wall, Hasse–Schmidt, Non-APF & Global Rational W_1",
       "modules": [
         "W8Dim4WallReduction",
         "W8PerfectRationalWn",
@@ -373,16 +377,16 @@
       "decl_count": 332,
       "cumulative_decls": 2496,
       "headlines": [
-        "E_0/K_1 trap, composite-rank d = 4 Cohen engine, Popescu ind-smooth transfer & Moore-Gram excess (W8Dim4WallReduction, W8PopescuSmoothInd)",
-        "Kato log rsw defect dichotomy, Hasse–Schmidt verdict, mixed-rank (W-Disj) & A_5 boundary (W8Sigma3WildDefect)",
+        "E_0/K_1 trap, composite-rank d = 4 Cohen engine, Popescu ind-smooth transfer & Moore–Gram excess (W8Dim4WallReduction, W8PopescuSmoothInd)",
+        "1st-order Hasse–Schmidt defectlessness criterion, mixed-rank (W-Disj) & zero-native_decide A_5 boundary (W8Sigma3WildDefect)",
         "All-prime FO separation of RCritUnperf p, RCrit ≇ R_1, existential closure & Double Annihilator Spine (W8R1NonAPF)",
         "Global 1-var general rational W_1, all-length Laurent W_n & zero-equality pure-rational IP (W8PerfectRationalWn)"
       ]
     },
     {
       "wave": 9,
-      "label": "Non-Birational Refutation, Defect CIs, Acid Test & Global Bivar W_n",
-      "title": "Non-Birational Refutation, Defect CIs, Acid Test & Global Bivar W_n",
+      "label": "Non-Birational Obstruction, Defect CIs, Acid Test & Global Bivar W_n",
+      "title": "Non-Birational Obstruction, Defect CIs, Acid Test & Global Bivar W_n",
       "modules": [
         "W9DefectCISeparator",
         "W9NonBirationalUnwind",
@@ -396,10 +400,35 @@
       "decl_count": 275,
       "cumulative_decls": 2771,
       "headlines": [
-        "Constructive Hahn-series refutation of relative ind-smoothness + absolute K_0-unwinding + 3-way Popescu iff (W9NonBirationalUnwind)",
+        "Explicit Hahn-series obstruction to relative ind-smoothness over defect bases + absolute K_0-unwinding + 3-way Popescu iff (W9NonBirationalUnwind)",
         "Defect CI collapse, ∃_2 witness chasm, A_5 pro-solvable transfer, rational (W-Disj) & genus-≥ 1 superelliptic curves (W9DefectCISeparator)",
-        "Exact 1-dim AS kernel, all-N Phi_N, all-deg Theta_Frob, linear QE & full saturated spine collapse in RCrit p (W9RCritAcidTest)",
+        "Exact 1-dim AS kernel, all-N Φ_N, all-deg Θ_Frob, linear QE & full saturated spine collapse in RCrit p (W9RCritAcidTest)",
         "Complete 1-var global all-length W_n, tropical/Hensel-smooth engines, elliptic/cubic curves & perfection boundary (W9PerfectWnGlobalBivar)"
+      ]
+    },
+    {
+      "wave": 10,
+      "label": "Round X: Hilbert Tower, All p ≥ 5 Weierstrass, Infinite-Res W_n, Multi-Op CRT & EF Tower",
+      "title": "Round X: Hilbert Tower, All p ≥ 5 Weierstrass, Infinite-Res W_n, Multi-Op CRT & EF Tower",
+      "modules": [
+        "W10HStarAbsUnwind",
+        "W10PerfectBivarGeneral",
+        "W10R1MultiOpCRT",
+        "W10RCritEFGame",
+        "W10Sigma3CurvesCI",
+        "DreamerW10EFDeep",
+        "DreamerW9RCritDeep"
+      ],
+      "module_count": 7,
+      "lines": 38697,
+      "cumulative_lines": 180699,
+      "decl_count": 317,
+      "cumulative_decls": 3088,
+      "headlines": [
+        "100% Lean-internalized Hilbert ramification tower & unconditional pro-solvability of arbitrary-rank Henselian fields + M_{0,4} moving-pole (W-Disj) & W_2/Katz–Gabber/Kummer curves (W10Sigma3CurvesCI)",
+        "UNCONDITIONAL char-p ≥ 5 all-Weierstrass cubics, ALL finite affine planar line arrangements (zero IsHenselianVal), infinite-residue hFinRes-only 2-var master engine + 4 global corollaries, & exact all-length W_n NIP/IP dichotomy (W10PerfectBivarGeneral)",
+        "All-prime same-var 2-op collapse, arbitrary-k multi-op CRT & full linear L_wild QE, Galois tau2 & all-n EnRel orthogonality, zero W_2 carry at t^{1/4}, & infinite vertical 2^N-root tower EF match (W10R1MultiOpCRT, W10RCritEFGame, DreamerW10EFDeep)",
+        "Absolute K_0-unwinding of multi-step coupled Kuhlmann towers, unified Bézout ferocious defect, multi-equation Cartier–Weil Jacobian laws, cross-coupled rat.rk = 2 (d ≥ 4) unwinding, & stubborn CIs S1–S3 (W10HStarAbsUnwind)"
       ]
     }
   ],
@@ -549,16 +578,16 @@
       "why_retired": "Unconditionally separated in FirstOrder.Language.ring for all primes p ≥ 2; only perfected RCrit p survives as the acid test."
     },
     {
-      "id": "kato-rsw-hs-defect-detector",
-      "title": "Kato Logarithmic rsw & Hasse–Schmidt ∂^{[p^k]} as Kuhlmann Defect Detectors",
+      "id": "hs-first-order-defect-detector",
+      "title": "1st-Order Hasse–Schmidt Differential & ∂^{[p^k]} as Kuhlmann Defect Detectors",
       "frontier": "C-Neg",
       "wave_killed": 8,
-      "mechanism": "Nonzero rsw_log forces defectlessness (e = p or ferocious f = p), while vanishing identically on Kuhlmann defect chains; ∂^{[p^k]} vanishes on p^∞-towers.",
+      "mechanism": "Preserving leading valuation w(D.d 1 a) = w a forces defectlessness (e = p or ferocious f = p), while vanishing on Kuhlmann defect; ∂^{[p^k]} vanishes on p^∞-towers.",
       "lean_witness": "W8Sigma3WildDefect.kato_log_rsw_nonzero_implies_as_minimal_and_defectless_dichotomy",
       "lean_module": "W8Sigma3WildDefect",
       "lean_decl": "kato_log_rsw_nonzero_implies_as_minimal_and_defectless_dichotomy",
       "lean_line": 3895,
-      "why_retired": "Proved logarithmic rsw and standard Hasse–Schmidt derivations are structurally blind to Kuhlmann valuation defect."
+      "why_retired": "Proved 1st-order Hasse–Schmidt differentials and iterative ∂^{[p^k]} derivations are structurally blind to Kuhlmann valuation defect."
     },
     {
       "id": "singular-ci-pop-largeness",
@@ -577,7 +606,7 @@
       "title": "Unconditional Relative Ind-Smoothness Over Non-Defectless Bases V_K",
       "frontier": "C-Pos",
       "wave_killed": 9,
-      "mechanism": "Constructive trdeg-1 immediate Hahn-series extension K = K_0(ε^{1/p^∞}) ⊂ K(u) admitting zero V_K-homs to any Henselian dense overfield.",
+      "mechanism": "Explicit trdeg-1 immediate Hahn-series extension K = K_0(ε^{1/p^∞}) ⊂ K(u) admitting zero V_K-homs to any Henselian dense overfield.",
       "lean_witness": "W9NonBirationalUnwind.popescu_relative_indSmooth_refutation",
       "lean_module": "W9NonBirationalUnwind",
       "lean_decl": "popescu_relative_indSmooth_refutation",
@@ -586,7 +615,7 @@
     },
     {
       "id": "linear-frob-spine-rcrit-separators",
-      "title": "Linear L_wild, Irreducible Frobenius-Moore & Saturated-Spine Separators of RCrit p vs. R_1",
+      "title": "Single-Operator Linear L_wild, Irreducible Frobenius-Moore & Saturated-Spine Separators of RCrit p vs. R_1",
       "frontier": "A",
       "wave_killed": 9,
       "mechanism": "Exact 1-dim AS kernel, AdjoinRoot(f) ray functional, 1-step scalar kill, and full R1SaturatedSpineAxioms + bi-infinite Z-chains in RCritUltra.",
@@ -594,7 +623,7 @@
       "lean_module": "W9RCritAcidTest",
       "lean_decl": "RCrit_Lwild_linear_QE_global",
       "lean_line": 2619,
-      "why_retired": "Collapsed every linear, finite-layer Phi_N, irreducible degree-p^d Frobenius, and saturated-spine separator across all primes p ≥ 2."
+      "why_retired": "Collapsed every single-operator linear, finite-layer Φ_N, irreducible degree-p^d Frobenius, and saturated-spine separator across all primes p ≥ 2."
     },
     {
       "id": "ferocious-singular-ci-a5-separators",
@@ -619,6 +648,42 @@
       "lean_decl": "rat1_general_global_finite_union_cosets_Wn",
       "lean_line": 3474,
       "why_retired": "100% closed across all primes p ≥ 2 and all Witt lengths n ≥ 1; IP over perfect L strictly requires parameter-varying poles or nonlinear curve coupling."
+    },
+    {
+      "id": "multiop-crt-en-w2-rcrit-separators",
+      "title": "Multi-Operator Linear CRT, All-n Tame E_n, W_2 Carry at t^{1/4}, & Vertical-Tower Separators of RCrit vs. R_1",
+      "frontier": "A",
+      "wave_killed": 10,
+      "mechanism": "All-prime arbitrary-k ultrametric multi-op CRT & linear QE, order-2 Galois involution tau2 descent for E_n, δ_0 = 3/4 W_2 carry ray, and infinite vertical 2^N-root tower EF match.",
+      "lean_witness": "W10R1MultiOpCRT.RCrit_multiOp_Lwild_linear_QE",
+      "lean_module": "W10R1MultiOpCRT",
+      "lean_decl": "RCrit_multiOp_Lwild_linear_QE",
+      "lean_line": 1222,
+      "why_retired": "Eliminated every proposed multi-operator linear, E_n, W_2(t^{1/4}), I_∞ 2-tuple, (T-depth=∞, E_2), and vertical-tower separator between RCrit and R_1."
+    },
+    {
+      "id": "unbounded-multilayer-ci-m04-separators",
+      "title": "Unbounded Multi-Layer Defect CIs (S1–S3), General Katz–Gabber/W_2/Kummer Curves, & 2-Var M_{0,4} Moving-Pole (W-Disj) Separators",
+      "frontier": "C-Neg",
+      "wave_killed": 10,
+      "mechanism": "Arbitrary-rank M_{0,4} normal-form transfer, Bézout two-stage Hensel curve solvability, cross-pod S1–S3 obstruction parity, and 2-layer fixed-a_1 ferocious tower pruning.",
+      "lean_witness": "W10Sigma3CurvesCI.additive_disj_m04_crossing_moving_pole_stdCoarsen_transfer",
+      "lean_module": "W10Sigma3CurvesCI",
+      "lean_decl": "additive_disj_m04_crossing_moving_pole_stdCoarsen_transfer",
+      "lean_line": 5762,
+      "why_retired": "Even removing boundedness and adding moving 3-pole crossings or length-2 Witt curves yields zero separation between H, K_0, and H*."
+    },
+    {
+      "id": "weierstrass-char5-arrangements-ip-perfect",
+      "title": "Fixed-Denominator 2-Var W_n IP Counterexamples on Char-p ≥ 5 Weierstrass Cubics, Affine Line Arrangements, & Binomial/Tacnode Curves",
+      "frontier": "B",
+      "wave_killed": 10,
+      "mechanism": "Global Tate/Newton-polygon resolution (p ≥ 5), 2-level Berkovich line-arrangement decomposition, SL_2(Z) torus linearization, and pure combinatorial VC-bound (K+1)^N < 2^K.",
+      "lean_witness": "W10PerfectBivarGeneral.rat2_weierstrass_char_ge5_all_global_finite_union_cosets_Wn",
+      "lean_module": "W10PerfectBivarGeneral",
+      "lean_decl": "rat2_weierstrass_char_ge5_all_global_finite_union_cosets_Wn",
+      "lean_line": 8001,
+      "why_retired": "All four sweeping 2-variable families are unconditionally IsFiniteUnionAffineCosetsWn and hence strictly NIP across every Witt length n ≥ 1."
     }
   ]
 }

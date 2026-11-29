@@ -1,20 +1,20 @@
 # AGENTS.md — Autonomous Research Playbook for Laurent Decidability
 
-> **Note for agent runtimes:** `CLAUDE.md` is kept identical to `AGENTS.md` so Claude Code, Codex, Gemini CLI, Cursor, Antigravity, Aider, and custom harnesses automatically load the exact same research state, verification gates, and open bounties.
+> **Note for agent runtimes:** `CLAUDE.md` is kept identical to `AGENTS.md` so Claude Code, Codex, Gemini CLI, Cursor, Antigravity, Aider, and custom harnesses automatically load the exact same Waves 1–10 research state, verification gates, retired branches, and Wave 11 Mini-North-Star bounties.
 
-This repository contains **Waves 1–9** of a Lean 4.36.0 + Mathlib4 formalization and computational exploration program attacking the positive-characteristic **Ax–Kochen–Ershov / Laurent Series Decidability** problems: **36 indexed Lean files (33 production + 3 dreamer scratch), 142,002 lines of Lean 4, 2,771 public declarations (2,243 theorems & lemmas), 0 `sorry`, 0 custom axioms (100% standard axioms `[propext, Classical.choice, Quot.sound]`), and 94 Python probes**.
+This repository contains **Waves 1–10** of a Lean 4.36.0 + Mathlib4 formalization and computational exploration program attacking the positive-characteristic **Ax–Kochen–Ershov / Laurent Series Decidability** problems: **43 indexed Lean files (38 production + 5 verified dreamer scratch), 180,699 lines of Lean 4, 3,088 public declarations (2,504 theorems & lemmas), 0 `sorry`, 0 custom axioms (100% standard axioms `[propext, Classical.choice, Quot.sound]`), 109 Python probes, and 21 machine-witnessed retired branches**.
 
-It is engineered so **any AI coding agent or mathematician** can immediately pick up an open bounty in [§5](#5-current-state-of-all-4-frontiers--concrete-open-research-bounties), avoid all 18 already-refuted dead ends in [§4](#4-do-not-repeat--all-18-retired--collapsed-branches), build on existing Lean machinery, and push the frontier cleanly.
+It is engineered so **any AI coding agent or mathematician** can immediately pick up an active open target in [§6](#6-current-state-of-all-4-frontiers--wave-11-mini-north-star-bounties), avoid all 21 already-refuted dead ends in [§5](#5-do-not-repeat--all-21-retired--collapsed-branches), build on existing Lean machinery, and push the frontier cleanly.
 
 ---
 
 ## 1. The Three North Star Open Problems
 
-| # | Problem | Current Status (After Waves 1–9) | Exact Remaining Wall |
+| # | Problem | Current Status (After Waves 1–10) | Exact Remaining Wall |
 |---|---|---|---|
-| **NS-1** | $$\mathrm{Th}\bigl(\mathbb{F}_p((t))\bigr) \stackrel{?}{\text{decidable}}$$ | **OPEN** — All classical undecidability tracks sealed; positive transfer proved for all $d \le 3$, all composite-rank 4-folds, all-dimension Abhyankar valuations, and all purely transcendental / defectless rank-1 4-folds. | **Positive:** Absolute $K_0$-unwinding of multi-step coupled algebraic char-$p$ defect (rank-1, $\operatorname{rat.rk} \in \{1,2,3\}$, $\operatorname{trdeg} \ge 4$) inside $(H^*, w)$. **Negative:** Non-Krasner-open / unbounded-pole $\Sigma_3(1,2)$ wild-curve or multi-layer nested defect CI coding. |
-| **NS-2** | $$\mathbb{F}_p(t)^h \stackrel{?}{\equiv} \mathbb{F}_p((t))$$ | **OPEN** — Proved unconditionally at $d=1$ in Lean ($d \le 3$ via Abhyankar/Lipman + Cossart–Piltant), composite-rank $d=4$, all-$d$ Abhyankar, and two-sided fixed-$(1,1)$ $\Sigma_3$ via Disjoint-Ball Quantifier Compression. | Unwind arbitrary rank-1 char-$p$ algebraic defect over regular $K_0$ inside $(H^*, w)$ (proving $\exists\forall$ transfer for all $d \ge 4$), **OR** exhibit a wild non-superelliptic / nested-CI $\Sigma_3$ separator. |
-| **NS-3** | $$\mathrm{Th}\!\bigl(\widehat{\mathbb{F}_p((t))^{\mathrm{perf}}}\bigr) \equiv_T \mathrm{Th}(R_1) \stackrel{?}{\text{decidable}}$$ | **OPEN** — Via Jahnke–Kartas tilting, deciding $\widehat{\mathbb{F}_p((t))^{\mathrm{perf}}}$ (and mixed-char $\mathbb{Q}_p(p^{1/p^\infty})$, $\mathbb{Q}_p(\zeta_{p^\infty})$) is Turing-equivalent to deciding $R_1 = \mathcal{O}_{\widehat{L}}/(t)$. All APF towers collapse ($R_{\mathrm{half}} \cong R_1$), unperfected `RCritUnperf p` is FO-separated, and every linear / finite-layer / Frobenius-Moore / saturated-spine invariant agrees between `RCrit p` and `R_1`. | The exact acid test `RCrit p ≡? R1Quot p` (nonlinear coupled wild-inertia $\Sigma_2/\Pi_2$ witness pullback across `rcritToUltra p : RCrit p ↪ R1Ultra p`), plus arbitrary-singularity 2-variable rational $W_n$ over perfect $L$. |
+| **NS-1** | $$\mathrm{Th}\bigl(\mathbb{F}_p((t))\bigr) \stackrel{?}{\text{decidable}}$$ | **OPEN** — Hilbert ramification tower 100% internalized in Lean (`isProSolvableField_of_henselian_finite_residue`); all classical undecidability tracks, unbounded multi-layer defect CIs `S1`–`S3`, polynomial Katz–Gabber / $W_2$ / Kummer curves, and 2-var $M_{0,4}$ moving-pole `(W-Disj)` sealed; positive transfer covers $d \le 3$, all composite-rank 4-folds, all-$d$ Abhyankar, purely transcendental / defectless 4-folds, multi-step Kuhlmann / Bézout ferocious / Cartier–Weil unwinding, and `rat.rk = 2` 4-folds. | **Positive:** Bridging constructive `MvPowerSeries` / `rat.rk = 2` absolute $K_0$-unwinding to end-to-end $\mathcal{L}_{\mathrm{val}}(t)$-transfer + infinite `S1` collision-ray ladder & $p \mid m$ critical ferocious wall. **Negative / $\Sigma_3$:** Arbitrary wild 1D algebraic curve disjunctions over $H^*$ (**Mini-North-Star 2**) or non-Krasner-open higher-degree polar curves. |
+| **NS-2** | $$\mathbb{F}_p(t)^h \stackrel{?}{\equiv} \mathbb{F}_p((t))$$ | **OPEN — Mini-North-Star 2 Active** — Proved unconditionally at $d=1$ in Lean ($d \le 3$ via Abhyankar/Lipman + Cossart–Piltant), composite-rank $d=4$, all-$d$ Abhyankar, two-sided fixed-$(1,1)$ $\Sigma_3$ compression, internalized arbitrary-rank pro-solvability, Katz–Gabber / $W_2$ / Kummer curves, and $M_{0,4}$ moving-pole transfer. | At $\Sigma_3(1,1)$: general wild multi-branch 1D algebraic curve disjunctions $F_1(y, x) = 0 \vee \dots \vee F_k(y, x) = 0$ with valuation constraints over $H^*$ (**Mini-North-Star 2**, directly targetable via Abhyankar–Eisenstein specialization + $\Gamma_w$-divisibility, bypassing $d=4$ LU!). At $\Sigma_2$ ($d \ge 4$): general rank-1 char-$p$ algebraic defect unwinding over regular $K_0$. |
+| **NS-3** | $$\mathrm{Th}\!\bigl(\widehat{\mathbb{F}_p((t))^{\mathrm{perf}}}\bigr) \equiv_T \mathrm{Th}(R_1) \stackrel{?}{\text{decidable}}$$ | **OPEN — Mini-North-Stars 1 & 3 Active** — Via Jahnke–Kartas tilting (covering mixed-char $\mathbb{Q}_p(p^{1/p^\infty})$, $\mathbb{Q}_p(\zeta_{p^\infty})$), Wave 10 eliminated EVERY proposed multi-operator linear, $E_n$ ($n \ge 2$), $W_2(t^{1/4})$ carry, $I_\infty$ 2-tuple, `(T-depth = ∞, E_2)`, and infinite vertical $2^N$-root tower separator between `RCrit` and `R_1` — while closing ALL char-$p \ge 5$ Weierstrass cubics, ALL finite affine planar line arrangements, binomial/tacnode curves, infinite-residue `hFinRes`-only 2-var engines, and the exact all-length $W_n$ `NIP`/`IP` dichotomy. | **Frontier A (Mini-North-Star 3):** Settling `RCrit p ≡? R1Quot p` (full $k$-tuple EF isomorphism `RCritUltra ≅ R1Ultra` via square-zero extension $0 \to I_\infty \to R^* \to R^*/I_\infty \to 0$ vs. a genuinely nonlinear multi-variable $\Sigma_2/\Pi_2$ or odd-$p$ separator). **Frontier B (Mini-North-Star 1):** Arbitrary fixed-denominator 2-var $G(X,Y) \in L[X,Y]$ via 2D embedded plane-curve resolution + char-2/3 wild additive Weierstrass defect balls. |
 
 ---
 
@@ -23,10 +23,10 @@ It is engineered so **any AI coding agent or mathematician** can immediately pic
 ```text
 .
 ├── AGENTS.md / CLAUDE.md                 # This agent playbook (always start here)
-├── README.md                             # Project overview, badges, live Explorer & PDF links
+├── README.md                             # Project overview, badges, Dual-Lens Explorer & 30p PDF links
 ├── lean-toolchain                        # leanprover/lean4:v4.36.0
 ├── lakefile.toml / lake-manifest.json    # Pinned Mathlib4 v4.36.0; strict autoImplicit=false
-├── MVLean.lean                           # Root import: 6 transitive deps + all 33 Waves 1–9 modules
+├── MVLean.lean                           # Root import: 6 transitive deps + all 38 Waves 1–10 prod modules
 ├── scripts/
 │   └── verify_module.py                  # Automated 3-gate Lean verifier (tokens + lean + axioms)
 ├── MVLean/
@@ -34,22 +34,22 @@ It is engineered so **any AI coding agent or mathematician** can immediately pic
 │   ├── Algebra/ValuedFields/{Basic,RVSorts,Henselian}.lean
 │   ├── Research/MixedCharEI/HigherRV.lean
 │   └── Research/
-│       ├── LaurentDecidability/          # 33 verified Waves 1–9 production Lean modules
-│       ├── Wave6/ ... Wave9/             # Per-wave REPORT.md, AUDIT.md, SUMMARY.md,
-│       │                                 # 94 Python probes, and 4 verified dreamer .lean files
+│       ├── LaurentDecidability/          # 38 verified Waves 1–10 production Lean modules
+│       ├── Wave6/ ... Wave10/            # Per-wave REPORT.md, AUDIT.md, SUMMARY.md, LAB_NOTEBOOK.md,
+│       │                                 # 109 Python probes, and 5 verified dreamer .lean files
 │       ├── laurent_decidability_*.{typ,pdf} # Synthesis reports (note, v2, v3, v4)
-│       └── Explorer/                     # Interactive web observatory + scripts + data + downloads
-└── docs/                                 # GitHub Pages mirror of Explorer (static site + PDF/TeX)
+│       └── Explorer/                     # Dual-Lens Interactive Research Observatory + scripts + data + downloads
+└── docs/                                 # GitHub Pages mirror of Explorer (static site + 30p PDF/TeX)
 ```
 
-**Fast programmatic lookups (read these JSON files instead of grepping 142k lines of Lean):**
-- `MVLean/Research/Explorer/data/problem_state.json` — Structured North Stars, all 4 Frontiers, Wave 1–9 timeline, and all 18 retired branches with Lean line numbers.
-- `MVLean/Research/Explorer/data/rankings.json` — Curated Top 40 standalone theorems with LaTeX statements, Lean excerpts, proof sketches, and honest scope boundaries.
-- `MVLean/Research/Explorer/data/corpus.json` — Complete index of all 36 Lean modules and all 2,771 public declarations (names, kinds, module IDs, line numbers, signatures, docstrings).
+**Fast programmatic lookups (read these JSON files instead of grepping 180k+ lines of Lean):**
+- `MVLean/Research/Explorer/data/problem_state.json` — Structured North Stars, all 4 Frontiers, Wave 1–10 timeline, and all 21 retired branches with Lean line numbers.
+- `MVLean/Research/Explorer/data/rankings.json` — Curated Dual-Lens Top 40 standalone theorems (`rank` = Lens A External Publishability, `campaign_rank` = Lens B North-Star Leverage, `vetting_bucket` ∈ `{1, 2, 3}`, `vetting_note`, `literature_calibration`, LaTeX statements, Lean excerpts, and honest scope boundaries).
+- `MVLean/Research/Explorer/data/corpus.json` — Complete index of all 43 Lean modules and all 3,088 public declarations (names, kinds, module IDs, line numbers, signatures, docstrings).
 
 ---
 
-## 3. Environment Commands, Verification Gates & Epistemic Honesty
+## 3. Environment Commands, Verification Gates & Epistemic Calibration
 
 ### 3.1 Build & Verification Commands
 
@@ -58,7 +58,7 @@ It is engineered so **any AI coding agent or mathematician** can immediately pic
 lake exe cache get
 lake build
 # Or build a single dependency / module fast:
-lake build MVLean.Research.LaurentDecidability.W9RCritAcidTest
+lake build MVLean.Research.LaurentDecidability.W10Sigma3CurvesCI
 
 # 2. Strict typecheck of any Lean file (strictly disables autoImplicit)
 lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false MVLean/Research/LaurentDecidability/<Module>.lean
@@ -71,9 +71,9 @@ python3 scripts/verify_module.py --static-only MVLean/Research/LaurentDecidabili
 python3 scripts/verify_module.py --single-pass MVLean/Research/LaurentDecidability/<Module>.lean
 
 # 4. Run computational Python probes with warnings treated as fatal errors
-python3 -W error MVLean/Research/Wave9/rcrit_acid_test/probe_acid_test.py
+python3 -W error MVLean/Research/Wave10/rcrit_ef_game/probe_w10_ef_and_leads.py
 
-# 5. Rebuild Explorer datasets & Top 40 PDF/LaTeX compendium after adding verified modules
+# 5. Rebuild Explorer datasets & 30-page Dual-Lens Top 40 PDF/LaTeX compendium
 python3 -W error MVLean/Research/Explorer/scripts/build_corpus.py
 python3 -W error MVLean/Research/Explorer/scripts/export_top40.py
 ```
@@ -82,34 +82,59 @@ python3 -W error MVLean/Research/Explorer/scripts/export_top40.py
 
 Every Lean contribution MUST pass **all three gates** via `python3 scripts/verify_module.py <file>`:
 1. **Zero forbidden tokens in code:** `sorry`, `admit`, `axiom`, `opaque`, `unsafe`, `implemented_by`, `native_decide`, `partial`.
-2. **Strict typecheck:** `lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false <file>` exits `0`.
+2. **Strict typecheck:** `lake env lean -DautoImplicit=false -DrelaxedAutoImplicit=false <file>` exits `0` (0 errors, 0 warnings).
 3. **100% standard axioms:** Every `theorem`, `lemma`, and `def` declared in the module has transitive axiom closure strictly `⊆ [propext, Classical.choice, Quot.sound]`.
 
 > **Critical rule on `native_decide`:** Never use `native_decide` (it pulls in `Lean.ofReduceBool` / `Lean.trustCompiler`). Use `decide`, `omega`, `norm_num`, `ring`, `fin_cases`, or algebraic proofs instead.
 
-### 3.3 Four-Tier Epistemic Honesty Protocol
+### 3.3 Epistemic Calibration & Four-Tier Honesty Protocol
 
-In every module docstring, report, or PR, explicitly classify each claim into its exact epistemic tier — **never blur tiers**:
+> **Core Epistemic Principle (from `rankings.json` `vetting_guide.epistemic_note`):**
+> *Lean 4 with 0 `sorry` guarantees deductive validity from the stated definitions and hypotheses — NOT faithful cross-subfield terminology, exact citation matching on parametric hypotheses, or non-folklore novelty.*
+
+In every module docstring, report, or PR, explicitly separate each claim into its exact epistemic tier — **never blur tiers**:
 
 1. **Unconditional Lean-Verified:** Machine-checked in Lean 4 with 0 `sorry`, 0 custom axioms, and every mathematical hypothesis explicitly visible in the theorem signature.
-2. **Assumption-Parametric Lean-Verified:** Machine-checked theorem taking an explicit structural class/predicate (e.g., `APFTowerRing`, `IsProSolvableField`, `HasFiniteRes`) whose instantiation on a specific concrete field/ring is proved on paper or left as a named open task. Always state the uninternalized hypothesis explicitly.
+2. **Assumption-Parametric Lean-Verified:** Machine-checked theorem taking an explicit structural class/predicate (e.g., `APFTowerRing`, `HasFiniteRes`, `d ≤ 3` LU / Temkin pushforward hypotheses) whose instantiation on a concrete object is documented separately. Always state uninternalized hypotheses explicitly.
 3. **Paper-Level Mathematical Proof:** Rigorous mathematical argument in a `REPORT.md` or `.typ`/`.pdf` note that is not yet formalized in Lean.
 4. **Computational Python Probe:** Finite-prime / truncated-series / finite-model exploration script (`python3 -W error`). Use probes to falsify conjectures rapidly and discover sharp invariants — **never claim a probe proves a general mathematical theorem**.
 
-### 3.4 Recommended Autonomous Agent Workflow
+### 3.4 Dual-Lens Leaderboard & 3-Bucket Publication / Domain-Vetting Guide
 
-1. **Orient:** Read this file + `MVLean/Research/Explorer/data/problem_state.json`. Check [§4](#4-do-not-repeat--all-18-retired--collapsed-branches) to ensure your idea is NOT already killed.
-2. **Probe First (Cheap Falsification):** Write a focused Python probe under `MVLean/Research/Wave11/<track>/` (or your working track) and run with `python3 -W error`. Test small primes ($p = 2, 3, 5$) and edge cases (char 2 vs. odd $p$, non-split denominators, moving poles, non-APF towers).
-3. **Import Existing Lean Machinery:** Before writing boilerplate, query `corpus.json` for reusable definitions (`R1Quot`, `RCrit`, `Wn`, `WnEq`, `InWP`, `ValRing`, `HahnSeries`, `kuhlmannBase`, `popescuTransField`, etc.) from Waves 1–9.
+The Explorer (`docs/` / `MVLean/Research/Explorer/`) and 30-page compendium evaluate the Top 40 theorems along two distinct axes plus a 3-bucket vetting classification:
+- **Lens A · External Mathematical Publishability** (`13 S / 19 A / 8 B`): De-splintered, literature-calibrated standalone importance with uniform forensic `unconditionality` deductions.
+- **Lens B · North-Star Campaign Leverage** (`22 S / 15 A / 3 B`): Internal strategic leverage toward solving NS-1, NS-2, and NS-3 (prioritizing structural bridges, acid-test eliminations, and exact walls).
+- **3-Bucket Domain-Vetting Guide:**
+  - **Bucket 1 · Ready to Lead (`19` entries):** 100% self-contained model-theory, valuation-theory, Artin–Schreier–Witt, and Galois results with zero external terminology/citation risk.
+  - **Bucket 2 · Vet: Perfectoid / Tilting (`11` entries):** Results framed around $R_1$, Fontaine–Wintenberger APF towers, non-APF `RCrit p`, and ultrapower spines — vet terminology & norm-field bridge hypotheses with perfectoid/tilting specialists (Jahnke / Kartas / Anscombe).
+  - **Bucket 3 · Vet: AG / Ramification (`10` entries):** Results interfacing with Popescu Néron-Desingularization, Cossart–Piltant / Knaf–Kuhlmann / Temkin local uniformization, Kuhlmann defect / Hasse–Schmidt differentials, or Kaplan–Scanlon–Wagner NIP/IP — vet external framings & novelty boundaries with domain specialists (Kuhlmann / Rzepka / Temkin / Pop / Scanlon).
+
+### 3.5 Recommended Autonomous Agent Workflow
+
+1. **Orient:** Read this file + `MVLean/Research/Explorer/data/problem_state.json`. Check [§5](#5-do-not-repeat--all-21-retired--collapsed-branches) to ensure your idea is NOT already killed.
+2. **Probe First (Cheap Falsification):** Write a focused Python probe under `MVLean/Research/Wave11/<track>/` (or your working track) and run with `python3 -W error`. Test small primes ($p = 2, 3, 5$) and edge cases (char 2/3 vs. $p \ge 5$, non-split denominators, moving poles, non-APF towers, $p \mid m$ critical ferocious cases).
+3. **Import Existing Lean Machinery:** Query `corpus.json` for reusable definitions (`R1Quot`, `RCrit`, `tau2`, `EnRel`, `rcritToUltraPow`, `Wn`, `WnEq`, `IsFiniteUnionAffineCosetsWn`, `isProSolvableField_of_henselian_finite_residue`, `ValRing`, `kuhlmannBase`, `popescuTransField`, etc.) from Waves 1–10.
 4. **Formalize Cleanly:** Put production Lean proofs in a new module `MVLean/Research/LaurentDecidability/<ModuleName>.lean` without breaking existing modules.
 5. **Verify Strictly:** Run `python3 scripts/verify_module.py <file>` and confirm exit code `0` with `[AXIOM_AUDIT] checked=... bad=0`.
-6. **Document Honest Scope:** Record exact theorem names, hypotheses, any assumption-parametric caveats, and what wall remains next.
+6. **Document Honest Scope:** Record exact theorem names, hypotheses, literature calibration, any assumption-parametric caveats, and the exact remaining wall.
 
 ---
 
-## 4. DO NOT REPEAT — All 18 Retired / Collapsed Branches
+## 4. Wave 10 (Round X) Headline Breakthroughs
 
-Every branch below has been **definitively killed, collapsed, or refuted** in Waves 1–9 with a machine-checked Lean witness. **Do NOT waste compute retrying these mechanisms.**
+Wave 10 added **38,697 verified lines** (5 production modules + 2 dreamer scratch modules, **317/317** public declarations strictly `⊆ [propext, Classical.choice, Quot.sound]`, **0 bounces**):
+
+1. **100% Lean-Internalized Arbitrary-Rank Hilbert Ramification Tower (`W10Sigma3CurvesCI`):** `isProSolvableField_of_henselian_finite_residue` unconditionally proves every arbitrary-rank Henselian valued field with finite residue field is pro-solvable inside Lean (zero discreteness or rank-1 assumptions!), closing Wave 9's paper boundary on `IsProSolvableField` and yielding kernel-verified $A_5$ 3-branch Galois transfer (`A5_henselian_finite_residue_three_branch_disj_transfer`).
+2. **Sweeping 2-Var Global $W_n$, Infinite-Residue Engine & All-Length `NIP`/`IP` Dichotomy (`W10PerfectBivarGeneral`):** Unconditional all-length $W_n$ classification for ALL char-$p \ge 5$ 5-coefficient Weierstrass cubics (all Kodaira types), ALL finite affine planar line arrangements (zero `IsHenselianVal`), arbitrary binomial & $A_{2k-1}$ tacnode curves; master `hFinRes`-only infinite-residue engine (`rat2_laurent_split_poly_global_infinite_res_Wn`) + 4 global corollaries; and exact all-length $W_n$ `NIP`/`IP` dichotomy (`finite_union_affine_cosets_Wn_NIP` via $(K+1)^N < 2^K$ vs. strict top-layer & zero-equality $W_n$ shattering).
+3. **All-Prime Multi-Op Linear $\mathcal{L}_{\mathrm{wild}}$ QE & Ultrametric CRT (`W10R1MultiOpCRT`):** Same-variable 2-op collapse and arbitrary-$k$ multi-operator CRT surjectivity + full linear $\mathcal{L}_{\mathrm{wild}}$ QE across all primes $p \ge 2$ in BOTH `R1Quot p` and `RCrit p`.
+4. **Total Collapse of $E_n$, $W_2(t^{1/4})$ Carry, & Infinite Vertical $2^N$-Root Tower EF Match (`W10RCritEFGame` + `DreamerW10EFDeep`):** Galois involution `tau2` & all-$n \ge 2$ `EnRel` orthogonality, unconditional zero $W_2$ carry at $t^{1/4}$, 0 vs. $\infty$ disjoint `CritStep2Rel` $\mathbb{Z}$-chain dichotomy, power-of-$p$ Pascal/$u_0$ law, `(T-depth = ∞, E_2)` closure, odd-$p$ $2/p$-ball asymmetry, and infinite vertical $2^N$-root tower EF match between `RCritUltra 2` and `R1Ultra 2`.
+5. **Multi-Step Absolute $K_0$-Unwinding & Arbitrary-Rank $M_{0,4}$ Moving-Pole Transfer (`W10HStarAbsUnwind` + `W10Sigma3CurvesCI`):** Infinite-depth pure & arbitrary-depth perturbed Kuhlmann towers (`MvPowerSeries` lifts), unified Bézout ferocious master + trichotomy, multi-equation Cartier–Weil selective $p$-basis Jacobian laws (`cartier_weil_det_eq_frob_det`), cross-coupled `rat.rk = 2` ($d \ge 4$) unwinding, universal Katz–Gabber / $W_2$ / Kummer curve solvability, arbitrary-rank 2-var $M_{0,4}$ moving-pole `(W-Disj)` transfer, and unbounded multi-layer defect CIs `S1`–`S3`.
+
+---
+
+## 5. DO NOT REPEAT — All 21 Retired / Collapsed Branches
+
+Every branch below has been **definitively killed, collapsed, or refuted** in Waves 1–10 with a machine-checked Lean witness. **Do NOT waste compute retrying these mechanisms.**
 
 | # | Retired Branch | Frontier | Wave | Mechanism / Why Retired | Lean Witness (`Module.decl : line`) |
 |---|---|---|---|---|---|
@@ -125,80 +150,60 @@ Every branch below has been **definitively killed, collapsed, or refuted** in Wa
 | 10 | **Naive Tame-AKE Coarsening of $R_1^{\mathcal{U}} / P_{\mathrm{std}}$** | A | W7 | Coarsened quotient domain $R_1^{\mathcal{U}} / P_{\mathrm{std}}$ retains wild subcritical Artin–Schreier obstructions — NOT tame, blocking naive Kuhlmann tame-AKE completeness proofs for $\mathrm{Th}(R_1)$. | `W7R1Completeness.R1Ultra_mod_PStd_wild_subcrit` (`L4783`) |
 | 11 | **Moving-Depth Bilinear Hyperquadrics & Non-Open Compact Traps Over $\mathbb{F}_p((t))$** | C-Neg | W7 | Exact washout cutoff $d \ge p+1$ ($d \ge 5$ at $p=2$) and same-depth blindness across $H, S_4, S_3, S_2$; every moving-depth perturbation washes out onto $\mathbb{F}_p^3$. | `W7ImperfectBilinear.moving_bilinear_washout_odd_p_ge_succ` (`L1353`) |
 | 12 | **Unperfected Non-APF Critical Tower `RCritUnperf p` as Candidate Model of $\mathrm{Th}(R_1)$** | A | W8 | Frobenius surjectivity $\forall x \exists y,\, y^p = x$ fails at exact minimal exponent $e_K = 2p^{K-1} - 1$; unconditionally separated in `FirstOrder.Language.ring` for all $p \ge 2$. Only perfected `RCrit p` survives. | `W8R1NonAPF.RCritUnperf_separated_from_R1_and_RCrit` (`L1508`) |
-| 13 | **Kato Logarithmic $\mathrm{rsw}$ & Hasse–Schmidt $\partial^{[p^k]}$ as Kuhlmann Defect Detectors** | C-Neg | W8 | Nonzero $\mathrm{rsw}_{\log}$ forces defectlessness ($e=p$ or ferocious $f=p$) and vanishes identically on Kuhlmann defect chains; $\partial^{[p^k]}$ vanishes on $p^\infty$-towers. Structurally blind to Kuhlmann valuation defect. | `W8Sigma3WildDefect.kato_log_rsw_nonzero_implies_as_minimal_and_defectless_dichotomy` (`L3895`) |
+| 13 | **1st-Order Hasse–Schmidt Differential & $\partial^{[p^k]}$ as Kuhlmann Defect Detectors** | C-Neg | W8 | Preserving leading valuation $w(D.d\,1\,a) = w\,a$ forces defectlessness ($e=p$ or ferocious $f=p$) and vanishes on Kuhlmann defect; $\partial^{[p^k]}$ vanishes on $p^\infty$-towers. Structurally blind to Kuhlmann valuation defect. | `W8Sigma3WildDefect.kato_log_rsw_nonzero_implies_as_minimal_and_defectless_dichotomy` (`L3895`) |
 | 14 | **Direct Pop-Largeness Lifting of Popescu Ind-Complete-Intersections** | C-Pos | W8 | $X^p - t_0 Y^p = 0$ ($t_0 \notin K_0^p$) has a singular $K_0$-point at $(0,0)$ yet zero $K_0$-points in $\{Y \neq 0\}$ — blocking naive Popescu ind-CI lifting (arXiv:2305.00178) for char-$p$ defect extensions. | `W8PopescuSmoothInd.singular_ci_point_fails_zariski_density` (`L598`) |
-| 15 | **Unconditional Relative Ind-Smoothness Over Non-Defectless Bases $V_K$** | C-Pos | W9 | Constructive trdeg-1 immediate Hahn-series extension $K = K_0(\varepsilon^{1/p^\infty}) \subset K(u)$ admits zero $V_K$-homs into any Henselian dense overfield — unwinding inside $(H^*, w)$ MUST break out of $V_K$ and smooth absolutely over regular $K_0$. | `W9NonBirationalUnwind.popescu_relative_indSmooth_refutation` (`L3891`) |
-| 16 | **Linear $\mathcal{L}_{\mathrm{wild}}$, Irreducible Frobenius-Moore & Saturated-Spine Separators of `RCrit p` vs. `R_1`** | A | W9 | Exact 1-dim AS kernel, `AdjoinRoot(f)` ray functional, 1-step scalar kill, and full `R1SaturatedSpineAxioms` + bi-infinite $\mathbb{Z}$-chains in `RCritUltra` collapse every linear, finite-layer $\Phi_N$, irreducible degree-$p^d$ Frobenius, and spine separator for all $p \ge 2$. | `W9RCritAcidTest.RCrit_Lwild_linear_QE_global` (`L2619`) |
+| 15 | **Unconditional Relative Ind-Smoothness Over Non-Defectless Bases $V_K$** | C-Pos | W9 | Explicit trdeg-1 immediate Hahn-series extension $K = K_0(\varepsilon^{1/p^\infty}) \subset K(u)$ admits zero $V_K$-homs into any Henselian dense overfield — unwinding inside $(H^*, w)$ MUST break out of $V_K$ and smooth absolutely over regular $K_0$. | `W9NonBirationalUnwind.popescu_relative_indSmooth_refutation` (`L3891`) |
+| 16 | **Single-Operator Linear $\mathcal{L}_{\mathrm{wild}}$, Irreducible Frobenius-Moore & Saturated-Spine Separators of `RCrit p` vs. `R_1`** | A | W9 | Exact 1-dim AS kernel, `AdjoinRoot(f)` ray functional, 1-step scalar kill, and full `R1SaturatedSpineAxioms` + bi-infinite $\mathbb{Z}$-chains in `RCritUltra` collapse every single-op linear, $\Phi_N$, irreducible $\Theta_{\mathrm{Frob}}$, and spine separator for all $p \ge 2$. | `W9RCritAcidTest.RCrit_Lwild_linear_QE_global` (`L2619`) |
 | 17 | **Single-Layer Ferocious/Singular Defect CIs, $A_5$ Covers & Genus-$\ge 1$ Superelliptic $\Sigma_3(1,2)$ Separators** | C-Neg | W9 | Degenerating ferocious CI transfer, pro-solvable Galois factorization of $A_5$ covers (zero `native_decide`), and unconditional superelliptic solvability transfer cleanly to $H^*$. | `W9DefectCISeparator.A5_proSolvable_three_branch_disj_transfer` (`L2253`) |
 | 18 | **Fixed-Denominator 1-Var Rational $W_n$ Counterexamples Over Perfect $L$** | B | W9 | Berkovich open-annulus $M = \max(M_1, M_2)$ offset + inductive $V$-shift vertex-sphere rigidity + zero-Galois Witt descent close 1-var rational $W_n$ 100% across all $p \ge 2, n \ge 1$; IP requires moving poles or nonlinear curve coupling. | `W9PerfectWnGlobalBivar.rat1_general_global_finite_union_cosets_Wn` (`L3474`) |
+| 19 | **Multi-Operator Linear CRT, All-$n$ Tame $E_n$, $W_2(t^{1/4})$ Carry, & Vertical-Tower Separators of `RCrit` vs. `R_1`** | A | W10 | All-prime arbitrary-$k$ ultrametric multi-op CRT & linear QE, order-2 Galois involution `tau2` descent for $E_n$, $\delta_0 = 3/4$ $W_2$ carry ray, `(T-depth = ∞, E_2)` match, and infinite vertical $2^N$-root tower EF match eliminate every tested multi-op/tame/$W_2$/vertical separator. | `W10R1MultiOpCRT.RCrit_multiOp_Lwild_linear_QE` (`L1222`) |
+| 20 | **Unbounded Multi-Layer Defect CIs (`S1`–`S3`), General Katz–Gabber/$W_2$/Kummer Curves, & 2-Var $M_{0,4}$ Moving-Pole `(W-Disj)` Separators** | C-Neg | W10 | Arbitrary-rank $M_{0,4}$ normal-form transfer, Bézout two-stage Hensel curve solvability, cross-pod `S1`–`S3` obstruction parity, and 2-layer fixed-$a_1$ ferocious tower pruning show zero separation between $H, K_0, H^*$. | `W10Sigma3CurvesCI.additive_disj_m04_crossing_moving_pole_stdCoarsen_transfer` (`L5762`) |
+| 21 | **Fixed-Denominator 2-Var $W_n$ `IP` Counterexamples on Char-$p \ge 5$ Weierstrass Cubics, Affine Line Arrangements, & Binomial/Tacnode Curves** | B | W10 | Global Tate/Newton-polygon resolution ($p \ge 5$), 2-level Berkovich line-arrangement decomposition, $\mathrm{SL}_2(\mathbb{Z})$ torus linearization, and pure combinatorial VC-bound $(K+1)^N < 2^K$ prove all four families are `IsFiniteUnionAffineCosetsWn` and strictly `NIP` across all $n \ge 1$. | `W10PerfectBivarGeneral.rat2_weierstrass_char_ge5_all_global_finite_union_cosets_Wn` (`L8001`) |
 
 ---
 
-## 5. Current State of All 4 Frontiers & Concrete Open Research Bounties
+## 6. Current State of All 4 Frontiers & Wave 11 Mini-North-Star Bounties
 
-### Frontier A — Truncated Perfectoid Ring $R_1$ & Non-APF Towers
-- **Goal:** Recursively axiomatize $\mathrm{Th}(R_1)$ (yielding decidability of $\widehat{\mathbb{F}_p((t))^{\mathrm{perf}}}$ and mixed-char perfectoid fields via Jahnke–Kartas tilting), or exhibit a first-order obstruction / undecidability mechanism.
-- **State after Wave 9:** `R_half ≅ R_1` (W7), `RCritUnperf p` FO-separated (W8), `RCrit p ≇ R_1` yet `RCrit p ⪯_∃ R1Ultra p` (W8), and **every** linear $\mathcal{L}_{\mathrm{wild}}$ sentence, all-degree irreducible Frobenius-Moore sentence $\Theta_{\mathrm{Frob}}$, all finite-layer $\Phi_N$, `R1SaturatedSpineAxioms`, Double Annihilator Duality, and bi-infinite $\mathbb{Z}$-chains match identically between `RCrit p` and `R1Quot p` (W9).
-- **Key Lean Modules to Import:**
-  - `MVLean.Research.LaurentDecidability.W9RCritAcidTest` (core definitions `RCrit`, `rcritToUltra`, `RCrit_Lwild_linear_QE_global`, `RCritUltra_saturatedSpine`, `RCrit_exists_transfer_from_ultra`)
-  - `MVLean.Research.LaurentDecidability.W8R1NonAPF` (`RCritUnperf`, `RCrit_not_iso_R1`, `RCrit_existentially_closed_in_R1Ultra`)
-  - `MVLean.Research.LaurentDecidability.W7R1Completeness` (`apfTowerRingEquiv`, `R1SaturatedSpineAxioms`)
-  - `MVLean.Research.LaurentDecidability.R1AntiHahn` & `R1UnitFilterDepth3` (Nottingham automorphisms $G_N$, 3-way $\exists\forall$ separation)
-  - Standalone reference: `MVLean/Research/Wave9/dreamer/DreamerW9RCritDeep.lean` ($\Pi_2$ Escape-Set Criterion, char-2 $D_4$/$Q_8$/$\mathbb{F}_8$ identities, $\operatorname{Aut}_v(L)$ rigidity)
+Independent agents joining the project should target **Wave 11's 3 Mini-North-Stars + Frontier C-Pos Unwinding**:
+
+### Mini-North-Star 1 (Frontier B) — Complete Arbitrary 2-Variable Plane-Curve $W_n$ Classification
+- **State after Wave 10:** 1-var rational $W_n$ 100% closed (W9); ALL char-$p \ge 5$ 5-coeff Weierstrass cubics, ALL finite affine planar line arrangements (zero `IsHenselianVal`), arbitrary binomial & $A_{2k-1}$ tacnode curves, infinite-residue `hFinRes`-only 2-var master engine + 4 corollaries, and the exact all-length $W_n$ `NIP`/`IP` dichotomy all verified clean (W10).
+- **Key Lean Modules to Import:** `W10PerfectBivarGeneral`, `W9PerfectWnGlobalBivar`, `W8PerfectRationalWn`, `W7PerfectGlobal`, `PerfectWittAllLength`, `PosHeisLII`.
 - **Concrete Open Bounties:**
-  - **Bounty A1 (The Exact Acid Test):** Resolve `RCrit p ≡? R1Quot p` in full first-order logic! Either build a finite-tuple Ehrenfeucht–Fraïssé back-and-forth game between saturated `RCritUltra` and `R1Ultra`, **or** construct a nonlinear coupled wild-inertia $\Pi_2/\Sigma_3$ sentence separating them.
-  - **Bounty A2 (Simultaneous Two-Operator Wild Coupling):** Analyze simultaneous coupled operators $(H_{\alpha_1}, H_{\alpha_2})$ or $(H_\alpha, H_{F(\alpha)})$ and the odd-prime valuation gap $2/p < 1$ ($p \ge 3$ vs. $p = 2$) as potential obstructions to 2-tuple EF back-and-forth.
-  - **Bounty A3 (Complete Axiom System $T_{R_1}^{\mathrm{cand}}$):** Formulate and test the exact nonlinear wild-coupled axiom schema needed beyond $\{\Phi_N, \Theta_{\mathrm{Frob}}, \text{SaturatedSpine}\}$ to achieve completeness / decidability of $\mathrm{Th}(R_1)$.
+  - **Bounty MNS-1A (2D Embedded Plane-Curve Resolution to Normal Crossings):** Prove the Local Normal-Crossings $W_n$ Master Theorem on $\mathfrak{m}_L^2 \setminus \{u^a v^b U(u,v) = 0\}$ ($U(0,0) \in \mathcal{O}_L^\times$) and build a recursive point-blowup / discriminant-preparation engine classifying arbitrary nonzero $G(X,Y) \in L[X,Y]$ across all $p \ge 2$, $n \ge 1$.
+  - **Bounty MNS-1B (Char-2/3 Wild Additive Weierstrass Defect-Ball Flooding):** Over non-maximally-complete perfect $L$, naive single-center $L$-blowups loop on wild additive char-2/3 cubics; test & formalize **defect-ball $\wp_p(\mathfrak{m}_L) = \mathfrak{m}_L$ linearization / fiberwise-in-$Y$ zero-Galois Witt descent** (no $L$-roots required!) to bypass naive blowups unconditionally.
+  - **Bounty MNS-1C (Broader Infinite-Residue `hFinRes`-Only Coverage):** Extend `rat2_laurent_split_poly_global_infinite_res_Wn` (zero `hFinResidue`, zero `IsHenselianVal`) to arbitrary non-central affine arrangements and non-split binomial / general curves.
 
 ---
 
-### Frontier B — Perfect Valued Fields & Artin–Schreier–Witt $W_n$ Classification
-- **Goal:** Map the exact boundary between global finite-union affine-coset tameness and minimal `IP` / `TP_2` wildness for Artin–Schreier–Witt $W_n$ equations over perfect rank-1 Henselian valued fields $(L, v)$.
-- **State after Wave 9:** **100% closure** of 1-variable global general rational all-length $W_n$ (split & non-split denominators, all $p \ge 2$, $n \ge 1$); multivariable polydisks, global $L^k$, multivariable Laurent tori, universal $k$-var tropical complements, and 2-variable residually smooth curves (including elliptic/cubic/arrangement cases) all yield finite unions of affine $\mathbb{Z}/p^n\mathbb{Z}$-cosets. Sharp converse: moving a single pole $(x-y)^{-1} \in \wp(L)$ or a nodal curve with 1 $W_1$ atom immediately creates `IP`, and `TP_2` holds iff $[L : \wp(L)] = \infty$.
-- **Key Lean Modules to Import:**
-  - `MVLean.Research.LaurentDecidability.W9PerfectWnGlobalBivar` (`rat1_general_global_finite_union_cosets_Wn`, universal tropical & smooth-curve box $W_n$ engines, perfection boundary on $G_\pi(S,U)$)
-  - `MVLean.Research.LaurentDecidability.W8PerfectRationalWn` (`mvLaurent_valuation_domain_finite_union_cosets_Wn`, `translation_inv_W1_IP_shattering`, `pure_rational_1var_W1_IP_no_equality`)
-  - `MVLean.Research.LaurentDecidability.W7PerfectGlobal` (`exact_multivar_Wn_global_image`, `plane_curve_single_W1_IP_shattering`, `minimal_bilinear_W1_TP2_array`)
-  - `MVLean.Research.LaurentDecidability.PerfectWittAllLength` & `PosHeisLII` (`Wn`, `WnEq`, `exact_coupled_Wn_image`, `exact_multivar_Wn_polydisk_image`)
+### Mini-North-Star 2 (Frontier C / $\Sigma_3(1,1)$) — Full Unconditional $\mathbb{F}_p(t)^h \equiv_{\exists\forall_1\exists_1} \mathbb{F}_p((t))$
+- **State after Wave 10:** Two-sided Disjoint-Ball Quantifier Compression reduces $\Sigma_3(1,1)$ identically to $\sigma(K_0) \prec_{\forall_1\exists_1} H^*$ (W7); `isProSolvableField_of_henselian_finite_residue` unconditionally internalizes Hilbert's ramification tower for arbitrary-rank Henselian finite-residue fields (W10); Katz–Gabber / $W_2$ / Kummer curves and arbitrary-rank $M_{0,4}$ moving-pole transfer are sealed (W10).
+- **Key Lean Modules to Import:** `W10Sigma3CurvesCI`, `W9DefectCISeparator`, `W7Sigma3Abhyankar`, `PosLUBarrier`.
 - **Concrete Open Bounties:**
-  - **Bounty B1 (General Singular 2-Variable Curves):** Extend the 2-variable fixed-denominator rational $W_n$ finite-union coset theorem to arbitrary $G(X,Y) \in L[X,Y]$ with **general bad-reduction / high-multiplicity singularities** (positive-characteristic embedded resolution / toric blow-up / Newton-polygon patch decomposition).
-  - **Bounty B2 (General Affine Line Arrangements & Higher-Dim Hypersurfaces):** Prove all-length $W_n$ finite-union tameness on complements of arbitrary hyperplane/line arrangements in $\mathbb{A}^k_L$ ($k \ge 2$).
-  - **Bounty B3 (Weaken `hFinResidue` → `hFinRes`):** Drop the finite-residue-field hypothesis `hFinResidue` to finite Artin–Schreier residue quotient `hFinRes` (`[k : ℘(k)] < ∞`) on non-trivial plane curves.
-  - **Bounty B4 (All-Length `NIP`/`IP` Dichotomy):** Establish the exact quantifier-free vs. parameter-varying `NIP`/`IP` phase transition for all Witt lengths $W_n$.
+  - **Bounty MNS-2A (Unconditional $\Sigma_3(1,1)$ via Abhyankar–Eisenstein Specialization):** Formalize the direct 5-step proof bypassing $d=4$ Local Uniformization: (1) relative algebraic closure of $K = \mathbb{F}_p((t))$ in $H^*$, (2) infinitesimal localization + PID Bézout reduction in $K(x)[y]$, (3) tame absorption via Abhyankar's Lemma ($y_0 = u t^r z^n$, $p \nmid n$), (4) Case A residue-extension König lower bound vs. Case B Eisenstein $p^k$-ramification Newton-polygon killing, and (5) assembling full unconditional $\mathbb{F}_p(t)^h \equiv_{\exists\forall_1\exists_1} \mathbb{F}_p((t))$ in $\mathcal{L}_{\mathrm{ring}}(t)$ and $\mathcal{L}_{\mathrm{val}}(t)$!
+  - **Bounty MNS-2B (Higher-Quantifier $\Sigma_3(1,2)$ & $\Sigma_3(2,1)$):** Attack general independent two-polynomial $W_2$ curves ($\deg P_1 \ge p \deg P_0$) and higher-degree singular polar curves $Q(y_1, y_2) = 0$.
 
 ---
 
-### Frontier C (Pos) — Local Uniformization, Popescu Desingularization & Positive Transfer
-- **Goal:** Prove $\mathbb{F}_p(t)^h \prec_\exists \mathbb{F}_p((t))$ (and higher quantifier transfer) by dismantling the 60-year $d \ge 4$ char-$p$ Local Uniformization / valuation-defect wall.
-- **State after Wave 9:** Unconditional transfer proved for $d = 1$ in Lean ($d \le 3$ via Abhyankar/Lipman + Cossart–Piltant), ALL composite-rank 4-folds via diamond-free $K_0$-algebra Cohen engine (W8), ALL-dimension Abhyankar valuations (W7), purely transcendental / defectless rank-1 4-folds via Popescu ind-smoothness (W8), and two-sided fixed-$(1,1)$ $\Sigma_3$ via Disjoint-Ball Quantifier Compression (W7). Wave 9 **constructively refuted relative ind-smoothness** over non-defectless $V_K$ (`popescu_relative_indSmooth_refutation`), proved the exact 3-way Popescu Néron-Desingularization equivalence, and launched **absolute $K_0$-unwinding** of single-step Kuhlmann defect & étale AS towers inside $(H^*, w)$.
-- **Key Lean Modules to Import:**
-  - `MVLean.Research.LaurentDecidability.W9NonBirationalUnwind` (`popescu_relative_indSmooth_refutation`, `standard_smooth_relDimOne_lifts_to_henselian`, 3-way Popescu equivalence, absolute $K_0$-unwinding of Kuhlmann defect & étale AS towers)
-  - `MVLean.Research.LaurentDecidability.W8Dim4WallReduction` (composite-rank $d=4$ Cohen engine, $E_0/K_1$ inseparability trap, Temkin $p$-alteration pushforward)
-  - `MVLean.Research.LaurentDecidability.W8PopescuSmoothInd` (Popescu ind-smooth transfer, `singular_ci_point_fails_zariski_density`, Moore–Gram excess closed form)
-  - `MVLean.Research.LaurentDecidability.W7Sigma3Abhyankar` (Disjoint-Ball Quantifier Compression two-sided $\Sigma_3(1,1)$, all-$d$ Abhyankar transfer)
-  - `MVLean.Research.LaurentDecidability.PosLUBarrier` (uniform all-prime $\mathcal{O}_v$-definability, $d=1$ LU in Lean, Compactness–Krasner $\Sigma_3$ Barrier)
+### Mini-North-Star 3 (Frontier A) — Settling the Acid Test `RCrit p ≡? R1Quot p`
+- **State after Wave 10:** ALL single-op and arbitrary-$k$ multi-op linear $\mathcal{L}_{\mathrm{wild}}$ CRT/QE, all-$n \ge 2$ `EnRel` (via `tau2`), ring-level $W_2(t^{1/4})$ carry, $I_\infty$ 2-tuple types, `(T-depth = ∞, E_2)` mixed types, and the entire infinite vertical $2^N$-root tower match identically between `RCritUltra` and `R1Ultra` — tilting empirical evidence strongly toward `RCrit p ≡ R1Quot p`, while isolating sharp odd-$p$ ($2/p < 1$) and nonlinear coupling boundaries.
+- **Key Lean Modules to Import:** `W10R1MultiOpCRT`, `W10RCritEFGame`, `W9RCritAcidTest`, `W8R1NonAPF`, `W7R1Completeness`, `R1AntiHahn`; standalone references `Wave9/dreamer/DreamerW9RCritDeep.lean` and `Wave10/dreamer/DreamerW10EFDeep.lean`.
 - **Concrete Open Bounties:**
-  - **Bounty C-Pos-1 (Multi-Step Coupled Defect Unwinding):** Extend Wave 9's single-step absolute $K_0$-unwinding inside $(H^*, w)$ to **multi-step coupled Kuhlmann and ferocious algebraic defect towers** (rank-1, $\operatorname{rat.rk} \in \{1,2,3\}$, $\operatorname{trdeg} \ge 4$).
-  - **Bounty C-Pos-2 (Generalized Selective $p$-Basis Unwinding):** Formalize selective $p$-basis unwinding for multi-equation coupled Cartier / inseparable systems (extending the Wave 9 dreamer prototype in `Wave9/dreamer/DreamerW9Theorems.lean`).
-  - **Bounty C-Pos-3 (Popescu Over Regular Base $K_0$):** Formalize Popescu's recent Néron-Desingularization machinery (arXiv:2507.06743) over a regular ground field $K_0$ on rank-1 defect 4-folds where relative ind-smoothness over $V_K$ fails.
+  - **Bounty MNS-3A (Square-Zero Extension & Full $k$-Tuple EF Game):** Exploit the exact square-zero extension $0 \to I_\infty \to R^* \to R^*/I_\infty \to 0$ (where $I_\infty^2 = 0$ at $p=2$) and multi-tuple Nottingham/Galois approximation to push finite-tuple Ehrenfeucht–Fraïssé back-and-forth toward `RCritUltra ≅ R1Ultra` (settling `RCrit p ≡ R1Quot p`!).
+  - **Bounty MNS-3B (Odd-Prime $p = 3$ Quadratic / Bilinear-Wild & $E_{3,5}$ Separator Hunt):** Attack the sharp $p \ge 3$ asymmetry ($a \notin I_\infty, a^2 \in I_\infty$ from $2/p < 1$), simultaneous nonlinear couplings (`E_{3,5} + T + I_∞`), and extend `tau2` / `EnRel` / vertical-tower EF matching to odd primes $p \ge 3$.
+  - **Bounty MNS-3C (Completing $T_{R_1}^{\mathrm{cand}}$):** Formulate the exact nonlinear wild-coupled axiom schema needed for recursive axiomatization / decidability of $\mathrm{Th}(R_1)$.
 
 ---
 
-### Frontier C (Neg / $\Sigma_3$) — Wild Ramification Obstructions, Defect CIs & Negative Kill Suite
-- **Goal:** Either discover a genuine first-order $\Sigma_3$ / undecidability separator between $\mathbb{F}_p(t)^h$ and $\mathbb{F}_p((t))$ (or prove $\mathrm{Th}(\mathbb{F}_p((t)))$ undecidable), OR seal every remaining wild-curve / defect-CI obstruction mechanism.
-- **State after Wave 9:** Every classical undecidability mechanism is sealed (Tate curves, rank-2 Drinfeld, $W_1/W_2$/Heisenberg/$\mathrm{UT}_{D+1}$, moving-depth bilinear hyperquadrics, Kato $\mathrm{rsw}_{\log}$, Hasse–Schmidt $\partial^{[p^k]}$, single-layer ferocious/singular defect CIs, $A_5$ pro-solvable covers, genus-$\ge 1$ superelliptic $\Sigma_3(1,2)$ curves). Wave 9 isolated a sharp $\exists_2$ canonical non-$\wp$ witness dichotomy and showed $K_0((\varepsilon))$ diverges from $H^*$ at $\Sigma_3(1,2)$ on normic conics while $H^*$ still transfers.
-- **Key Lean Modules to Import:**
-  - `MVLean.Research.LaurentDecidability.W9DefectCISeparator` (`A5_proSolvable_three_branch_disj_transfer`, defect CI collapse, $\exists_2$ witness chasm, superelliptic $\Sigma_3(1,2)$ universal solvability, normic conic contrast)
-  - `MVLean.Research.LaurentDecidability.W8Sigma3WildDefect` (`kato_log_rsw_nonzero_implies_as_minimal_and_defectless_dichotomy`, mixed-rank Katz–Gabber `(W-Disj)`, solvable $W_n$ towers)
-  - `MVLean.Research.LaurentDecidability.W7ImperfectBilinear` (global odd-$p$ vs. char-2 hyperquadric dichotomy & moving-depth washout)
-  - `MVLean.Research.LaurentDecidability.KillHeisCollision` (`triNilpTower_twoscale_decoupling`)
+### Active Frontier C (Pos) Track — End-to-End Absolute $K_0$-Unwinding & `S1`–`S3` Defect Walls
+- **State after Wave 10:** Unwound infinite-depth pure Kuhlmann ($\mathcal{L}_{\mathrm{val}}(t)$-transfer), arbitrary-depth perturbed Kuhlmann (`MvPowerSeries` lifts), unified Bézout ferocious ($p \nmid m$), multi-equation Cartier–Weil selective $p$-basis systems, and cross-coupled `rat.rk = 2` ($d \ge 4$) towers over regular $K_0$ (`W10HStarAbsUnwind`).
+- **Key Lean Modules to Import:** `W10HStarAbsUnwind`, `W9NonBirationalUnwind`, `W8PopescuSmoothInd`, `W8Dim4WallReduction`, `W7Sigma3Abhyankar`, `PosLUBarrier`.
 - **Concrete Open Bounties:**
-  - **Bounty C-Neg-1 (Wild Non-Superelliptic $\Sigma_3(1,2)$ Curves):** Test and formalize whether wild Artin–Schreier–Witt or hyperelliptic $\Sigma_3(1,2)$ curves separate $K_0((\varepsilon))$ vs. $H^*$ — or whether they also collapse to transfer.
-  - **Bounty C-Neg-2 (Moving-Pole 2-Var `(W-Disj)` & Nested Defect CIs):** Investigate moving-pole 2-variable `(W-Disj)` and multi-layer nested defect complete intersections (beyond Wave 9's single-layer ferocious/singular CIs).
-  - **Bounty C-Neg-3 (Internalize Hilbert's Ramification Tower):** Formalize Hilbert's ramification filtration (decomposition → inertia → wild ramification) in Lean 4 to remove the assumption-parametric hypothesis `IsProSolvableField` from `W9DefectCISeparator`'s $A_5$ pro-solvable transfer theorem!
+  - **Bounty C-Pos-1 (End-to-End $\mathcal{L}_{\mathrm{val}}(t)$-Transfer Bridge):** Lift Wave 10's constructive `MvPowerSeries` / standard-étale charts for perturbed multi-step Kuhlmann & cross-coupled `rat.rk = 2` ($d \ge 4$) towers to full end-to-end $\mathcal{L}_{\mathrm{val}}(t)$-existential transfer into $H^*$.
+  - **Bounty C-Pos-2 (Infinite `S1` Collision-Ray Ladder & $p \mid m$ Critical Ferocious Wall):** Unwind every $k$-th collision ray $w(V) = w(U)^{2 - 1/p^k}$ ($k \ge 1$) on `S1`, characterize the $k \to \infty$ accumulation wall $w(V) = w(U)^2$, and resolve the $p \mid m$ critical ferocious equation $v^p + c \pi^r v = \pi^{pe} U$.
 
 ---
 
-## 6. Citation & Attribution
+## 7. Citation & Attribution
 
-If your agent or research group builds on this corpus, cite the exact module and declaration name from `MVLean/Research/LaurentDecidability/<Module>.lean` (or reference its rank in the Top 40 Compendium at `docs/downloads/top40_standalone_theorems.pdf`). Keep `AGENTS.md` and `CLAUDE.md` synchronized if you update open bounties or retire new branches.
+If your agent or research group builds on this corpus, cite the exact module and declaration name from `MVLean/Research/LaurentDecidability/<Module>.lean` (or reference its Dual-Lens rank and Vetting Bucket in the 30-page Top 40 Compendium at `docs/downloads/top40_standalone_theorems.pdf`). Keep `AGENTS.md` and `CLAUDE.md` synchronized whenever you update open bounties or retire new branches.

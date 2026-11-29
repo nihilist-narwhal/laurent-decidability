@@ -79,7 +79,7 @@
       <div class="hero-copy">
         <div class="hero-eyebrow">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span id="hero-waves-badge">Lean 4.36.0 + Mathlib4 · Waves 1–9 Verified Corpus</span>
+          <span id="hero-waves-badge">Lean 4.36.0 + Mathlib4 · Waves 1–10 Verified Corpus</span>
         </div>
         <h1 class="hero-title">Decidability of Characteristic-<em>p</em> Laurent Series Fields</h1>
         <p class="hero-lead">
@@ -151,7 +151,7 @@
           <span class="section-kicker">Strategic Architecture</span>
           <h2 class="section-title">Three North Star Open Problems</h2>
         </div>
-        <p class="section-desc">Live epistemic map of what has been proved unconditionally in Lean, where each classical wall now stands, and the active levers for Wave 10.</p>
+        <p class="section-desc" id="obs-north-stars-desc">Live epistemic map of what has been proved unconditionally in Lean, where each classical wall now stands, and the active next-wave levers.</p>
       </div>
       <div class="north-star-grid" id="north-star-grid"></div>
 
@@ -169,7 +169,7 @@
           <span class="section-kicker">Corpus Evolution</span>
           <h2 class="section-title">Wave Progression Timeline</h2>
         </div>
-        <p class="section-desc">From foundational Artin–Schreier obstructions in Wave 1 to global 2-variable all-length $W_n$ curves and non-birational unwinding.</p>
+        <p class="section-desc" id="obs-timeline-desc">From foundational Artin–Schreier obstructions in Wave 1 through all verified corpus milestones.</p>
       </div>
       <div class="timeline-card">
         <div class="timeline-chart-wrap" id="timeline-chart-wrap"></div>
@@ -186,7 +186,7 @@
         </div>
         <div class="leaderboard-header-controls">
           <div class="export-btn-group" role="group" aria-label="Download Top 40 Standalone Ranked Theorems">
-            <a class="export-btn export-btn--pdf" href="downloads/top40_standalone_theorems.pdf" download="top40_standalone_theorems.pdf" title="Download 25-page typeset PDF compendium of all Top 40 ranked theorems">
+            <a class="export-btn export-btn--pdf" href="downloads/top40_standalone_theorems.pdf" download="top40_standalone_theorems.pdf" title="Download typeset PDF compendium of all Top 40 ranked theorems">
               <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                 <path d="M10 3v9m0 0l-3.5-3.5M10 12l3.5-3.5M4 14.5v1.5a1 1 0 001 1h10a1 1 0 001-1v-1.5" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
@@ -199,19 +199,28 @@
               <span>Download <code>.tex</code></span>
             </a>
           </div>
+          <div class="mode-switch-group lens-switch-group" role="group" aria-label="Leaderboard ranking lens">
+            <span class="mode-switch-label">Lens:</span>
+            <button class="seg-btn active" id="lb-lens-external" type="button" aria-pressed="true">Lens A · External Publishability</button>
+            <button class="seg-btn" id="lb-lens-campaign" type="button" aria-pressed="false">Lens B · North-Star Leverage</button>
+          </div>
           <div class="mode-switch-group" role="group" aria-label="Global reading mode">
             <span class="mode-switch-label">Reading mode:</span>
-            <button class="seg-btn active" id="global-mode-math" type="button">Technical Math</button>
-            <button class="seg-btn" id="global-mode-plain" type="button">Plain English</button>
+            <button class="seg-btn active" id="global-mode-math" type="button" aria-pressed="true">Technical Math</button>
+            <button class="seg-btn" id="global-mode-plain" type="button" aria-pressed="false">Plain English</button>
           </div>
         </div>
       </div>
 
+      <!-- Epistemic Calibration & 3-Bucket Publication / Domain-Vetting Guide -->
+      <div class="vetting-guide-banner" id="vetting-guide-banner" aria-label="Epistemic Calibration and Domain-Vetting Guide"></div>
+
       <!-- Tier Summary & Rubric Bar -->
       <div class="leaderboard-meta-grid">
         <div class="tier-summary-strip" id="tier-summary-strip"></div>
-        <div class="rubric-legend-card">
-          <div class="rubric-legend-title">100-Point Independent Mathematical Importance Rubric</div>
+        <div class="rubric-legend-card" id="rubric-legend-card">
+          <div class="rubric-legend-title" id="rubric-legend-title">100-Point Independent Mathematical Importance Rubric</div>
+          <div class="rubric-legend-desc" id="rubric-legend-desc" hidden></div>
           <div class="rubric-axes-pills">
             <span class="rubric-pill"><i class="axis-dot axis-pub"></i>Publishability <b>/25</b></span>
             <span class="rubric-pill"><i class="axis-dot axis-unc"></i>Unconditionality <b>/20</b></span>
@@ -229,7 +238,7 @@
             <svg class="icon-svg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
               <circle cx="9" cy="9" r="6" /><path d="M13.6 13.6L17.5 17.5" stroke-linecap="round" />
             </svg>
-            <input type="search" id="lb-search" placeholder="Filter Top 40 by theorem, concept, Lean name, or statement…" autocomplete="off" />
+            <input type="search" id="lb-search" placeholder="Filter Top 40 by theorem, concept, Lean name, vetting note, or statement…" autocomplete="off" />
           </div>
 
           <select class="select-ctrl" id="lb-tier" aria-label="Filter by Tier">
@@ -237,6 +246,13 @@
             <option value="S">Tier S — Landmark Publishable (85–100)</option>
             <option value="A">Tier A — Major Standalone (72–84)</option>
             <option value="B">Tier B — Sharp Technical / Boundary (60–71)</option>
+          </select>
+
+          <select class="select-ctrl" id="lb-vetting" aria-label="Filter by Vetting Bucket">
+            <option value="ALL">All Vetting Buckets</option>
+            <option value="1">Bucket 1 · Ready to Lead</option>
+            <option value="2">Bucket 2 · Vet: Perfectoid / Tilting</option>
+            <option value="3">Bucket 3 · Vet: AG / Ramification</option>
           </select>
 
           <select class="select-ctrl" id="lb-frontier" aria-label="Filter by Frontier">
@@ -393,7 +409,7 @@
           <span class="section-kicker">Epistemic Boundary Map</span>
           <h2 class="section-title">Exact Narrowed Walls vs. Retired Branches Graveyard</h2>
         </div>
-        <p class="section-desc">Every open obstruction isolated after nine waves of formalization, paired with the complete archive of settled, collapsed, or refuted approaches so no future effort repeats dead ends.</p>
+        <p class="section-desc" id="walls-section-desc">Every open obstruction isolated across the verified formalization corpus, paired with the complete archive of settled, collapsed, or refuted approaches so no future effort repeats dead ends.</p>
       </div>
 
       <div class="walls-block">
