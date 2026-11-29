@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T21:33:39Z",
+  "generated_at": "2026-11-29T22:02:06Z",
   "north_stars": [
     {
       "id": "th-fp-laurent",
@@ -683,7 +683,7 @@
       "lean_module": "W10PerfectBivarGeneral",
       "lean_decl": "rat2_weierstrass_char_ge5_all_global_finite_union_cosets_Wn",
       "lean_line": 8001,
-      "why_retired": "All four sweeping 2-variable families are unconditionally IsFiniteUnionAffineCosetsWn and hence strictly NIP across every Witt length n ≥ 1."
+      "why_retired": "All four sweeping 2-variable families are unconditionally IsFiniteUnionAffineCosetsWn and hence NIP (in fact stable under additive translates) across every Witt length n ≥ 1."
     }
   ]
 }

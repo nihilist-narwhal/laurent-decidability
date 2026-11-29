@@ -72,8 +72,14 @@
   --bucket-3-bg: rgba(251, 191, 36, 0.12);
   --bucket-3-border: rgba(251, 191, 36, 0.4);
 
+  /* Lens C (Formalization / Mathlib Milestone) Colors */
+  --lens-form: #c084fc;
+  --lens-form-bg: rgba(192, 132, 252, 0.14);
+  --lens-form-border: rgba(192, 132, 252, 0.42);
+
   /* Rubric Axis Colors */
   --axis-pub: #f5c25b;
+  --axis-ori: #38bdf8;
   --axis-unc: #34d399;
   --axis-sur: #fb7185;
   --axis-dep: #818cf8;
@@ -154,7 +160,12 @@
   --bucket-3-bg: rgba(180, 83, 9, 0.09);
   --bucket-3-border: rgba(180, 83, 9, 0.32);
 
+  --lens-form: #7e22ce;
+  --lens-form-bg: rgba(126, 34, 206, 0.09);
+  --lens-form-border: rgba(126, 34, 206, 0.32);
+
   --axis-pub: #b45309;
+  --axis-ori: #0369a1;
   --axis-unc: #059669;
   --axis-sur: #be123c;
   --axis-dep: #4f46e5;
@@ -703,6 +714,12 @@ body {
   color: var(--accent);
   background: var(--accent-soft);
   border-color: color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.badge--lens-formalization {
+  color: var(--lens-form);
+  background: var(--lens-form-bg);
+  border-color: var(--lens-form-border);
 }
 
 /* ==================== TAB 1: Observatory ==================== */
@@ -1361,6 +1378,7 @@ body {
   display: inline-block;
 }
 .axis-pub { background: var(--axis-pub); }
+.axis-ori { background: var(--axis-ori); }
 .axis-unc { background: var(--axis-unc); }
 .axis-sur { background: var(--axis-sur); }
 .axis-dep { background: var(--axis-dep); }
@@ -1627,6 +1645,15 @@ body {
   color: var(--f-a);
 }
 
+.rank-card--lens-formalization .score-pill {
+  border-color: var(--lens-form-border);
+  background: var(--lens-form-bg);
+}
+
+.rank-card--lens-formalization .score-pill-val {
+  color: var(--lens-form);
+}
+
 .campaign-rationale-box {
   margin: 0 0 12px;
   padding: 10px 14px;
@@ -1640,6 +1667,25 @@ body {
   align-items: baseline;
   gap: 10px;
   flex-wrap: wrap;
+}
+
+.form-rationale-box {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--lens-form-bg);
+  border: 1px solid var(--lens-form-border);
+  border-left: 3px solid var(--lens-form);
+  font-size: 0.85rem;
+  color: var(--text);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.form-rationale-box .callout-chip {
+  color: var(--lens-form);
 }
 
 .callout-chip {
@@ -1759,6 +1805,7 @@ body {
 }
 
 .rubric-fill--pub { background: var(--axis-pub); }
+.rubric-fill--ori { background: var(--axis-ori); }
 .rubric-fill--unc { background: var(--axis-unc); }
 .rubric-fill--sur { background: var(--axis-sur); }
 .rubric-fill--dep { background: var(--axis-dep); }

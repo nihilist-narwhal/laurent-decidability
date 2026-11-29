@@ -23,7 +23,7 @@ It is engineered so **any AI coding agent or mathematician** can immediately pic
 ```text
 .
 ├── AGENTS.md / CLAUDE.md                 # This agent playbook (always start here)
-├── README.md                             # Project overview, badges, Dual-Lens Explorer & 30p PDF links
+├── README.md                             # Project overview, badges, 3-Lens Explorer & 32p PDF links
 ├── lean-toolchain                        # leanprover/lean4:v4.36.0
 ├── lakefile.toml / lake-manifest.json    # Pinned Mathlib4 v4.36.0; strict autoImplicit=false
 ├── MVLean.lean                           # Root import: 6 transitive deps + all 38 Waves 1–10 prod modules
@@ -38,13 +38,13 @@ It is engineered so **any AI coding agent or mathematician** can immediately pic
 │       ├── Wave6/ ... Wave10/            # Per-wave REPORT.md, AUDIT.md, SUMMARY.md, LAB_NOTEBOOK.md,
 │       │                                 # 109 Python probes, and 5 verified dreamer .lean files
 │       ├── laurent_decidability_*.{typ,pdf} # Synthesis reports (note, v2, v3, v4)
-│       └── Explorer/                     # Dual-Lens Interactive Research Observatory + scripts + data + downloads
-└── docs/                                 # GitHub Pages mirror of Explorer (static site + 30p PDF/TeX)
+│       └── Explorer/                     # V2 3-Lens Interactive Research Observatory + scripts + data + downloads
+└── docs/                                 # GitHub Pages mirror of Explorer (static site + 32p PDF/TeX)
 ```
 
 **Fast programmatic lookups (read these JSON files instead of grepping 180k+ lines of Lean):**
 - `MVLean/Research/Explorer/data/problem_state.json` — Structured North Stars, all 4 Frontiers, Wave 1–10 timeline, and all 21 retired branches with Lean line numbers.
-- `MVLean/Research/Explorer/data/rankings.json` — Curated Dual-Lens Top 40 standalone theorems (`rank` = Lens A External Publishability, `campaign_rank` = Lens B North-Star Leverage, `vetting_bucket` ∈ `{1, 2, 3}`, `vetting_note`, `literature_calibration`, LaTeX statements, Lean excerpts, and honest scope boundaries).
+- `MVLean/Research/Explorer/data/rankings.json` — Curated V2 3-Lens Top 40 standalone theorems (`rank` = Lens A External Publishability, `campaign_rank` = Lens B North-Star Leverage, `form_rank` = Lens C Formalization Milestone, `vetting_bucket` ∈ `{1, 2, 3}`, `vetting_note`, `literature_calibration`, LaTeX statements, Lean excerpts, and honest scope boundaries).
 - `MVLean/Research/Explorer/data/corpus.json` — Complete index of all 43 Lean modules and all 3,088 public declarations (names, kinds, module IDs, line numbers, signatures, docstrings).
 
 ---
@@ -73,7 +73,7 @@ python3 scripts/verify_module.py --single-pass MVLean/Research/LaurentDecidabili
 # 4. Run computational Python probes with warnings treated as fatal errors
 python3 -W error MVLean/Research/Wave10/rcrit_ef_game/probe_w10_ef_and_leads.py
 
-# 5. Rebuild Explorer datasets & 30-page Dual-Lens Top 40 PDF/LaTeX compendium
+# 5. Rebuild Explorer datasets & 32-page V2 3-Lens Top 40 PDF/LaTeX compendium
 python3 -W error MVLean/Research/Explorer/scripts/build_corpus.py
 python3 -W error MVLean/Research/Explorer/scripts/export_top40.py
 ```
@@ -99,11 +99,12 @@ In every module docstring, report, or PR, explicitly separate each claim into it
 3. **Paper-Level Mathematical Proof:** Rigorous mathematical argument in a `REPORT.md` or `.typ`/`.pdf` note that is not yet formalized in Lean.
 4. **Computational Python Probe:** Finite-prime / truncated-series / finite-model exploration script (`python3 -W error`). Use probes to falsify conjectures rapidly and discover sharp invariants — **never claim a probe proves a general mathematical theorem**.
 
-### 3.4 Dual-Lens Leaderboard & 3-Bucket Publication / Domain-Vetting Guide
+### 3.4 V2 3-Lens Leaderboard & 3-Bucket Publication / Domain-Vetting Guide
 
-The Explorer (`docs/` / `MVLean/Research/Explorer/`) and 30-page compendium evaluate the Top 40 theorems along two distinct axes plus a 3-bucket vetting classification:
-- **Lens A · External Mathematical Publishability** (`13 S / 19 A / 8 B`): De-splintered, literature-calibrated standalone importance with uniform forensic `unconditionality` deductions.
-- **Lens B · North-Star Campaign Leverage** (`22 S / 15 A / 3 B`): Internal strategic leverage toward solving NS-1, NS-2, and NS-3 (prioritizing structural bridges, acid-test eliminations, and exact walls).
+The Explorer (`docs/` / `MVLean/Research/Explorer/`) and 32-page compendium (see `MVLean/Research/Explorer/REORDER_V2_SPEC.md`) evaluate the Top 40 theorems along **three distinct lenses** plus a 3-bucket vetting classification:
+- **Lens A · External Mathematical Publishability** (`12 S / 17 A / 11 B`): Reformed 5-axis 100-point rubric (**Publishability /25 · Originality /20 · Surprise & Sharpness /20 · Unconditionality /20 · Proof Depth /15**; zero internal campaign boost so classical formalizations never crowd out original mathematics). Top 6: `A#1` Global 1-Var Rational $W_n$ (95, B1), `A#2` Carry-Free Coupled/Laurent $W_n$ (93, B1), `A#3` Infinite-Residue 2-Var $W_n$ (92, B1), `A#4` Disjoint-Ball $\Sigma_3(1,1)$ Compression (91, B1), `A#5` All-Prime Multi-Op Linear $\mathcal{L}_{\mathrm{wild}}$ QE/CRT (91, B2), `A#6` Char $p \ge 5$ Weierstrass & Singular/Binomial Curves (90, B1).
+- **Lens B · North-Star Campaign Leverage** (`22 S / 15 A / 3 B`): Internal strategic leverage toward solving NS-1, NS-2, and NS-3 (`B#1` Disjoint-Ball $\Sigma_3(1,1)$ Compression, `B#2` Hahn-Series Obstruction to Relative Ind-Smoothness, `B#3` Multi-Op Linear QE/CRT, `B#4` 3-Way Popescu Equivalence, `B#5` Arbitrary-Rank Hilbert Tower).
+- **Lens C · Formalization / Mathlib Milestone** (`14 S / 21 A / 5 B`): Lean 4 / Mathlib4 formalization engineering weight, reusability, and full generality independent of classical vs. novel status (`C#1` Arbitrary-Rank Henselian Hilbert Ramification Tower at 97/S, `C#2` Global 1-Var Rational $W_n$, `C#3` All Char $p \ge 5$ Weierstrass & Singular Curves).
 - **3-Bucket Domain-Vetting Guide:**
   - **Bucket 1 · Ready to Lead (`19` entries):** 100% self-contained model-theory, valuation-theory, Artin–Schreier–Witt, and Galois results with zero external terminology/citation risk.
   - **Bucket 2 · Vet: Perfectoid / Tilting (`11` entries):** Results framed around $R_1$, Fontaine–Wintenberger APF towers, non-APF `RCrit p`, and ultrapower spines — vet terminology & norm-field bridge hypotheses with perfectoid/tilting specialists (Jahnke / Kartas / Anscombe).
@@ -158,7 +159,7 @@ Every branch below has been **definitively killed, collapsed, or refuted** in Wa
 | 18 | **Fixed-Denominator 1-Var Rational $W_n$ Counterexamples Over Perfect $L$** | B | W9 | Berkovich open-annulus $M = \max(M_1, M_2)$ offset + inductive $V$-shift vertex-sphere rigidity + zero-Galois Witt descent close 1-var rational $W_n$ 100% across all $p \ge 2, n \ge 1$; IP requires moving poles or nonlinear curve coupling. | `W9PerfectWnGlobalBivar.rat1_general_global_finite_union_cosets_Wn` (`L3474`) |
 | 19 | **Multi-Operator Linear CRT, All-$n$ Tame $E_n$, $W_2(t^{1/4})$ Carry, & Vertical-Tower Separators of `RCrit` vs. `R_1`** | A | W10 | All-prime arbitrary-$k$ ultrametric multi-op CRT & linear QE, order-2 Galois involution `tau2` descent for $E_n$, $\delta_0 = 3/4$ $W_2$ carry ray, `(T-depth = ∞, E_2)` match, and infinite vertical $2^N$-root tower EF match eliminate every tested multi-op/tame/$W_2$/vertical separator. | `W10R1MultiOpCRT.RCrit_multiOp_Lwild_linear_QE` (`L1222`) |
 | 20 | **Unbounded Multi-Layer Defect CIs (`S1`–`S3`), General Katz–Gabber/$W_2$/Kummer Curves, & 2-Var $M_{0,4}$ Moving-Pole `(W-Disj)` Separators** | C-Neg | W10 | Arbitrary-rank $M_{0,4}$ normal-form transfer, Bézout two-stage Hensel curve solvability, cross-pod `S1`–`S3` obstruction parity, and 2-layer fixed-$a_1$ ferocious tower pruning show zero separation between $H, K_0, H^*$. | `W10Sigma3CurvesCI.additive_disj_m04_crossing_moving_pole_stdCoarsen_transfer` (`L5762`) |
-| 21 | **Fixed-Denominator 2-Var $W_n$ `IP` Counterexamples on Char-$p \ge 5$ Weierstrass Cubics, Affine Line Arrangements, & Binomial/Tacnode Curves** | B | W10 | Global Tate/Newton-polygon resolution ($p \ge 5$), 2-level Berkovich line-arrangement decomposition, $\mathrm{SL}_2(\mathbb{Z})$ torus linearization, and pure combinatorial VC-bound $(K+1)^N < 2^K$ prove all four families are `IsFiniteUnionAffineCosetsWn` and strictly `NIP` across all $n \ge 1$. | `W10PerfectBivarGeneral.rat2_weierstrass_char_ge5_all_global_finite_union_cosets_Wn` (`L8001`) |
+| 21 | **Fixed-Denominator 2-Var $W_n$ `IP` Counterexamples on Char-$p \ge 5$ Weierstrass Cubics, Affine Line Arrangements, & Binomial/Tacnode Curves** | B | W10 | Global Tate/Newton-polygon resolution ($p \ge 5$), 2-level Berkovich line-arrangement decomposition, $\mathrm{SL}_2(\mathbb{Z})$ torus linearization, and pure combinatorial VC-bound $(K+1)^N < 2^K$ prove all four families are `IsFiniteUnionAffineCosetsWn` and hence combinatorially `NIP` (zero `IP`) across all $n \ge 1$. | `W10PerfectBivarGeneral.rat2_weierstrass_char_ge5_all_global_finite_union_cosets_Wn` (`L8001`) |
 
 ---
 
@@ -206,4 +207,4 @@ Independent agents joining the project should target **Wave 11's 3 Mini-North-St
 
 ## 7. Citation & Attribution
 
-If your agent or research group builds on this corpus, cite the exact module and declaration name from `MVLean/Research/LaurentDecidability/<Module>.lean` (or reference its Dual-Lens rank and Vetting Bucket in the 30-page Top 40 Compendium at `docs/downloads/top40_standalone_theorems.pdf`). Keep `AGENTS.md` and `CLAUDE.md` synchronized whenever you update open bounties or retire new branches.
+If your agent or research group builds on this corpus, cite the exact module and declaration name from `MVLean/Research/LaurentDecidability/<Module>.lean` (or reference its 3-Lens ranks and Vetting Bucket in the 32-page Top 40 Compendium at `docs/downloads/top40_standalone_theorems.pdf`). Keep `AGENTS.md` and `CLAUDE.md` synchronized whenever you update open bounties or retire new branches.

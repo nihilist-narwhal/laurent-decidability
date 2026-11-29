@@ -1,6 +1,6 @@
 # Laurent Decidability Research Observatory (MVLean Explorer)
 
-A zero-build, publication-grade interactive web observatory for the **MVLean Laurent Decidability** Lean 4.36.0 + Mathlib4 formalization corpus (Waves 1–10 verified corpus, with Dual-Lens Leaderboard, 3-Bucket Publication / Domain-Vetting Guide, and downloadable PDF/LaTeX Top 40 Compendium).
+A zero-build, publication-grade interactive web observatory for the **MVLean Laurent Decidability** Lean 4.36.0 + Mathlib4 formalization corpus (Waves 1–10 verified corpus, with 3-Lens Leaderboard (Lens A · External Publishability, Lens B · North-Star Leverage, Lens C · Formalization Milestone), 3-Bucket Publication / Domain-Vetting Guide, and downloadable PDF/LaTeX Top 40 Compendium).
 
 ## Live Hosted Site
 
@@ -19,7 +19,7 @@ Then open **http://localhost:8765** in your browser.
 ## What's Inside
 
 1. **Observatory (`#observatory`)** — Live corpus telemetry, interactive cards for the **3 North Star Open Problems** ($\mathrm{Th}(\mathbb{F}_p((t)))$, $\mathbb{F}_p(t)^h \stackrel{?}{\equiv} \mathbb{F}_p((t))$, $\mathrm{Th}(\widehat{\mathbb{F}_p((t))^{\mathrm{perf}}}) \equiv_T \mathrm{Th}(R_1)$), **4 Frontier deep-dive cards**, and an interactive **Wave Progression Timeline** SVG chart.
-2. **Dual-Lens Top 40 Standalone Importance Leaderboard (`#leaderboard`)** — Curated Top 40 standalone theorems switchable between **Lens A · External Publishability** (100-point 5-axis literature-calibrated rubric) and **Lens B · North-Star Leverage**, paired with an **Epistemic Calibration & 3-Bucket Publication / Domain-Vetting Guide** (`Bucket 1 · Ready to Lead`, `Bucket 2 · Vet: Perfectoid/Tilting`, `Bucket 3 · Vet: AG/Ramification`), Tier S/A/B + bucket filtering, multi-axis sorting, per-card & global **Technical Math / Plain English** toggles, KaTeX formulas, downloadable `.pdf` / `.tex` compendiums, and **syntax-highlighted Lean 4 code drawers**.
+2. **3-Lens Top 40 Standalone Importance Leaderboard (`#leaderboard`)** — Curated Top 40 standalone theorems switchable between **Lens A · External Publishability** (100-point 5-axis literature-calibrated rubric) and **Lens B · North-Star Leverage**, paired with an **Epistemic Calibration & 3-Bucket Publication / Domain-Vetting Guide** (`Bucket 1 · Ready to Lead`, `Bucket 2 · Vet: Perfectoid/Tilting`, `Bucket 3 · Vet: AG/Ramification`), Tier S/A/B + bucket filtering, multi-axis sorting, per-card & global **Technical Math / Plain English** toggles, KaTeX formulas, downloadable `.pdf` / `.tex` compendiums, and **syntax-highlighted Lean 4 code drawers**.
 3. **Complete Theorem & Lemma Explorer (`#explorer`)** — Fast client-side multi-facet search and pagination across all public declarations (`theorem`, `lemma`, `def`, `abbrev`, `structure`, `inductive`, `class`) with a slide-over detail drawer (including dual-lens ranks, vetting bucket, and literature calibration).
 4. **Interactive Module Dependency & Frontier DAG (`#graph`)** — Wave-layered interactive SVG dependency graph highlighting upstream imports and downstream dependents on hover/click, paired with a full Module Inspector panel.
 5. **Open Walls & Retired Branches Graveyard (`#walls`)** — Side-by-side map of exact narrowed obstructions and the searchable archive of settled/refuted approaches with clickable Lean witness lookups.

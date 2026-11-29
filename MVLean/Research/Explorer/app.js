@@ -141,12 +141,17 @@
     external: {
       label: 'Lens A · External Mathematical Publishability',
       short_label: 'Lens A · External Publishability',
-      description: 'Ranked by standalone external mathematical publishability across the literature-calibrated 100-point rubric.',
+      description: 'Strictly external standalone interest, mathematical originality, sharpness, uniform forensic unconditionality, and proof depth (zero internal campaign boost).',
     },
     campaign: {
       label: 'Lens B · North-Star Campaign Leverage',
       short_label: 'Lens B · North-Star Leverage',
       description: 'Ranked by strategic leverage toward the three Laurent Decidability North Star open problems (5-axis bars show Lens A breakdown).',
+    },
+    formalization: {
+      label: 'Lens C · Formalization / Mathlib Milestone',
+      short_label: 'Lens C · Formalization Milestone',
+      description: 'Lean 4 / Mathlib4 formalization engineering weight, library reusability, and generality (arbitrary-rank, all-prime, zero-discreteness) independent of classical vs. novel theorem status.',
     },
   };
 
@@ -182,6 +187,7 @@
     return {
       external: { ...DEFAULT_LENSES.external, ...(raw.external || {}) },
       campaign: { ...DEFAULT_LENSES.campaign, ...(raw.campaign || {}) },
+      formalization: { ...DEFAULT_LENSES.formalization, ...(raw.formalization || {}) },
     };
   }
 
@@ -207,21 +213,23 @@
 
   function getLensRank(item, lens = state.lb.lens) {
     if (!item) return 999;
-    return lens === 'campaign'
-      ? Number(item.campaign_rank ?? item.rank ?? 999)
-      : Number(item.rank ?? 999);
+    if (lens === 'campaign') return Number(item.campaign_rank ?? item.rank ?? 999);
+    if (lens === 'formalization') return Number(item.form_rank ?? item.rank ?? 999);
+    return Number(item.rank ?? 999);
   }
 
   function getLensScore(item, lens = state.lb.lens) {
     if (!item) return 0;
-    return lens === 'campaign'
-      ? Number(item.campaign_score ?? item.score ?? 0)
-      : Number(item.score ?? 0);
+    if (lens === 'campaign') return Number(item.campaign_score ?? item.score ?? 0);
+    if (lens === 'formalization') return Number(item.form_score ?? item.score ?? 0);
+    return Number(item.score ?? 0);
   }
 
   function getLensTier(item, lens = state.lb.lens) {
     if (!item) return 'B';
-    return normalizeTier(lens === 'campaign' ? (item.campaign_tier ?? item.tier) : item.tier);
+    if (lens === 'campaign') return normalizeTier(item.campaign_tier ?? item.tier);
+    if (lens === 'formalization') return normalizeTier(item.form_tier ?? item.tier);
+    return normalizeTier(item.tier);
   }
 
   function getWavesInfo() {
@@ -666,8 +674,10 @@
     const lenses = getLensesMeta();
     const extBtn = $('#lb-lens-external');
     const campBtn = $('#lb-lens-campaign');
+    const formBtn = $('#lb-lens-formalization');
     if (extBtn) extBtn.textContent = lenses.external.short_label || 'Lens A · External Publishability';
     if (campBtn) campBtn.textContent = lenses.campaign.short_label || 'Lens B · North-Star Leverage';
+    if (formBtn) formBtn.textContent = lenses.formalization.short_label || 'Lens C · Formalization Milestone';
 
     // Modules
     const sortedMods = [...modules].sort((a, b) => {
@@ -968,11 +978,14 @@
 
   /* ---------- TAB 2: Standalone Mathematical Importance Leaderboard ---------- */
   function setLeaderboardLens(nextLens, { render = true } = {}) {
-    const lens = nextLens === 'campaign' ? 'campaign' : 'external';
+    const lens = nextLens === 'campaign'
+      ? 'campaign'
+      : (nextLens === 'formalization' ? 'formalization' : 'external');
     state.lb.lens = lens;
 
     const extBtn = $('#lb-lens-external');
     const campBtn = $('#lb-lens-campaign');
+    const formBtn = $('#lb-lens-formalization');
     if (extBtn) {
       extBtn.classList.toggle('active', lens === 'external');
       extBtn.setAttribute('aria-pressed', String(lens === 'external'));
@@ -981,12 +994,18 @@
       campBtn.classList.toggle('active', lens === 'campaign');
       campBtn.setAttribute('aria-pressed', String(lens === 'campaign'));
     }
+    if (formBtn) {
+      formBtn.classList.toggle('active', lens === 'formalization');
+      formBtn.setAttribute('aria-pressed', String(lens === 'formalization'));
+    }
 
     const sortRankOpt = $('#lb-sort option[value="rank"]');
     if (sortRankOpt) {
       sortRankOpt.textContent = lens === 'campaign'
         ? 'Sort: North-Star Leverage (Lens B Rank)'
-        : 'Sort: Total Score (Lens A Rank)';
+        : (lens === 'formalization'
+            ? 'Sort: Formalization Milestone (Lens C Rank)'
+            : 'Sort: Total Score (Lens A Rank)');
     }
 
     if (render) renderLeaderboard();
@@ -1076,7 +1095,7 @@
       if (epistemic !== 'ALL' && item.epistemic_badge !== epistemic) return false;
       if (q) {
         const declNames = (item.lean_decls || []).map((d) => `${d.module_id} ${d.name}`).join(' ');
-        const hay = `${item.title} ${item.short_title} ${item.plain_english} ${item.math_statement_latex} ${item.standalone_why} ${item.proof_sketch} ${item.campaign_rationale || ''} ${item.vetting_note || ''} ${item.literature_calibration || ''} ${declNames}`.toLowerCase();
+        const hay = `${item.title} ${item.short_title} ${item.plain_english} ${item.math_statement_latex} ${item.standalone_why} ${item.proof_sketch} ${item.campaign_rationale || ''} ${item.form_rationale || ''} ${item.vetting_note || ''} ${item.literature_calibration || ''} ${declNames}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -1105,17 +1124,24 @@
     const all = state.rankings?.ranked_theorems || [];
     const lens = state.lb.lens;
     const isCampaign = lens === 'campaign';
+    const isForm = lens === 'formalization';
     const tiers = isCampaign
       ? [
           { key: 'S', label: 'Tier S', desc: 'Direct North-Star Lever (85–100)' },
           { key: 'A', label: 'Tier A', desc: 'Major Campaign Engine (72–84)' },
           { key: 'B', label: 'Tier B', desc: 'Targeted Support / Boundary (60–71)' },
         ]
-      : [
-          { key: 'S', label: 'Tier S', desc: 'Landmark Publishable (85–100)' },
-          { key: 'A', label: 'Tier A', desc: 'Major Standalone (72–84)' },
-          { key: 'B', label: 'Tier B', desc: 'Sharp Technical / Boundary (60–71)' },
-        ];
+      : (isForm
+          ? [
+              { key: 'S', label: 'Tier S', desc: 'Lean / Mathlib Landmark (85–100)' },
+              { key: 'A', label: 'Tier A', desc: 'Major Formal Engine (72–84)' },
+              { key: 'B', label: 'Tier B', desc: 'Targeted Formalization (60–71)' },
+            ]
+          : [
+              { key: 'S', label: 'Tier S', desc: 'Landmark Publishable (85–100)' },
+              { key: 'A', label: 'Tier A', desc: 'Major Standalone (72–84)' },
+              { key: 'B', label: 'Tier B', desc: 'Sharp Technical / Classical (60–71)' },
+            ]);
 
     $('#tier-summary-strip').innerHTML = tiers.map((t) => {
       const items = all.filter((r) => getLensTier(r, lens) === t.key);
@@ -1142,13 +1168,15 @@
 
     // Update rubric legend context for active lens
     const lenses = getLensesMeta();
-    const activeLensMeta = isCampaign ? lenses.campaign : lenses.external;
+    const activeLensMeta = isCampaign ? lenses.campaign : (isForm ? lenses.formalization : lenses.external);
     const titleEl = $('#rubric-legend-title');
     const descEl = $('#rubric-legend-desc');
     if (titleEl) {
       titleEl.textContent = isCampaign
-        ? `${activeLensMeta.label || 'Lens B · North-Star Leverage'} (5-Axis External Breakdown Below)`
-        : '100-Point Independent Mathematical Importance Rubric (Lens A)';
+        ? `${activeLensMeta.label || 'Lens B · North-Star Leverage'} (5-Axis Lens A Breakdown Below)`
+        : (isForm
+            ? `${activeLensMeta.label || 'Lens C · Formalization Milestone'} (5-Axis Lens A Breakdown Below)`
+            : '100-Point Reformed External Publishability Rubric (Lens A V2)');
     }
     if (descEl) {
       if (activeLensMeta.description) {
@@ -1167,7 +1195,10 @@
     const total = (state.rankings?.ranked_theorems || []).length;
     const lens = state.lb.lens;
     const isCampaign = lens === 'campaign';
-    const lensTag = isCampaign ? 'Lens B · North-Star Leverage' : 'Lens A · External Publishability';
+    const isForm = lens === 'formalization';
+    const lensTag = isCampaign
+      ? 'Lens B · North-Star Leverage'
+      : (isForm ? 'Lens C · Formalization Milestone' : 'Lens A · External Publishability');
     const bucketMeta = state.lb.vetting !== 'ALL' ? getBucketMeta(state.lb.vetting) : null;
     const bucketTag = bucketMeta ? ` · ${bucketMeta.code} (${bucketMeta.short_label})` : '';
     $('#lb-result-meta').textContent = `Showing ${items.length} of ${total} ranked standalone theorems · ${lensTag}${bucketTag}`;
@@ -1191,11 +1222,18 @@
       const bucket = getBucketMeta(item.vetting_bucket);
 
       const hasCampaignRank = item.campaign_rank !== null && item.campaign_rank !== undefined;
-      const crossLensPill = isCampaign
-        ? `<button class="badge badge--cross-lens badge--lens-external" type="button" data-switch-lens="external" data-jump-rank-id="${item.rank}" title="Switch to Lens A (External Publishability #${item.rank}, ${item.score}/100)">External #${item.rank}</button>`
-        : (hasCampaignRank
-            ? `<button class="badge badge--cross-lens badge--lens-campaign" type="button" data-switch-lens="campaign" data-jump-rank-id="${item.rank}" title="Switch to Lens B (North-Star Leverage #${item.campaign_rank}, ${item.campaign_score ?? '—'}/100)">Campaign #${item.campaign_rank}</button>`
-            : '');
+      const hasFormRank = item.form_rank !== null && item.form_rank !== undefined;
+      const crossLensPills = [];
+      if (lens !== 'external') {
+        crossLensPills.push(`<button class="badge badge--cross-lens badge--lens-external" type="button" data-switch-lens="external" data-jump-rank-id="${item.rank}" title="Switch to Lens A (External Publishability #${item.rank}, ${item.score}/100)">External #${item.rank}</button>`);
+      }
+      if (lens !== 'campaign' && hasCampaignRank) {
+        crossLensPills.push(`<button class="badge badge--cross-lens badge--lens-campaign" type="button" data-switch-lens="campaign" data-jump-rank-id="${item.rank}" title="Switch to Lens B (North-Star Leverage #${item.campaign_rank}, ${item.campaign_score ?? '—'}/100)">Campaign #${item.campaign_rank}</button>`);
+      }
+      if (lens !== 'formalization' && hasFormRank) {
+        crossLensPills.push(`<button class="badge badge--cross-lens badge--lens-formalization" type="button" data-switch-lens="formalization" data-jump-rank-id="${item.rank}" title="Switch to Lens C (Formalization / Mathlib Milestone #${item.form_rank}, ${item.form_score ?? '—'}/100)">Form #${item.form_rank}</button>`);
+      }
+      const crossLensPill = crossLensPills.join('');
 
       const bucketBadge = bucket
         ? `<button class="badge badge--bucket-${bucket.id}" type="button" data-card-bucket="${bucket.id}" title="${escHtml(bucket.label)}" style="cursor:pointer">${escHtml(bucket.code)} · ${escHtml(bucket.short_label)}</button>`
@@ -1203,10 +1241,10 @@
 
       const axes = [
         { key: 'publishability', label: 'Publishability', max: 25, cls: 'pub' },
-        { key: 'unconditionality', label: 'Unconditionality', max: 20, cls: 'unc' },
+        { key: 'originality', label: 'Originality', max: 20, cls: 'ori' },
         { key: 'surprise_sharpness', label: 'Surprise', max: 20, cls: 'sur' },
-        { key: 'proof_depth', label: 'Proof Depth', max: 20, cls: 'dep' },
-        { key: 'cross_frontier_impact', label: 'Impact', max: 15, cls: 'imp' },
+        { key: 'unconditionality', label: 'Unconditionality', max: 20, cls: 'unc' },
+        { key: 'proof_depth', label: 'Proof Depth', max: 15, cls: 'dep' },
       ];
 
       const barsHtml = axes.map((ax) => {
@@ -1237,11 +1275,17 @@
       const vettingNote = String(item.vetting_note || '').trim();
       const litCal = String(item.literature_calibration || '').trim();
       const showVettingStrip = Boolean(vettingNote || litCal);
+      const medalTitle = isCampaign
+        ? 'Lens B · North-Star Leverage Rank'
+        : (isForm ? 'Lens C · Formalization Milestone Rank' : 'Lens A · External Publishability Rank');
+      const scoreLensLabel = isCampaign
+        ? 'Lens B · North-Star'
+        : (isForm ? 'Lens C · Formalization' : 'Lens A · External');
 
       return `
         <article class="rank-card rank-card--${activeTier} rank-card--lens-${lens}" id="rank-card-${item.rank}">
           <div class="rank-card-header">
-            <div class="rank-medal rank-medal--${activeTier}" title="${isCampaign ? 'Lens B · North-Star Leverage Rank' : 'Lens A · External Publishability Rank'}">
+            <div class="rank-medal rank-medal--${activeTier}" title="${medalTitle}">
               <span class="rank-medal-num">#${activeRank}</span>
               <span class="rank-medal-tier">${activeTier}</span>
             </div>
@@ -1263,7 +1307,7 @@
                 <span class="score-pill-val">${activeScore}</span>
                 <span class="score-pill-max">/100</span>
               </div>
-              <span class="score-pill-lens">${isCampaign ? 'Lens B · North-Star' : 'Lens A · External'}</span>
+              <span class="score-pill-lens">${scoreLensLabel}</span>
               <div class="card-mode-toggle" role="group" aria-label="Toggle statement mode">
                 <button type="button" class="${mode === 'math' ? 'active' : ''}" data-card-mode="math" data-rank="${item.rank}">Math</button>
                 <button type="button" class="${mode === 'plain' ? 'active' : ''}" data-card-mode="plain" data-rank="${item.rank}">Plain</button>
@@ -1277,6 +1321,12 @@
             <div class="campaign-rationale-box">
               <span class="callout-chip">★ North-Star Leverage</span>
               <span>${formatMathProse(item.campaign_rationale)}</span>
+            </div>` : ''}
+
+          ${isForm && item.form_rationale ? `
+            <div class="form-rationale-box">
+              <span class="callout-chip">◆ Formalization / Mathlib Milestone</span>
+              <span>${formatMathProse(item.form_rationale)}</span>
             </div>` : ''}
 
           ${mode === 'math'
@@ -1320,6 +1370,11 @@
                   <p style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)">
                     <strong style="color:var(--f-a)">North-Star Leverage (Campaign #${item.campaign_rank ?? '—'}):</strong>
                     ${formatMathProse(item.campaign_rationale)}
+                  </p>` : ''}
+                ${!isForm && item.form_rationale ? `
+                  <p style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)">
+                    <strong style="color:var(--lens-form)">Formalization Milestone (Form #${item.form_rank ?? '—'}):</strong>
+                    ${formatMathProse(item.form_rationale)}
                   </p>` : ''}
               </div>
               <div class="deep-dive-col">
@@ -2021,6 +2076,7 @@
     const fileLoc = `${mod?.rel_path || `${decl.module_id}.lean`}:${decl.line}`;
 
     const hasCampaignRank = rankedItem && rankedItem.campaign_rank !== null && rankedItem.campaign_rank !== undefined;
+    const hasFormRank = rankedItem && rankedItem.form_rank !== null && rankedItem.form_rank !== undefined;
     const vettingNote = rankedItem ? String(rankedItem.vetting_note || '').trim() : '';
     const litCal = rankedItem ? String(rankedItem.literature_calibration || '').trim() : '';
 
@@ -2030,6 +2086,7 @@
       <span class="badge badge--wave">${escHtml(waveLabel(decl.wave))}</span>
       ${rankedItem ? `<span class="badge badge--rank-gold">★ External #${rankedItem.rank} (${rankedItem.score}/100)</span>` : ''}
       ${hasCampaignRank ? `<span class="badge badge--lens-campaign">Campaign #${rankedItem.campaign_rank} (${rankedItem.campaign_score ?? '—'}/100)</span>` : ''}
+      ${hasFormRank ? `<span class="badge badge--lens-formalization">Form #${rankedItem.form_rank} (${rankedItem.form_score ?? '—'}/100)</span>` : ''}
       ${bucket ? `<span class="badge badge--bucket-${bucket.id}" title="${escHtml(bucket.label)}">${escHtml(bucket.code)} · ${escHtml(bucket.short_label)}</span>` : ''}
     `;
 
@@ -2064,11 +2121,15 @@
 
       ${rankedItem ? `
         <div class="deep-dive-col">
-          <h4>External #${rankedItem.rank} (${tierLabel(rankedItem.tier)}, ${rankedItem.score}/100)${hasCampaignRank ? ` · Campaign #${rankedItem.campaign_rank} (${rankedItem.campaign_score ?? '—'}/100)` : ''} — ${formatMathProse(rankedItem.short_title || rankedItem.title)}</h4>
+          <h4>External #${rankedItem.rank} (${tierLabel(rankedItem.tier)}, ${rankedItem.score}/100)${hasCampaignRank ? ` · Campaign #${rankedItem.campaign_rank} (${rankedItem.campaign_score ?? '—'}/100)` : ''}${hasFormRank ? ` · Form #${rankedItem.form_rank} (${rankedItem.form_score ?? '—'}/100)` : ''} — ${formatMathProse(rankedItem.short_title || rankedItem.title)}</h4>
           <p>${formatMathProse(rankedItem.plain_english || '')}</p>
           ${rankedItem.campaign_rationale ? `
             <p style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)">
               <strong style="color:var(--f-a)">North-Star Leverage:</strong> ${formatMathProse(rankedItem.campaign_rationale)}
+            </p>` : ''}
+          ${rankedItem.form_rationale ? `
+            <p style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)">
+              <strong style="color:var(--lens-form)">Formalization / Mathlib Milestone:</strong> ${formatMathProse(rankedItem.form_rationale)}
             </p>` : ''}
           ${(bucket || vettingNote || litCal) ? `
             <div class="vetting-meta-strip" style="margin-top:10px">
@@ -2152,17 +2213,18 @@
     const ranked = state.rankings?.ranked_theorems || [];
     const rMatches = ranked.filter((r) => {
       if (!q) return r.rank <= 6;
-      return `${r.title} ${r.short_title} ${r.plain_english} ${r.campaign_rationale || ''} ${r.vetting_note || ''} ${r.literature_calibration || ''} ${(r.lean_decls || []).map((d) => d.name).join(' ')}`.toLowerCase().includes(q);
+      return `${r.title} ${r.short_title} ${r.plain_english} ${r.campaign_rationale || ''} ${r.form_rationale || ''} ${r.vetting_note || ''} ${r.literature_calibration || ''} ${(r.lean_decls || []).map((d) => d.name).join(' ')}`.toLowerCase().includes(q);
     }).slice(0, 6);
 
     if (rMatches.length) {
       groups.push({ label: 'Top 40 Standalone Theorems', items: rMatches.map((r) => {
-        const campTag = r.campaign_rank != null ? ` · Campaign #${r.campaign_rank}` : '';
+        const campTag = r.campaign_rank != null ? ` · Camp #${r.campaign_rank}` : '';
+        const formTag = r.form_rank != null ? ` · Form #${r.form_rank}` : '';
         const bktTag = r.vetting_bucket != null ? ` · Bucket ${r.vetting_bucket}` : '';
         return {
           type: 'rank',
           title: `#${r.rank} · ${r.short_title || r.title}`,
-          sub: `${tierLabel(r.tier)} · ${r.score}/100${campTag}${bktTag} · ${frontierShortLabel(r.frontier)} · ${waveLabel(r.wave)}`,
+          sub: `${tierLabel(r.tier)} · ${r.score}/100${campTag}${formTag}${bktTag} · ${frontierShortLabel(r.frontier)} · ${waveLabel(r.wave)}`,
           payload: r,
         };
       }) });
@@ -2322,6 +2384,7 @@
     // Leaderboard controls
     $('#lb-lens-external')?.addEventListener('click', () => setLeaderboardLens('external'));
     $('#lb-lens-campaign')?.addEventListener('click', () => setLeaderboardLens('campaign'));
+    $('#lb-lens-formalization')?.addEventListener('click', () => setLeaderboardLens('formalization'));
 
     $('#global-mode-math').addEventListener('click', () => {
       state.globalMode = 'math';
