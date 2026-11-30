@@ -70,8 +70,14 @@ import MVLean.Research.LaurentDecidability.W11DefectS1S3Unwind
 import MVLean.Research.LaurentDecidability.W11RCritEquivAttack
 import MVLean.Research.LaurentDecidability.W11Sigma3DimOneCurves
 
+-- Wave 12 (Round XII): Full Unconditional L_val Σ_3(1,1) & 2D Surfaces, All-Char Conics & Witt-Carry Staircase, Surgical Psi, p-Basis & Mixed-Char Tilting
+import MVLean.Research.LaurentDecidability.W12PBasisAndTilt
+import MVLean.Research.LaurentDecidability.W12RCritSurgicalPsi
+import MVLean.Research.LaurentDecidability.W12Sigma3LvalSurfaces
+import MVLean.Research.LaurentDecidability.W12WildWnStaircase
+
 /-!
-# MVLean — Laurent Decidability Standalone Corpus (Waves 1–11)
+# MVLean — Laurent Decidability Standalone Corpus (Waves 1–12)
 
 Root import for the Lean 4.36.0 + Mathlib4 formalization of the positive-characteristic
 Laurent series decidability research program (`Th(𝔽_p((t)))`, `𝔽_p(t)^h ≡? 𝔽_p((t))`,
