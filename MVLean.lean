@@ -64,8 +64,14 @@ import MVLean.Research.LaurentDecidability.W10R1MultiOpCRT
 import MVLean.Research.LaurentDecidability.W10RCritEFGame
 import MVLean.Research.LaurentDecidability.W10Sigma3CurvesCI
 
+-- Wave 11 (Round XI — Mini-North-Star Round): Unconditional Σ_3(1,1), 2D Curve Resolution, psiUltra & S1-S3 Transfer
+import MVLean.Research.LaurentDecidability.W11BivarCurveResolution
+import MVLean.Research.LaurentDecidability.W11DefectS1S3Unwind
+import MVLean.Research.LaurentDecidability.W11RCritEquivAttack
+import MVLean.Research.LaurentDecidability.W11Sigma3DimOneCurves
+
 /-!
-# MVLean — Laurent Decidability Standalone Corpus (Waves 1–10)
+# MVLean — Laurent Decidability Standalone Corpus (Waves 1–11)
 
 Root import for the Lean 4.36.0 + Mathlib4 formalization of the positive-characteristic
 Laurent series decidability research program (`Th(𝔽_p((t)))`, `𝔽_p(t)^h ≡? 𝔽_p((t))`,
